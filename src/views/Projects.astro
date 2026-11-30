@@ -18,9 +18,12 @@ const order = ['homecycle', 'capsule-club', 'jumanji-studio', 'allride', 'gaiaco
 const list = visibleProjects.filter((p) => p.listed !== false).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 ---
 <Base lang={lang} page="projects" title={catalogue.title[lang]} description={catalogue.intro[lang]}>
-  <section class="wrap head reveal center-m">
-    <h1 class="t-display">{catalogue.title[lang]}</h1>
-    <p class="t-body-lg">{catalogue.intro[lang]}</p>
+  <section class="wrap head reveal">
+    <div class="head__txt">
+      <h1 class="t-display">{catalogue.title[lang]}</h1>
+      <p class="t-body-lg">{catalogue.intro[lang]}</p>
+    </div>
+    <img class="head__photo" src="/images/catalogue-photo.jpg" alt="" width="541" height="414" />
   </section>
 
   <section class="wrap uxui">
@@ -77,8 +80,9 @@ const list = visibleProjects.filter((p) => p.listed !== false).sort((a, b) => or
 </script>
 
 <style>
-  .head { padding-top: 180px; display: flex; flex-direction: column; gap: var(--space-6); }
-  .head > * { max-width: 696px; }
+  .head { padding-top: 48px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .head__txt { display: flex; flex-direction: column; gap: var(--space-6); max-width: 628px; }
+  .head__photo { width: 541px; max-width: 42%; height: auto; aspect-ratio: 541 / 414; object-fit: cover; border-radius: var(--radius-signature) 0 0 0; flex-shrink: 0; }
   .uxui { padding-top: 67px; display: flex; flex-direction: column; align-items: center; }
   .bar { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
   .bar h2 { margin-top: 4px; }
@@ -94,7 +98,8 @@ const list = visibleProjects.filter((p) => p.listed !== false).sort((a, b) => or
   .gt p { max-width: 678px; }
 
   @media (max-width: 1100px) {
-    .head { padding-top: 80px; }
+    .head { padding-top: 24px; flex-direction: column-reverse; align-items: stretch; }
+    .head__photo { max-width: 541px; width: 100%; align-self: flex-end; }
     .grid { grid-template-columns: repeat(2, 1fr); margin-top: 48px; }
     .exp { width: auto; }
     .graphic { flex-direction: column; }

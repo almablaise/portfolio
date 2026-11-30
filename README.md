@@ -17,7 +17,9 @@ Mis en ligne automatiquement par Vercel à chaque modification sur GitHub.
 | Parcours / CV de la page À propos                 | `src/data/cv.ts`                 |
 | Couleurs, typos, arrondis (design tokens Figma)   | `src/styles/global.css`          |
 
-Chaque texte existe en 3 langues : `fr`, `en`, `es`. Adresses : `/` (français), `/en` (anglais), `/es` (espagnol).
+Chaque texte existe en 4 langues : `fr`, `en`, `es`, `ca`. Adresses : `/` (français), `/en` (anglais), `/es` (espagnol), `/ca` (catalan).
+Pour remettre AllRide ou Choregraphy en ligne : enlever `draft: true` dans `src/data/projects.ts`.
+Favicons des projets : `public/images/favicons/<nom-du-projet>.png`. Favicon du site : `public/favicon.png`.
 Les images sont dans `public/images/`. Les textes entre [crochets] sont à compléter.
 
 ## En local (optionnel)

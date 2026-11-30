@@ -25,43 +25,47 @@ export const testimonials: Testimonial[] = [
   { text: lorem, name: 'Valerian', role: 'CEO chez @JumanjiStudio' },
 ];
 
-// Les 3 premiers outils s'affichent toujours ; les autres sont derrière « Voir plus » sur mobile
-export const mainTools = 3;
-export const tools = ['Figma', 'Miro', 'Claude IA Pro', 'Adobe Suite', 'Vercel', 'GitHub', 'Méthode Agile', 'Scrum', 'Double Diamant', 'Webflow', 'Notion'];
+// Les 5 premiers outils s'affichent toujours ; les autres sont derrière « Voir plus »
+export const mainTools = 5;
+export const tools = ['Figma', 'Miro', 'Claude IA Pro', 'GitHub', 'Adobe Suite', 'Vercel', 'Méthode Agile', 'Scrum', 'Double Diamant', 'Webflow', 'Notion'];
 
 export const languages: L<string[]> = {
   fr: ['Français', 'Hongrois', 'Anglais', 'Espagnol', 'Catalan'],
   en: ['French', 'Hungarian', 'English', 'Spanish', 'Catalan'],
   es: ['Francés', 'Húngaro', 'Inglés', 'Español', 'Catalán'],
+  ca: ['Francès', 'Hongarès', 'Anglès', 'Castellà', 'Català'],
 };
 
 // Domaines d'expertise : la liste qui se déroule sous chaque bouton
 export const expertise: { key: 'ux' | 'ui' | 'graphic'; label: L; items: L<string[]> }[] = [
   {
     key: 'ux',
-    label: { fr: 'UX design', en: 'UX design', es: 'Diseño UX' },
+    label: { fr: 'UX design', en: 'UX design', es: 'Diseño UX', ca: 'Disseny UX' },
     items: {
       fr: ['User research', 'Entretiens utilisateurs', 'Synthèse d’insights', 'Personas & archétypes', 'How Might We', 'Customer journey', 'Architecture de l’information', 'Wireframes', 'Ateliers d’idéation', 'Tests d’utilisabilité', 'Double diamant', 'Service design'],
       en: ['User research', 'User interviews', 'Insight synthesis', 'Personas & archetypes', 'How Might We', 'Customer journey', 'Information architecture', 'Wireframes', 'Ideation workshops', 'Usability testing', 'Double diamond', 'Service design'],
       es: ['User research', 'Entrevistas a usuarios', 'Síntesis de insights', 'Personas y arquetipos', 'How Might We', 'Customer journey', 'Arquitectura de la información', 'Wireframes', 'Talleres de ideación', 'Tests de usabilidad', 'Doble diamante', 'Service design'],
+      ca: ['User research', 'Entrevistes a usuaris', "Síntesi d'insights", 'Persones i arquetips', 'How Might We', 'Customer journey', "Arquitectura de la informació", 'Wireframes', "Tallers d'ideació", "Tests d'usabilitat", 'Doble diamant', 'Service design'],
     },
   },
   {
     key: 'ui',
-    label: { fr: 'UI design', en: 'UI design', es: 'Diseño UI' },
+    label: { fr: 'UI design', en: 'UI design', es: 'Diseño UI', ca: 'Disseny UI' },
     items: {
       fr: ['Design system', 'Maquettes web & mobile', 'Prototypage interactif', 'Responsive design', 'Composants & UI kits', 'Accessibilité', 'Micro-interactions', 'Emails', 'Mise en ligne (Webflow, Vercel)'],
       en: ['Design system', 'Web & mobile mockups', 'Interactive prototyping', 'Responsive design', 'Components & UI kits', 'Accessibility', 'Micro-interactions', 'Emails', 'Publishing (Webflow, Vercel)'],
       es: ['Design system', 'Maquetas web y móvil', 'Prototipado interactivo', 'Responsive design', 'Componentes y UI kits', 'Accesibilidad', 'Microinteracciones', 'Emails', 'Publicación (Webflow, Vercel)'],
+      ca: ['Design system', 'Maquetes web i mòbil', 'Prototipatge interactiu', 'Responsive design', 'Components i UI kits', 'Accessibilitat', 'Microinteraccions', 'Emails', 'Publicació (Webflow, Vercel)'],
     },
   },
   {
     key: 'graphic',
-    label: { fr: 'Design graphique', en: 'Graphic design', es: 'Diseño gráfico' },
+    label: { fr: 'Design graphique', en: 'Graphic design', es: 'Diseño gráfico', ca: 'Disseny gràfic' },
     items: {
       fr: ['Identité visuelle', 'Logotype', 'Charte graphique', 'Direction artistique', 'Typographie', 'Print & éditions', 'Contenus réseaux sociaux', 'Ads', 'Shooting photo', 'Montage vidéo', 'Illustration'],
       en: ['Visual identity', 'Logo design', 'Brand guidelines', 'Art direction', 'Typography', 'Print & editorial', 'Social media content', 'Ads', 'Photo shoots', 'Video editing', 'Illustration'],
       es: ['Identidad visual', 'Logotipo', 'Manual de marca', 'Dirección de arte', 'Tipografía', 'Print y editorial', 'Contenidos para redes', 'Ads', 'Sesiones de fotos', 'Edición de vídeo', 'Ilustración'],
+      ca: ['Identitat visual', 'Logotip', 'Manual de marca', "Direcció d'art", 'Tipografia', 'Print i editorial', 'Continguts per a xarxes', 'Ads', 'Sessions de fotos', 'Edició de vídeo', 'Il·lustració'],
     },
   },
 ];

@@ -4,8 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { langs, path, ui, type Lang, type PageKey } from '../i18n';
 import { site } from '../data/site';
-interface Props { lang: Lang; page: PageKey; slug?: string; title?: string; description?: string; bg?: string }
-const { lang, page, slug, title, description, bg } = Astro.props;
+interface Props { lang: Lang; page: PageKey; slug?: string; title?: string; description?: string; bg?: string; favicon?: string }
+const { lang, page, slug, title, description, bg, favicon } = Astro.props;
 const t = ui[lang];
 const full = title ? `${title} — Alma Blaise` : t.metaTitle;
 const desc = description ?? t.metaDesc;
@@ -19,7 +19,8 @@ const desc = description ?? t.metaDesc;
     <meta name="description" content={desc} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={desc} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={favicon ?? "/favicon.png"} type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={site.url + path(l, page, slug)} />)}
   </head>
   <body style={bg ? `--page-bg:${bg}` : undefined}>

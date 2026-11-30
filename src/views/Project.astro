@@ -23,10 +23,12 @@ const allPills: { kind: Kind; label: string }[] = [
   { kind: 'branding', label: cs.brand ? brand : tagLabel('ID visuelle', lang) },
 ];
 // Pastilles : seulement les parties réellement présentées sur la page
+// Favicon du projet (onglet du navigateur + rond à côté du titre) : public/images/favicons/<slug>.png
+const fav = `/images/favicons/${slug}.png`;
 const pills = allPills.filter((p) => cs.sections.some((s) => s.kind === p.kind));
-const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla completa' }[lang];
-const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar' }[lang];
-const linkLabel = { site: { fr: 'Voir le site', en: 'Visit the website', es: 'Ver la web' }, demo: { fr: 'Tester la maquette', en: 'Try the prototype', es: 'Probar el prototipo' } };
+const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla completa', ca: 'Pantalla completa' }[lang];
+const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar', ca: 'Tancar' }[lang];
+const linkLabel = { site: { fr: 'Voir le site', en: 'Visit the website', es: 'Ver la web', ca: 'Veure la web' }, demo: { fr: 'Tester la maquette', en: 'Try the prototype', es: 'Probar el prototipo', ca: 'Provar el prototip' } };
 // Fond des vidéos (couleur de leur propre arrière-plan)
 const videoBg: Record<string, string> = { 'capsule-site': '#e7e8e3', 'gaia-letournant': '#e7e8e3', 'marion-site': '#e7e8e3', 'jumanji-site': '#f0efea', 'homecycle-ads': '#ffffe0', 'homecycle-onboarding': '#ede8fc', 'homecycle-site': '#ede8fc' };
 const vname = (src: string) => src.split('/').pop()!.replace('.mp4', '');
@@ -36,11 +38,11 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
   .map((k) => ({ label: kindTag[k], items: uniq(cs.sections.filter((s) => s.kind === k).flatMap((s) => s.domains[lang])) }))
   .filter((l) => l.items.length);
 ---
-<Base lang={lang} page="project" slug={slug} title={cs.title} bg={cs.bg} description={cs.intro[lang][0]}>
+<Base lang={lang} page="project" slug={slug} title={cs.title} bg={cs.bg} description={cs.intro[lang][0]} favicon={fav}>
   <section class="wrap hero">
     <div class="hero__top">
       <div class="hero__title">
-        {cs.logo ? <img class="logo" src={cs.logo} alt="" width="64" height="64" /> : <span class="logo logo--empty"></span>}
+        {fav ? <img class="logo" src={fav} alt="" width="64" height="64" /> : <span class="logo logo--empty"></span>}
         <h1 class="t-h1">{cs.title}</h1>
       </div>
       <div class="tags">{heroLists.map((l) => <Dropdown label={l.label} items={l.items} />)}</div>

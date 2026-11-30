@@ -5,7 +5,7 @@ import { path, ui, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const topLabel = { fr: 'Revenir en haut', en: 'Back to top', es: 'Volver arriba' }[lang];
+const topLabel = { fr: 'Revenir en haut', en: 'Back to top', es: 'Volver arriba', ca: 'Tornar a dalt' }[lang];
 const socials = [
   { href: `mailto:${site.email}`, icon: 'mail', label: 'E-mail' },
   { href: site.linkedin, icon: 'linkedin', label: 'LinkedIn' },

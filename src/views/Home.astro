@@ -7,21 +7,20 @@ import Contact from '../components/Contact.astro';
 import Dropdown from '../components/Dropdown.astro';
 import { visibleProjects } from '../data/projects';
 import { tools, mainTools, languages, expertise, showTestimonials } from '../data/site';
-import { home, slides } from '../data/content';
+import { home, slides as allSlides } from '../data/content';
 import { path, ui, tagLabel, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const featured = visibleProjects.filter((p) => p.featured);
+const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.slug));
 ---
 <Base lang={lang} page="home">
   <!-- Hero -->
   <section class="wrap hero">
     <div class="intro reveal">
       <h1 class="t-display">{home.title[lang]}</h1>
-      <p class="t-body-lg intro-txt" data-short={home.introShort[lang]} data-long={home.introLong[lang]} data-more={t.more} data-less={t.less}>
-        <span class="txt">{home.introShort[lang]}</span> <button type="button" class="more">{t.more}</button>
-      </p>
+      <p class="t-body-lg intro-txt">{home.introLong[lang]}</p>
       <a href="#contact" class="btn">{home.cta[lang]}</a>
     </div>
     <div class="portrait sig-tl">
@@ -30,7 +29,7 @@ const featured = visibleProjects.filter((p) => p.featured);
       <span class="badge b-ui" set:html={home.badges.ui} />
       <span class="badge b-gr" set:html={home.badges.graphic} />
     </div>
-    <svg class="trait" viewBox="0 0 340.5 545" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0V544.5H340.5" stroke="#101010" fill="none" vector-effect="non-scaling-stroke" /></svg>
+    <svg class="trait" viewBox="0 0 241 588" preserveAspectRatio="none" aria-hidden="true"><path d="M113 0.5H0.5V587.5H241" stroke="#101010" fill="none" vector-effect="non-scaling-stroke" /></svg>
     <div class="cards-zone">
     <div class="cards-frame bleed-right">
     <div class="cards hscroll" data-auto="0.35">
@@ -79,8 +78,7 @@ const featured = visibleProjects.filter((p) => p.featured);
             <div class="slide__ui">
               <span class="badge static" set:html={s.badge.replace('ID visuelle', tagLabel('ID visuelle', lang))} />
               <div class="slide__bottom">
-                <p class="t-h2 slide__title">{s.title}</p>
-                <span class="btn btn--light">{t.seeProject}</span>
+                <span class="btn btn--light slide__cta">{s.title.replace(/, \d{4}$/, '')}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </div>
             </div>
           </a>
@@ -170,21 +168,22 @@ const featured = visibleProjects.filter((p) => p.featured);
   // Trait du hero : relie toujours le portrait au lien « tous mes projets »
   const hero = document.querySelector<HTMLElement>('.hero');
   const layoutTrait = () => {
-    const tr = hero?.querySelector<SVGElement>('.trait'), pt = hero?.querySelector<HTMLElement>('.portrait'), zone = hero?.querySelector<HTMLElement>('.cards-zone'), sa = hero?.querySelector<HTMLElement>('.see-all');
-    if (!hero || !tr || !pt || !zone || !sa || getComputedStyle(tr).display === 'none') return;
-    const top = pt.offsetTop + pt.offsetHeight - 1;
-    const bottom = zone.offsetTop + sa.offsetTop + sa.offsetHeight / 2;
-    const left = pt.offsetLeft + 40;
-    tr.style.top = top + 'px'; tr.style.height = Math.max(40, bottom - top) + 'px';
-    tr.style.left = left + 'px'; tr.style.width = Math.max(200, zone.offsetLeft + sa.offsetLeft - left - 16) + 'px';
+    const tr = hero?.querySelector<SVGSVGElement>('.trait'), pt = hero?.querySelector<HTMLElement>('.portrait'), it = hero?.querySelector<HTMLElement>('.intro'), sa = hero?.querySelector<HTMLElement>('.see-all');
+    if (!hero || !tr || !pt || !it || !sa || getComputedStyle(tr).display === 'none') return;
+    // Comme sur Figma : le trait sort du côté gauche du portrait, descend derrière les cartes
+    // et s'arrête juste avant le lien « Viens découvrir tous mes projets ».
+    const H = hero.getBoundingClientRect(), P = pt.getBoundingClientRect(), I = it.getBoundingClientRect(), S = sa.getBoundingClientRect();
+    const x = Math.max(I.right + 24, P.left - 113) - H.left;
+    const y = P.bottom - 64 - H.top;
+    const w = Math.max(40, S.left - 16 - H.left - x);
+    const h = Math.max(40, S.top + S.height / 2 - H.top - y);
+    const hook = Math.max(0, P.left - H.left - x);
+    tr.style.left = x + 'px'; tr.style.top = y + 'px'; tr.style.width = w + 'px'; tr.style.height = h + 'px';
+    tr.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    tr.querySelector('path')!.setAttribute('d', `M${hook} 0.5H0.5V${h - 0.5}H${w}`);
   };
   layoutTrait(); window.addEventListener('resize', layoutTrait); window.addEventListener('load', layoutTrait);
   // « voir plus » du texte d'intro
-  document.querySelectorAll<HTMLElement>('.intro-txt').forEach((p) => {
-    const txt = p.querySelector('.txt')!, b = p.querySelector('.more')!;
-    let open = false;
-    b.addEventListener('click', () => { open = !open; txt.textContent = open ? p.dataset.long! : p.dataset.short!; b.textContent = open ? p.dataset.less! : p.dataset.more!; layoutTrait(); });
-  });
 </script>
 
 <style>
@@ -199,14 +198,13 @@ const featured = visibleProjects.filter((p) => p.featured);
   .b-ux { left: 385px; top: 37px; }
   .b-ui { left: 26px; bottom: 137.65px; }
   .b-gr { right: 24.65px; top: 301px; }
-  .trait { position: absolute; left: calc(var(--layout-page-margin) + 571px); top: 478px; width: 340.5px; height: 545px; overflow: visible; pointer-events: none; z-index: 0; }
+  .trait { position: absolute; left: calc(var(--layout-page-margin) + 628px); top: 396px; width: 241px; height: 588px; overflow: visible; pointer-events: none; z-index: 0; }
   .cards-frame { position: relative; }
   .cards-frame::before, .cards-frame::after { content: ''; position: absolute; top: 0; bottom: 2px; width: 1px; background: #000; z-index: 2; pointer-events: none; opacity: 0; }
   .cards-frame::before { left: 0; } .cards-frame::after { right: 0; }
   .cards-frame.cut-l::before, .cards-frame.cut-r::after { opacity: 1; }
   .cards-zone { position: relative; width: 100%; margin-top: 94px; z-index: 1; }
-  .slide__title { background: var(--color-bg-surface); color: var(--color-text-primary); padding: 6px 20px 8px; border-radius: var(--radius-full); border: 1px solid var(--color-border-default); }
-  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.28), transparent 40%); pointer-events: none; }
+  .slide__cta { display: inline-flex; align-items: center; gap: 10px; }
   .slide__ui { z-index: 1; }
   .cards { width: 100%; position: relative; }
   .see-all { position: absolute; top: 412px; right: calc(var(--layout-page-margin) - 42px); display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
@@ -224,14 +222,14 @@ const featured = visibleProjects.filter((p) => p.featured);
   /* Projets */
   .proj { border: 1px solid #000; padding: 40px 83px 50px; display: flex; flex-direction: column; align-items: center; gap: 42px; }
   .proj > h2 { align-self: flex-start; }
-  .slider { position: relative; width: 100%; aspect-ratio: 1114 / 565; overflow: hidden; }
+  .slider { position: relative; width: 100%; aspect-ratio: 1063 / 665; overflow: hidden; }
   .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; pointer-events: none; }
   .slide.on { opacity: 1; pointer-events: auto; }
   .slide > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
   .slide:hover > img { transform: scale(1.03); }
   .slide__ui { position: absolute; left: 34px; right: 34px; top: 46px; bottom: 32px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
   .badge.static { position: static; }
-  .slide__bottom { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .slide__bottom { width: 100%; display: flex; justify-content: flex-end; align-items: center; }
   .nav-btn { position: absolute; top: 52%; width: 32px; height: 32px; padding: 0; background: none; border: 0; cursor: pointer; transform: translateY(-50%); }
   .nav-btn img { width: 32px; height: 32px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
   .dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
@@ -258,7 +256,8 @@ const featured = visibleProjects.filter((p) => p.featured);
   .hello__top { display: flex; flex-direction: column; gap: 24px; width: 100%; }
   .hello__top > h3 { margin-bottom: -8px; }
   .langs { display: flex; flex-direction: column; gap: 16px; }
-  .tools-more { display: none; align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .tools:not(.open) .extra { display: none; }
+  .tools-more { display: inline-block; align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1400px) {
@@ -286,9 +285,11 @@ const featured = visibleProjects.filter((p) => p.featured);
   }
   @media (max-width: 760px) {
     .proj { padding: 32px 20px; gap: 28px; }
-    .slider { aspect-ratio: 4 / 5; }
-    .slide__ui { left: 16px; right: 16px; top: 16px; bottom: 16px; }
-    .slide__bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .slider { aspect-ratio: 1063 / 665; }
+    .slide__ui { left: 12px; right: 12px; top: 12px; bottom: 30px; }
+    .slide .badge { display: none; }
+    .slide__cta { padding: 8px 16px; font-size: 14px; }
+    .slide__bottom { justify-content: flex-start; }
     .hello { padding: 24px; }
   }
   @media (max-width: 600px) {
@@ -314,7 +315,5 @@ const featured = visibleProjects.filter((p) => p.featured);
     .hphoto { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
     .tools { min-height: 0; }
     .skills > .btn { align-self: flex-start; }
-    .tools:not(.open) .extra { display: none; }
-    .tools-more { display: inline-block; }
   }
 </style>

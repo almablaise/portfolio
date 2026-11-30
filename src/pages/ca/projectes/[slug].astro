@@ -1,0 +1,10 @@
+---
+import View from '../../../views/Project.astro';
+import { projects } from '../../../data/projects';
+import { caseStudies } from '../../../data/caseStudies';
+export function getStaticPaths() {
+  return projects.filter((p) => !p.draft && caseStudies[p.slug]).map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+---
+<View lang="ca" slug={slug!} />
