@@ -1,0 +1,37 @@
+---
+// Bouton « tag ▾ » qui déroule une liste (domaines, outils…)
+interface Props { label: string; items: string[]; dataKey?: string }
+const { label, items, dataKey } = Astro.props;
+---
+<details class="dd" data-key={dataKey}>
+  <summary class="tag">{label}<img src="/images/icons/chevron-down.svg" alt="" /></summary>
+  <ul class="dd__list">{items.map((i) => <li>{i}</li>)}</ul>
+</details>
+<style>
+  .dd { position: relative; }
+  .dd summary { cursor: pointer; list-style: none; user-select: none; transition: background .2s, color .2s; }
+  .dd summary::-webkit-details-marker { display: none; }
+  .dd summary img { transition: transform .25s var(--ease), filter .2s; }
+  .dd summary:hover, .dd[open] summary { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+  .dd summary:hover img, .dd[open] summary img { filter: invert(1); }
+  .dd[open] summary img { transform: rotate(180deg); }
+  .dd__list { position: absolute; z-index: 15; top: calc(100% + 8px); left: 0; min-width: 220px; max-width: 300px; margin: 0; padding: 14px 16px; list-style: none; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; box-shadow: 0 10px 30px rgba(16,16,16,.08); animation: dd .25s var(--ease); }
+  @media (max-width: 640px) { .dd__list { min-width: 190px; max-width: calc(100vw - 40px); } }
+  .dd__list li::before { content: '• '; }
+  @keyframes dd { from { opacity: 0; transform: translateY(-6px); } }
+</style>
+<script>
+  // Un seul menu ouvert à la fois, fermeture au clic ailleurs
+  if (!(window as any).__ddInit) {
+    (window as any).__ddInit = true;
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll<HTMLDetailsElement>('details.dd[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; });
+    });
+    document.querySelectorAll<HTMLDetailsElement>('details.dd').forEach((d) => d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      document.querySelectorAll<HTMLDetailsElement>('details.dd[open]').forEach((o) => { if (o !== d) o.open = false; });
+      const list = d.querySelector<HTMLElement>('.dd__list');
+      if (list) { list.style.left = '0'; list.style.right = 'auto'; const r = list.getBoundingClientRect(); if (r.right > window.innerWidth - 12) { list.style.left = 'auto'; list.style.right = '0'; } }
+    }));
+  }
+</script>

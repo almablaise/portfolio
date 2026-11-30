@@ -1,22 +1,25 @@
 ---
-import { testimonials as defaults, type Testimonial } from '../data/site';
-interface Props { title?: string; items?: Testimonial[]; surface?: boolean }
-const { title = 'Recommandations', items = defaults, surface = false } = Astro.props;
+import { testimonials as defaults, showTestimonials, type Testimonial } from '../data/site';
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang; title?: string; items?: Testimonial[]; surface?: boolean; id?: string }
+const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = Astro.props;
 ---
-<section class="wrap reco reveal">
-  <h2 class="t-h1">{title}</h2>
-  <div class:list={['hscroll bleed-right list', { single: items.length === 1 }]}>
-    {items.map((t) => (
-      <article class:list={['card sig-tr', { surface }]}>
-        <p class="t-body">{t.text}</p>
-        <div class="author">
-          <span class="avatar"></span>
-          <span><span class="t-strong">{t.name}</span><br /><span class="t-small muted">{t.role}</span></span>
-        </div>
-      </article>
-    ))}
-  </div>
-</section>
+{showTestimonials && (
+  <section class="wrap reco reveal" id={id}>
+    <h2 class="t-h1">{title}</h2>
+    <div class:list={['hscroll bleed-right list', { single: items.length === 1 }]}>
+      {items.map((t) => (
+        <article class:list={['card sig-tr', { surface }]}>
+          <p class="t-body">{t.text}</p>
+          <div class="author">
+            <span class="avatar"></span>
+            <span><span class="t-strong">{t.name}</span><br /><span class="t-small muted">{t.role}</span></span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
 <style>
   .reco { display: flex; flex-direction: column; gap: 42px; }
   .card { width: 411px; min-height: 319px; border: 1px solid var(--color-border-default); padding: var(--space-8) var(--space-6); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }

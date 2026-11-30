@@ -1,41 +1,45 @@
 ---
 import { site } from '../data/site';
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
 ---
 <section id="contact" class="wrap contact reveal">
   <div class="head">
-    <h2 class="t-h1">Travaillons ensemble !</h2>
-    <p class="t-body">Un projet, une idée, une question ? Écris-moi, je te réponds rapidement.</p>
+    <h2 class="t-h1">{t.workTogether}</h2>
+    <p class="t-body">{t.workSub}</p>
   </div>
   <div class="row">
     <img class="sig" src="/images/home/signature.png" alt="" width="192" height="331" />
-    <form class="form" data-mail={site.email}>
+    <form class="form" data-mail={site.email} data-subject={t.contactSubject}>
       <div class="two">
-        <input class="field" name="prenom" placeholder="Prénom" aria-label="Prénom" />
-        <input class="field" name="nom" placeholder="Nom" aria-label="Nom" />
+        <input class="field" name="prenom" placeholder={t.firstName} aria-label={t.firstName} />
+        <input class="field" name="nom" placeholder={t.lastName} aria-label={t.lastName} />
       </div>
-      <input class="field" name="email" type="email" placeholder="E-mail" aria-label="E-mail" required />
-      <input class="field" name="tel" type="tel" placeholder="Téléphone" aria-label="Téléphone" />
-      <textarea class="field area" name="message" placeholder="Ton message" aria-label="Ton message" required></textarea>
-      <button class="btn" type="submit">Me contacter</button>
+      <input class="field" name="email" type="email" placeholder={t.email} aria-label={t.email} required />
+      <input class="field" name="tel" type="tel" placeholder={t.phone} aria-label={t.phone} />
+      <textarea class="field area" name="message" placeholder={t.message} aria-label={t.message} required></textarea>
+      <button class="btn" type="submit">{t.contact}</button>
     </form>
     <div class="infos">
-      <h3 class="t-h2">Infos</h3>
+      <h3 class="t-h2">{t.infos}</h3>
       <a class="info" href={`mailto:${site.email}`}>
         <span class="icon-circle"><img src="/images/icons/mail.svg" alt="" /></span>
-        <span><span class="t-small muted">Mail</span><br /><span class="t-strong">{site.email}</span></span>
+        <span><span class="t-small muted">{t.mail}</span><br /><span class="t-strong">{site.email}</span></span>
       </a>
       <div class="info">
         <span class="icon-circle"><img src="/images/icons/location.svg" alt="" /></span>
-        <span><span class="t-small muted">Localisation</span><br /><span class="t-strong">{site.city}</span></span>
+        <span><span class="t-small muted">{t.location}</span><br /><span class="t-strong">{t.city}</span></span>
       </div>
-      <a class="info" href={site.linkedin || '#'} target="_blank" rel="noopener">
+      <a class="info" href={site.linkedin} target="_blank" rel="noopener">
         <span class="icon-circle"><img src="/images/icons/linkedin.svg" alt="" /></span>
         <span><span class="t-small muted">LinkedIn</span><br /><span class="t-strong">Alma Blaise</span></span>
       </a>
       <div class="more">
-        <p class="t-small muted">Retrouvez d'autres projets sur :</p>
+        <p class="t-small muted">{t.otherProjects}</p>
         <div class="soc">
-          <a class="icon-circle" href={site.instagram || '#'} target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/icons/instagram.svg" alt="" /></a>
+          {site.instagram && <a class="icon-circle" href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/icons/instagram.svg" alt="" /></a>}
           <a class="icon-circle" href={site.behance} target="_blank" rel="noopener" aria-label="Behance"><img src="/images/icons/behance.svg" alt="" /></a>
         </div>
       </div>
@@ -50,7 +54,7 @@ import { site } from '../data/site';
       const d = new FormData(f);
       const who = `${d.get('prenom') ?? ''} ${d.get('nom') ?? ''}`.trim();
       const body = `${d.get('message')}\n\n${who}\n${d.get('email')}\n${d.get('tel') ?? ''}`;
-      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent('Contact portfolio' + (who ? ' — ' + who : ''))}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${f.dataset.mail}?subject=${encodeURIComponent((f.dataset.subject || '') + (who ? ' — ' + who : ''))}&body=${encodeURIComponent(body)}`;
     })
   );
 </script>
@@ -72,5 +76,5 @@ import { site } from '../data/site';
   .more { display: flex; flex-direction: column; gap: 4px; }
   .soc { display: flex; gap: var(--space-3); }
   @media (max-width: 1240px) { .sig { display: none; } .form { flex: 1; width: auto; } }
-  @media (max-width: 820px) { .row { flex-direction: column; } .form, .infos { width: 100%; } }
+  @media (max-width: 820px) { .row { flex-direction: column; } .form, .infos { width: 100%; } .form .btn { align-self: center; } .head { text-align: center; align-items: center; } .infos { align-items: center; } .infos h3 { text-align: center; } .more { align-items: center; text-align: center; } }
 </style>

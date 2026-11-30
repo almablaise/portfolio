@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Contact from '../components/Contact.astro';
+import Dropdown from '../components/Dropdown.astro';
+import { visibleProjects } from '../data/projects';
+import { caseStudies, type Kind } from '../data/caseStudies';
+import { lorem, showTestimonials } from '../data/site';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const cs = caseStudies[slug];
+const others = visibleProjects.filter((p) => p.slug !== slug && p.featured);
+const pills: { kind: Kind; label: string }[] = [
+  { kind: 'ux', label: 'UX' },
+  { kind: 'ui', label: 'UI' },
+  { kind: 'photo', label: 'Photo Montage' },
+  { kind: 'branding', label: 'Branding' },
+];
+const firstOf = (k: Kind) => cs.sections.findIndex((s) => s.kind === k);
+const uniq = (a: string[]) => [...new Set(a)];
+const heroLists = [
+  { label: 'UX design', items: uniq(cs.sections.filter((s) => s.kind === 'ux').flatMap((s) => s.domains[lang])) },
+  { label: 'UI design', items: uniq(cs.sections.filter((s) => s.kind === 'ui').flatMap((s) => s.domains[lang])) },
+  { label: 'Branding', items: uniq(cs.sections.filter((s) => s.kind === 'branding' || s.kind === 'photo').flatMap((s) => s.domains[lang])) },
+].filter((l) => l.items.length);
+---
+<Base lang={lang} page="project" slug={slug} title={cs.title} bg={cs.bg} description={cs.intro[lang][0]}>
+  <section class="wrap hero">
+    <div class="hero__top">
+      <div class="hero__title">
+        {cs.logo ? <img class="logo" src={cs.logo} alt="" width="64" height="64" /> : <span class="logo logo--empty"></span>}
+        <h1 class="t-h1">{cs.title}</h1>
+      </div>
+      <div class="tags">{heroLists.map((l) => <Dropdown label={l.label} items={l.items} />)}</div>
+    </div>
+    <div class:list={['intro t-body-lg', { wide: cs.wide }]}>{cs.intro[lang].map((p) => <p>{p}</p>)}</div>
+    {showTestimonials && <a href="#recommandations" class="btn">{t.seeReco}</a>}
+  </section>
+
+  <div class:list={['wrap sections', { wide: cs.wide }]}>
+    {cs.sections.map((s, i) => (
+      <section class="case sig-tr reveal" id={`partie-${i + 1}`}>
+        <div class="case__head">
+          <nav class="pills" aria-label={t.parts}>
+            {pills.map((p) => {
+              const idx = firstOf(p.kind);
+              return idx >= 0
+                ? <a href={`#partie-${idx + 1}`} class:list={['pill', { on: p.kind === s.kind }]}>{p.label}</a>
+                : <span class="pill off">{p.label}</span>;
+            })}
+          </nav>
+          <div class="case__txt">
+            <div class="case__row">
+              <h2 class="t-h2">{s.title[lang]}</h2>
+              <div class="tags">
+                <Dropdown label={s.tag} items={s.domains[lang]} />
+                <Dropdown label={t.toolsTag} items={s.tools} />
+              </div>
+            </div>
+            <div class="case__body t-body">
+              <div class="short">
+                {s.paras[lang].map((p, j) => (
+                  <p>{p}{j === s.paras[lang].length - 1 && !s.bullets && s.more ? <> <button class="more" type="button">{t.moreBtn}</button></> : null}</p>
+                ))}
+                {s.bullets && <ul>{s.bullets[lang].map((b) => <li>{b}</li>)}</ul>}
+                {s.after?.[lang].map((p) => <p>{p}</p>)}
+              </div>
+              {s.more && (
+                <div class="long" hidden>
+                  <Fragment set:html={s.more[lang]} />
+                  <button class="less" type="button">{t.lessBtn}</button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {s.visuals.length > 0 ? (
+          <div class="carousel" data-carousel>
+            <div class="track">
+              {s.visuals.map((src, n) => (
+                <div class="slide"><img src={src} alt={`${s.title[lang]} — ${n + 1}`} loading="lazy" width="1063" height="665" /></div>
+              ))}
+            </div>
+            {s.visuals.length > 1 && (
+              <>
+                <button class="arrow prev" type="button" aria-label={t.prev}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="arrow next" type="button" aria-label={t.next}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="count"><span class="cur">1</span> / {s.visuals.length}</div>
+              </>
+            )}
+          </div>
+        ) : <div class="carousel"><div class="ph"></div></div>}
+
+        {s.learned && (
+          <div class="learned">
+            <h3 class="t-h3">{t.learned}</h3>
+            <ul class="t-body">{s.learned[lang].map((l) => <li><strong>{l.strong}</strong> {l.text}</li>)}</ul>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  {cs.team && (
+    <section class="team">
+      <div class="wrap team__txt reveal">
+        <h2 class="t-h1">{cs.team.title[lang]}</h2>
+        <p class="t-body-lg">{cs.team.text[lang]}</p>
+      </div>
+      <div class="wrap"><div class="hscroll bleed-right team__photos" data-auto="0.3">
+        {cs.team.photos.map((src) => <img src={src} alt="Jumanji Studio" loading="lazy" />)}
+      </div></div>
+    </section>
+  )}
+
+  <div class="gap-120"></div>
+  <Testimonials lang={lang} id="recommandations" title={cs.recoTitle[lang]} surface items={cs.reco.map((r) => ({ text: lorem, name: r.name, role: r.role }))} />
+
+  {others.length > 0 && (
+    <section class="wrap others reveal">
+      <h2 class="t-h1">{t.othersTitle}</h2>
+      <div class="hscroll bleed-right" data-auto="0.35">{others.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+    </section>
+  )}
+
+  <div style="height:150px"></div>
+  <Contact lang={lang} />
+  <div style="height:105px"></div>
+</Base>
+
+<script>
+  // Voir plus / voir moins
+  document.querySelectorAll<HTMLElement>('.case__body').forEach((body) => {
+    const short = body.querySelector<HTMLElement>('.short'), long = body.querySelector<HTMLElement>('.long');
+    if (!short || !long) return;
+    body.querySelector('.more')?.addEventListener('click', () => { short.hidden = true; long.hidden = false; });
+    body.querySelector('.less')?.addEventListener('click', () => { long.hidden = true; short.hidden = false; body.closest('.case')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+
+  // Carrousels de photos : flèches, glisser, défilement automatique doux
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
+    const track = c.querySelector<HTMLElement>('.track')!;
+    const n = track.children.length;
+    if (n < 2) return;
+    const cur = c.querySelector('.cur');
+    const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => {
+      const k = (i + n) % n;
+      track.querySelectorAll('img').forEach((im, j) => { if (Math.abs(j - k) <= 1) im.loading = 'eager'; });
+      track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' });
+    };
+    track.addEventListener('scroll', () => { if (cur) cur.textContent = String(idx() + 1); }, { passive: true });
+    let timer = 0, visible = false, hover = false;
+    const auto = () => { clearInterval(timer); if (reduce) return; timer = window.setInterval(() => { if (visible && !hover) go(idx() + 1); }, 4500); };
+    c.querySelector('.prev')?.addEventListener('click', () => { go(idx() - 1); auto(); });
+    c.querySelector('.next')?.addEventListener('click', () => { go(idx() + 1); auto(); });
+    c.addEventListener('mouseenter', () => (hover = true));
+    c.addEventListener('mouseleave', () => (hover = false));
+    track.addEventListener('touchstart', () => auto(), { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 }).observe(c);
+    auto();
+  });
+</script>
+
+<style>
+  .gap-120 { height: 120px; }
+  .hero { padding-top: 47px; display: flex; flex-direction: column; align-items: center; gap: 42px; }
+  .hero__top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .hero__title { display: flex; align-items: center; gap: var(--space-4); }
+  .logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .logo--empty { display: inline-block; background: #fff; }
+  .intro { width: 100%; display: flex; flex-direction: column; gap: 28px; margin-top: -13px; }
+  .intro p { max-width: 954px; }
+  .intro.wide p { max-width: none; }
+
+  .sections { display: flex; flex-direction: column; gap: 100px; margin-top: 140px; }
+  .sections.wide { margin-top: 140px; }
+  .case { background: #fff; border: 1px solid #000; padding: 89px 109px 90px; display: flex; flex-direction: column; gap: 54px; scroll-margin-top: 24px; }
+  .case__head { display: flex; gap: 24px; align-items: flex-start; }
+  .pills { width: 84px; flex-shrink: 0; display: flex; flex-direction: column; gap: 5.3px; margin-top: 6px; }
+  .pill { display: flex; justify-content: center; align-items: center; width: 84px; padding: 7px 10px; border-radius: 19px; background: #fff; border: .5px solid #101010; font-size: 8px; line-height: 11px; font-weight: 500; opacity: .5; white-space: nowrap; transition: opacity .2s; }
+  a.pill:hover { opacity: 1; }
+  .pill.on { background: #dfe7ff; border: 1px solid #101010; font-weight: 700; opacity: 1; }
+  .pill.off { opacity: .25; }
+  .case__txt { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .case__row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .case__row .tags { flex-wrap: nowrap; }
+  .case__body > div { display: flex; flex-direction: column; gap: 4px; }
+  .case__body > div[hidden] { display: none; }
+  .case__body ul { margin: 0; padding-left: 0; list-style: none; }
+  .case__body .short li::before { content: '• '; }
+  .case__body :global(ol) { margin: 4px 0; padding-left: 24px; }
+  .case__body :global(.long p) { margin: 4px 0; }
+  .more, .less { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .less { align-self: flex-start; margin-top: 8px; }
+
+  .carousel { position: relative; width: 100%; aspect-ratio: 1063 / 665; border: 1px solid var(--color-border-default); background: var(--page-bg); overflow: hidden; }
+  .track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .ph { width: 100%; height: 100%; background: var(--color-bg-placeholder); }
+  .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #101010; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s, background .2s; }
+  .arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
+  .prev { left: 16px; } .next { right: 16px; }
+  .count { position: absolute; right: 16px; bottom: 14px; padding: 4px 12px; border-radius: var(--radius-full); background: rgba(255,255,255,.92); border: 1px solid #101010; font-size: 13px; line-height: 18px; font-weight: 500; }
+
+  .learned { display: flex; flex-direction: column; gap: 16px; }
+  .learned ul { margin: 0; padding: 0; list-style: none; }
+  .learned li::before { content: '• '; }
+
+  .team { margin-top: 133px; display: flex; flex-direction: column; gap: 57px; }
+  .team__txt { display: flex; flex-direction: column; gap: 24px; }
+  .team__txt p { max-width: 954px; }
+  .team__photos { gap: 42px; }
+  .team__photos img { height: 665px; width: auto; max-width: none; border: 1px solid var(--color-border-default); object-fit: cover; }
+
+  .others { display: flex; flex-direction: column; gap: 42px; }
+
+  @media (max-width: 1100px) {
+    .case { padding: 48px 40px; gap: 36px; }
+    .case__row { flex-direction: column; align-items: flex-start; }
+    .team__photos img { height: 420px; }
+  }
+  @media (max-width: 760px) {
+    .hero__top, .hero__title { justify-content: center; text-align: center; }
+    .hero__title { flex-direction: column; }
+    .hero__top .tags { justify-content: center; }
+    .intro { text-align: center; }
+    .case { padding: 32px 20px; }
+    .case__head { flex-direction: column; align-items: center; }
+    .case__txt { width: 100%; }
+    .case__row { align-items: center; text-align: center; }
+    .case__row .tags { flex-wrap: wrap; justify-content: center; }
+    .case__body { text-align: left; }
+    .pills { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; margin: 0; }
+    .pill { width: auto; font-size: 11px; line-height: 14px; }
+    .sections, .sections.wide { gap: 40px; margin-top: 56px; }
+    .carousel { aspect-ratio: 4 / 3; }
+    .slide img { object-fit: contain; }
+    .arrow { width: 36px; height: 36px; }
+    .team__txt, .others { text-align: center; align-items: center; }
+    .others > .hscroll { align-self: stretch; text-align: left; }
+    .team__photos img { height: 280px; }
+    .logo { width: 48px; height: 48px; }
+    .learned { text-align: left; }
+  }
+</style>

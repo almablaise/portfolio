@@ -3,7 +3,7 @@
 export function getStaticPaths() {
   const old = ['capsule-club', 'rencontres-perdues', 'alba', 'jumanji-studio', 'memory', 'travel-beyond', 'homecycle', 'luciole', 'social-impact-visuals', 'bob', 'allride', 'emotiona'];
   const kept = ['allride', 'capsule-club', 'homecycle', 'jumanji-studio'];
-  return old.map((slug) => ({ params: { slug }, props: { to: kept.includes(slug) ? `/projets/${slug}` : '/projets' } }));
+  return old.map((slug) => ({ params: { slug }, props: { to: kept.includes(slug) ? `/es/proyectos/${slug}` : '/es/proyectos' } }));
 }
 const { to } = Astro.props;
 ---

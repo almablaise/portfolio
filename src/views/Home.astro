@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Clients from '../components/Clients.astro';
+import Contact from '../components/Contact.astro';
+import Dropdown from '../components/Dropdown.astro';
+import { visibleProjects } from '../data/projects';
+import { tools, languages, expertise, showTestimonials } from '../data/site';
+import { home, slides } from '../data/content';
+import { path, ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const featured = visibleProjects.filter((p) => p.featured);
+---
+<Base lang={lang} page="home">
+  <!-- Hero -->
+  <section class="wrap hero">
+    <div class="intro reveal">
+      <h1 class="t-display">{home.title[lang]}</h1>
+      <p class="t-body-lg intro-txt" data-short={home.introShort[lang]} data-long={home.introLong[lang]} data-more={t.more} data-less={t.less}>
+        <span class="txt">{home.introShort[lang]}</span> <button type="button" class="more">{t.more}</button>
+      </p>
+      <a href="#contact" class="btn">{home.cta[lang]}</a>
+    </div>
+    <div class="portrait sig-tl">
+      <img class="photo" src="/images/home/portrait-hero.webp" alt="Alma Blaise" width="526" height="589" />
+      <span class="badge b-ux" set:html={home.badges.ux} />
+      <span class="badge b-ui" set:html={home.badges.ui} />
+      <span class="badge b-gr" set:html={home.badges.graphic} />
+    </div>
+    <img class="trait" src="/images/icons/trait-hero.svg" alt="" aria-hidden="true" />
+    <div class="cards hscroll bleed-right" data-auto="0.35">
+      {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
+    </div>
+    <a href={path(lang, 'projects')} class="see-all">
+      <span>{t.seeAll}</span>
+      <img src="/images/icons/arrow-circle-29.svg" alt="" width="29" height="29" />
+    </a>
+  </section>
+
+  <!-- Outils + expertise -->
+  <section class="wrap skills reveal">
+    <div class="skills__row">
+      <div class="tools sig-tr">
+        <h2 class="t-h2">{t.tools}</h2>
+        <div class="tags">{tools.map((t) => <span class="tag">{t}</span>)}</div>
+      </div>
+      <div class="exp">
+        <h2 class="t-h2">{t.expertise}</h2>
+        <div class="tags">
+          {expertise.map((e) => <Dropdown label={e.label[lang]} items={e.items[lang]} />)}
+        </div>
+      </div>
+    </div>
+    <a href={path(lang, 'about')} class="btn btn--light">{t.aboutMore}</a>
+  </section>
+
+  {showTestimonials && <div class="gap-20"></div>}
+  <Testimonials lang={lang} />
+  <div class="gap-90"></div>
+  <Clients />
+  <div class="gap-109"></div>
+
+  <!-- Projets (diaporama) -->
+  <section class="wrap">
+    <div class="proj sig-bl reveal">
+      <h2 class="t-h1">{t.projects}</h2>
+      <div class="slider" data-slider>
+        {slides.map((s, i) => (
+          <a class:list={['slide', { on: i === 0 }]} href={path(lang, 'project', s.slug)} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
+            <img src={s.img} alt={s.title} loading={i === 0 ? undefined : 'lazy'} />
+            <div class="slide__ui">
+              <span class="badge static" set:html={s.badge} />
+              <div class="slide__bottom">
+                <p class="t-h2">{s.title}</p>
+                <span class="btn btn--light">{t.seeProject}</span>
+              </div>
+            </div>
+          </a>
+        ))}
+        <div class="dots">{slides.map((_, i) => <button class:list={['dot', { on: i === 0 }]} aria-label={`${i + 1}`}></button>)}</div>
+        <button class="nav-btn prev" aria-label={t.prev}><img src="/images/icons/chevron-left-light.svg" alt="" /></button>
+        <button class="nav-btn next" aria-label={t.next}><img src="/images/icons/chevron-right-light.svg" alt="" /></button>
+      </div>
+      <a href={path(lang, 'projects')} class="btn">{t.seeAllBtn}</a>
+    </div>
+  </section>
+
+  <div class="contact-zone">
+    <span class="vline" aria-hidden="true"></span>
+    <div class="gap-107"></div>
+    <Contact lang={lang} />
+    <div class="gap-78"></div>
+
+    <!-- Hello -->
+    <section class="wrap">
+      <div class="hello sig-tr reveal">
+        <div class="hello__left">
+          <div class="hportrait">
+            <img class="hphoto" src="/images/home/portrait-hello.webp" alt="Alma Blaise" width="387" height="689" />
+            <span class="badge h1b" set:html={home.helloBadges[lang][0]} />
+            <span class="badge h2b" set:html={home.helloBadges[lang][1]} />
+            <span class="badge h3b" set:html={home.helloBadges[lang][2]} />
+          </div>
+          <p class="t-h1 hello__title">{home.hello[lang]}</p>
+        </div>
+        <div class="hello__text">
+          <div class="hello__top">
+            <div class="t-body hello__p">{home.helloText[lang].map((p) => <p>{p}</p>)}</div>
+            <div class="langs">
+              <h3 class="t-h3">{t.languages}</h3>
+              <div class="tags">{languages[lang].map((l) => <span class="tag">{l}</span>)}</div>
+            </div>
+          </div>
+          <a href={path(lang, 'about')} class="btn">{t.helloMore}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="gap-116"></div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((el) => {
+    const slides = [...el.querySelectorAll<HTMLElement>('.slide')];
+    let i = 0;
+    const dots = [...el.querySelectorAll<HTMLElement>('.dot')];
+    let timer = 0;
+    const show = (n: number) => {
+      slides[i].classList.remove('on'); slides[i].setAttribute('aria-hidden', 'true'); slides[i].tabIndex = -1; dots[i]?.classList.remove('on');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('on'); slides[i].removeAttribute('aria-hidden'); slides[i].removeAttribute('tabindex'); dots[i]?.classList.add('on');
+      const img = slides[i].querySelector('img'); if (img) img.loading = 'eager';
+    };
+    const auto = () => { clearInterval(timer); timer = window.setInterval(() => show(i + 1), 4500); };
+    el.querySelector('.prev')?.addEventListener('click', (e) => { e.preventDefault(); show(i - 1); auto(); });
+    el.querySelector('.next')?.addEventListener('click', (e) => { e.preventDefault(); show(i + 1); auto(); });
+    dots.forEach((d, n) => d.addEventListener('click', (e) => { e.preventDefault(); show(n); auto(); }));
+    el.addEventListener('mouseenter', () => clearInterval(timer));
+    el.addEventListener('mouseleave', auto);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto();
+  });
+  // « voir plus » du texte d'intro
+  document.querySelectorAll<HTMLElement>('.intro-txt').forEach((p) => {
+    const txt = p.querySelector('.txt')!, b = p.querySelector('.more')!;
+    let open = false;
+    b.addEventListener('click', () => { open = !open; txt.textContent = open ? p.dataset.long! : p.dataset.short!; b.textContent = open ? p.dataset.less! : p.dataset.more!; });
+  });
+</script>
+
+<style>
+  .gap-20 { height: 20px; } .gap-90 { height: 90px; } .gap-107 { height: 107px; } .gap-78 { height: 78px; } .gap-116 { height: 116px; } .gap-109 { height: 109px; }
+
+  /* Hero : positions reprises de la maquette 1440 px */
+  .hero { position: relative; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; padding-bottom: 80px; }
+  .intro { width: 565px; margin-top: 128px; display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; position: relative; z-index: 1; }
+  .more { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .portrait { position: relative; width: 540px; height: 460px; margin: 40px 24px 0 0; border: 1px solid var(--color-border-default); overflow: hidden; background: var(--color-bg-page); z-index: 1; }
+  .photo { position: absolute; width: 526px; height: 589px; max-width: none; left: calc(50% + 18px); bottom: -1px; transform: translateX(-50%); object-fit: cover; }
+  .b-ux { left: 385px; top: 37px; }
+  .b-ui { left: 26px; bottom: 137.65px; }
+  .b-gr { right: 24.65px; top: 301px; }
+  .trait { position: absolute; left: calc(var(--layout-page-margin) + 571px); top: 478px; width: 340.5px; height: 545px; max-width: none; pointer-events: none; }
+  .cards { width: calc(100% + 0px); margin-top: 94px; position: relative; z-index: 1; }
+  .see-all { position: absolute; top: 1006px; right: calc(var(--layout-page-margin) - 42px); display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
+  .see-all img { transition: transform .3s var(--ease); }
+  .see-all:hover img { transform: translateX(4px); }
+
+  /* Outils */
+  .skills { display: flex; flex-direction: column; align-items: center; gap: 42px; }
+  .skills__row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .tools { width: 733px; min-height: 267px; padding: 72px 77px 49px 81px; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 24px; }
+  .exp { width: 433px; display: flex; flex-direction: column; gap: 24px; margin-right: 3px; }
+  a.tag:hover { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+  a.tag:hover img { filter: invert(1); }
+
+  /* Projets */
+  .proj { border: 1px solid #000; padding: 40px 83px 50px; display: flex; flex-direction: column; align-items: center; gap: 42px; }
+  .proj > h2 { align-self: flex-start; }
+  .slider { position: relative; width: 100%; aspect-ratio: 1114 / 565; overflow: hidden; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; pointer-events: none; }
+  .slide.on { opacity: 1; pointer-events: auto; }
+  .slide > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .slide:hover > img { transform: scale(1.03); }
+  .slide__ui { position: absolute; left: 34px; right: 34px; top: 46px; bottom: 32px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+  .badge.static { position: static; }
+  .slide__bottom { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+  .nav-btn { position: absolute; top: 52%; width: 32px; height: 32px; padding: 0; background: none; border: 0; cursor: pointer; transform: translateY(-50%); }
+  .nav-btn img { width: 32px; height: 32px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
+  .dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid #fff; background: rgba(255,255,255,.35); cursor: pointer; transition: background .2s, transform .2s; }
+  .dot.on { background: #fff; transform: scale(1.25); }
+  .hello__p { display: flex; flex-direction: column; }
+  .prev { left: 24px; } .next { right: 24px; }
+
+  /* Zone contact + hello, reliée par le trait vertical */
+  .contact-zone { position: relative; }
+  .vline { position: absolute; top: 0; height: 703px; width: 1px; background: #000; left: calc(50% + 228px); z-index: 0; }
+  .contact-zone :global(.contact) { position: relative; z-index: 1; }
+  .contact-zone :global(.contact .head) { background: transparent; }
+
+  .hello { position: relative; z-index: 1; background: #fff; border: 1px solid #000; min-height: 622px; padding: 53px 32px 40px 62px; display: flex; gap: 47px; }
+  .hello__left { width: 431px; flex-shrink: 0; display: flex; flex-direction: column; }
+  .hportrait { position: relative; width: 431px; height: 418px; border: .909px solid var(--color-border-default); border-top-left-radius: 90.87px; overflow: hidden; }
+  .hphoto { position: absolute; left: 43.09px; top: -86.91px; width: 387px; height: 689px; max-width: none; object-fit: cover; transform: scaleX(-1); }
+  .h1b { right: 9.74px; top: 16.09px; }
+  .h2b { left: 18.09px; top: 205.09px; }
+  .h3b { right: 9.74px; bottom: 15.74px; }
+  .hello__title { margin: 23px 0 0 -12px; width: 432px; text-align: center; }
+  .hello__text { width: 628px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .hello__top { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+  .langs { display: flex; flex-direction: column; gap: 16px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1400px) {
+    .see-all { right: var(--layout-page-margin); }
+    .vline { display: none; }
+  }
+  @media (max-width: 1240px) {
+    .trait { display: none; }
+    .hero { gap: 40px; }
+    .intro { margin-top: 40px; width: 100%; max-width: 640px; }
+    .portrait { margin: 0; }
+    .cards { margin-top: 0; }
+    .see-all { position: static; margin-left: auto; margin-top: 24px; }
+    .skills__row { flex-direction: column; align-items: flex-start; }
+    .tools { width: 100%; padding: 48px; }
+    .exp { width: auto; }
+    .hello { flex-direction: column; padding: 48px; }
+    .hello__text { width: 100%; }
+  }
+  @media (max-width: 760px) {
+    .proj { padding: 32px 20px; gap: 28px; }
+    .slider { aspect-ratio: 4 / 5; }
+    .slide__ui { left: 16px; right: 16px; top: 16px; bottom: 16px; }
+    .slide__bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .hello { padding: 24px; }
+  }
+  @media (max-width: 600px) {
+    .portrait { width: 100%; height: 400px; }
+    .photo { width: 100%; height: auto; left: 50%; }
+    .b-ux { left: auto; right: 10px; top: 10px; }
+    .b-ui { left: 10px; bottom: 130px; }
+    .b-gr { right: 10px; top: auto; bottom: 10px; }
+    .badge { width: 100px; height: 100px; font-size: 15px; line-height: 18px; }
+    .hello__left, .hportrait { width: 100%; }
+    .hello__title { width: 100%; margin: 20px 0 0; }
+    .tools { padding: 28px 20px; }
+    .intro { align-items: center; text-align: center; }
+    .hero { justify-content: center; }
+    .portrait { margin: 0 auto; }
+    .see-all { margin: 24px auto 0; font-size: 20px; text-align: center; }
+    .skills__row { align-items: center; }
+    .tools, .exp { align-items: center; text-align: center; }
+    .tools .tags, .exp .tags { justify-content: center; }
+    .proj > h2 { align-self: center; }
+    .hello__left { align-items: center; }
+    .hello__text { align-items: center; text-align: center; }
+    .langs .tags { justify-content: center; }
+    .hportrait { max-width: 431px; }
+  }
+</style>

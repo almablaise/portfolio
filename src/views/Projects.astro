@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Clients from '../components/Clients.astro';
+import Contact from '../components/Contact.astro';
+import Dropdown from '../components/Dropdown.astro';
+import { visibleProjects } from '../data/projects';
+import { site, expertise, showTestimonials } from '../data/site';
+import { catalogue } from '../data/content';
+import { ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+// Ordre de la page « Mes projets »
+const order = ['homecycle', 'capsule-club', 'jumanji-studio', 'allride', 'gaiaconnect', 'marion-cas', 'choregraphy'];
+const list = visibleProjects.filter((p) => p.listed !== false).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+---
+<Base lang={lang} page="projects" title={catalogue.title[lang]} description={catalogue.intro[lang]}>
+  <section class="wrap head reveal center-m">
+    <h1 class="t-display">{catalogue.title[lang]}</h1>
+    <p class="t-body-lg">{catalogue.intro[lang]}</p>
+  </section>
+
+  <section class="wrap uxui">
+    <div class="bar">
+      <h2 class="t-h1">{catalogue.uxui[lang]}</h2>
+      <div class="exp">
+        <h3 class="t-h2">{t.expertise}</h3>
+        <div class="tags filters">
+          {expertise.map((e) => (
+            <Dropdown label={e.label[lang]} items={e.items[lang]} dataKey={e.key} />
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      {list.map((p) => <ProjectCard p={p} lang={lang} excerpt />)}
+    </div>
+    <a href="#contact" class="btn contact-btn">{t.contact}</a>
+  </section>
+
+  <section class="wrap">
+    <div class="graphic sig-tr reveal">
+      <img src="/images/projects/graphic-design.jpg" alt="" width="489" height="411" loading="lazy" />
+      <div class="graphic__txt">
+        <div class="gt">
+          <h2 class="t-h1">{catalogue.graphicTitle[lang]}</h2>
+          <p class="t-body-lg">{catalogue.graphicText[lang]}</p>
+        </div>
+        <a class="btn" href={site.behance} target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:63px"></div>
+  <Testimonials lang={lang} />
+  <div style="height:67px"></div>
+  <Clients />
+  <div style="height:69px"></div>
+  <Contact lang={lang} />
+  <div style="height:165px"></div>
+</Base>
+
+<script>
+  // Domaines d'expertise : ouvrir un menu filtre aussi les projets (aussi via ?filtre=ux)
+  const dds = [...document.querySelectorAll<HTMLDetailsElement>('.filters details.dd')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.grid .pcard')];
+  const apply = () => {
+    const open = dds.find((d) => d.open)?.dataset.key;
+    cards.forEach((c) => (c.style.display = !open || c.dataset.cats?.split(' ').includes(open) ? '' : 'none'));
+  };
+  dds.forEach((d) => d.addEventListener('toggle', () => setTimeout(apply)));
+  const q = new URLSearchParams(location.search).get('filtre');
+  if (q) { const d = dds.find((x) => x.dataset.key === q); if (d) d.open = true; }
+</script>
+
+<style>
+  .head { padding-top: 180px; display: flex; flex-direction: column; gap: var(--space-6); }
+  .head > * { max-width: 696px; }
+  .uxui { padding-top: 67px; display: flex; flex-direction: column; align-items: center; }
+  .bar { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+  .bar h2 { margin-top: 4px; }
+  .exp { width: 433px; display: flex; flex-direction: column; gap: 24px; margin-top: -4px; }
+  .grid { width: 100%; margin-top: 89px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 24px; }
+  .grid :global(.pcard) { width: auto; min-height: 432px; }
+  .contact-btn { margin-top: 80px; }
+
+  .graphic { margin-top: 26px; min-height: 411px; display: flex; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); overflow: hidden; }
+  .graphic img { width: 489px; flex-shrink: 0; object-fit: cover; }
+  .graphic__txt { padding: 47px 60px 46px 29px; display: flex; flex-direction: column; gap: 80px; align-items: flex-start; }
+  .gt { display: flex; flex-direction: column; gap: 52px; }
+  .gt p { max-width: 678px; }
+
+  @media (max-width: 1100px) {
+    .head { padding-top: 80px; }
+    .grid { grid-template-columns: repeat(2, 1fr); margin-top: 48px; }
+    .exp { width: auto; }
+    .graphic { flex-direction: column; }
+    .graphic img { width: 100%; height: 320px; }
+    .graphic__txt { padding: 32px; gap: 40px; }
+    .gt { gap: 24px; }
+  }
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; justify-items: center; }
+    .grid :global(.pcard) { width: 100%; }
+    .bar, .exp { align-items: center; text-align: center; justify-content: center; }
+    .filters { justify-content: center; }
+    .graphic__txt { align-items: center; text-align: center; }
+  }
+</style>

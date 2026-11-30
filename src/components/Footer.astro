@@ -1,34 +1,45 @@
 ---
 import { site } from '../data/site';
+import { visibleProjects } from '../data/projects';
+import { path, ui, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
 const socials = [
   { href: `mailto:${site.email}`, icon: 'mail', label: 'E-mail' },
   { href: site.linkedin, icon: 'linkedin', label: 'LinkedIn' },
   { href: site.behance, icon: 'behance', label: 'Behance' },
   { href: site.instagram, icon: 'instagram', label: 'Instagram' },
-];
+].filter((s) => s.href);
 ---
 <footer class="footer">
   <div class="wrap footer__in">
     <div class="top">
       <div class="id">
-        <p class="word">Alma Blaise</p>
-        <p class="t-small">Basée à Barcelone depuis 2022.<br />Découvrez mon travail dans mon portfolio.<br />© Alma Blaise 2026. Tous droits réservés.</p>
+        <a href={path(lang, 'home')} class="word">Alma Blaise</a>
+        <p class="t-small">{t.footerLines.map((l, i) => <>{l}{i < t.footerLines.length - 1 && <br />}</>)}</p>
       </div>
       <div class="links">
-        <a href="#">Mentions légales</a>
-        <a href="#">Politique de confidentialité</a>
-        <a href="#contact">Me contacter</a>
+        <details class="cat">
+          <summary>{t.projects}<img src="/images/icons/chevron-down.svg" alt="" /></summary>
+          <ul>
+            <li><a href={path(lang, 'projects')}>{t.allProjects}</a></li>
+            {visibleProjects.map((p) => <li><a href={path(lang, 'project', p.slug)}>{p.title}</a></li>)}
+          </ul>
+        </details>
+        <a href={path(lang, 'about')}>{t.about}</a>
+        <a href="#contact">{t.contact}</a>
       </div>
     </div>
     <div class="bottom">
       <div class="social">
         {socials.map((s) => (
-          <a class="icon-circle light" href={s.href || '#'} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={s.label}>
+          <a class="icon-circle light" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={s.label}>
             <img src={`/images/icons/${s.icon}-light.svg`} alt="" width="20" height="20" />
           </a>
         ))}
       </div>
-      <p class="t-body">{site.domain}</p>
+      <a class="t-body url" href={site.url}>{site.urlLabel}</a>
     </div>
   </div>
 </footer>
@@ -38,11 +49,23 @@ const socials = [
   .top { display: flex; justify-content: space-between; gap: var(--space-8); flex-wrap: wrap; }
   .id { display: flex; flex-direction: column; gap: var(--space-3); }
   .word { font-weight: 700; font-size: 28px; line-height: 1.2; }
-  .links { display: flex; gap: var(--space-8); font-size: 18px; line-height: 28px; flex-wrap: wrap; }
-  .links a { text-decoration: underline; text-underline-offset: 3px; }
-  .links a:hover { opacity: .7; }
+  .links { display: flex; gap: var(--space-8); font-size: 18px; line-height: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .links > a, .cat summary { text-decoration: underline; text-underline-offset: 3px; }
+  .links a:hover, .cat summary:hover { opacity: .7; }
+  .cat summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  .cat summary::-webkit-details-marker { display: none; }
+  .cat summary img { width: 16px; height: 16px; filter: invert(1); transition: transform .25s; }
+  .cat[open] summary img { transform: rotate(180deg); }
+  .cat ul { list-style: none; margin: 10px 0 0; padding: 0 0 0 2px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 22px; }
   .bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); flex-wrap: wrap; }
   .social { display: flex; gap: var(--space-3); }
   .icon-circle.light { border-color: var(--color-border-inverse); }
   .icon-circle.light:hover { background: #2a2a2a; }
+  .url:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .top, .bottom, .id, .links { align-items: center; text-align: center; justify-content: center; }
+    .top { flex-direction: column; }
+    .links { flex-direction: column; gap: 14px; }
+    .cat ul { align-items: center; }
+  }
 </style>

@@ -35,7 +35,7 @@
 @media (max-width: 640px)  { :root { --layout-page-margin: 20px; --radius-signature: 48px; } }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--page-bg, var(--color-bg-page));
@@ -45,6 +45,7 @@ body {
   line-height: 24px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -128,3 +129,13 @@ a.icon-circle:hover { background: var(--color-bg-surface); }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Listes qui défilent toutes seules */
+.hscroll[data-auto] { scroll-snap-type: none; }
+
+/* Mobile : tout centrer et éviter les débordements */
+@media (max-width: 640px) {
+  .bleed-right { margin-right: calc(-1 * var(--layout-page-margin)); }
+  .center-m { text-align: center; align-items: center !important; justify-content: center !important; }
+  .center-m .tags { justify-content: center; }
+}

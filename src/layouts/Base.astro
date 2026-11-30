@@ -2,26 +2,32 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; bg?: string }
-const { title, description = "Alma Blaise, designer UX/UI et graphiste à Barcelone. Start-ups de l'innovation et de l'impact positif.", bg } = Astro.props;
-const full = title ? `${title} — Alma Blaise` : 'Alma Blaise — Designer UX/UI & graphiste';
+import { langs, path, ui, type Lang, type PageKey } from '../i18n';
+import { site } from '../data/site';
+interface Props { lang: Lang; page: PageKey; slug?: string; title?: string; description?: string; bg?: string }
+const { lang, page, slug, title, description, bg } = Astro.props;
+const t = ui[lang];
+const full = title ? `${title} — Alma Blaise` : t.metaTitle;
+const desc = description ?? t.metaDesc;
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <meta property="og:title" content={full} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={desc} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={site.url + path(l, page, slug)} />)}
   </head>
   <body style={bg ? `--page-bg:${bg}` : undefined}>
-    <Header />
+    <Header lang={lang} page={page} slug={slug} />
     <main><slot /></main>
-    <Footer />
+    <Footer lang={lang} />
     <script>
+      // Apparition au défilement
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) els.forEach((e) => e.classList.add('in'));
       else {
@@ -31,6 +37,37 @@ const full = title ? `${title} — Alma Blaise` : 'Alma Blaise — Designer UX/U
         );
         els.forEach((e) => io.observe(e));
       }
+
+      // Défilement automatique lent des listes de cartes (data-auto)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLElement>('[data-auto]').forEach((el) => {
+        const kids = [...el.children];
+        if (kids.length < 2) return;
+        kids.forEach((k) => { const c = k.cloneNode(true) as HTMLElement; c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1')); el.appendChild(c); });
+        if (reduce) return;
+        const speed = Number(el.dataset.auto) || 0.4;
+        let pos = 0, paused = false, timer = 0;
+        const pause = () => { paused = true; clearTimeout(timer); };
+        const resume = (ms = 2500) => { clearTimeout(timer); timer = window.setTimeout(() => { pos = el.scrollLeft; paused = false; }, ms); };
+        el.addEventListener('mouseenter', pause);
+        el.addEventListener('mouseleave', () => resume(400));
+        el.addEventListener('touchstart', pause, { passive: true });
+        el.addEventListener('touchend', () => resume(), { passive: true });
+        el.addEventListener('wheel', () => { pause(); resume(); }, { passive: true });
+        el.addEventListener('focusin', pause);
+        let visible = true;
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el);
+        const half = () => el.scrollWidth / 2;
+        const step = () => {
+          if (!paused && visible) {
+            pos += speed;
+            if (pos >= half()) pos -= half();
+            el.scrollLeft = pos;
+          } else if (paused && el.scrollLeft >= half()) { el.scrollLeft -= half(); }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
     </script>
   </body>
 </html>

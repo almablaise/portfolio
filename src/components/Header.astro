@@ -1,17 +1,30 @@
 ---
-const path = Astro.url.pathname;
+import { langs, path, ui, type Lang, type PageKey } from '../i18n';
+interface Props { lang: Lang; page: PageKey; slug?: string }
+const { lang, page, slug } = Astro.props;
+const t = ui[lang];
+const items: { key: PageKey; label: string }[] = [
+  { key: 'home', label: t.home },
+  { key: 'projects', label: t.projects },
+  { key: 'about', label: t.about },
+];
+const active = page === 'project' ? 'projects' : page;
 ---
 <header class="header">
   <div class="header__in">
-    <a href="/" class="brand" aria-label="Alma Blaise — accueil">
+    <a href={path(lang, 'home')} class="brand" aria-label="Alma Blaise">
       <img src="/images/logo-mark.png" alt="" width="40" height="69" />
       <span>Alma Blaise</span>
     </a>
-    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="burger" aria-label={t.menu} aria-expanded="false"><span></span><span></span></button>
     <nav class="nav">
-      <a href="/projets" class:list={[{ on: path.startsWith('/projets') }]}>Projets</a>
-      <a href="/a-propos" class:list={[{ on: path.startsWith('/a-propos') }]}>À propos</a>
-      <a href="#contact" class="btn">Me contacter</a>
+      {items.map((i) => <a href={path(lang, i.key)} class:list={['link', { on: active === i.key }]}>{i.label}</a>)}
+      <div class="langs" aria-label="Langue / Language / Idioma">
+        {langs.map((l) => (
+          <a href={path(l, page, slug)} hreflang={l} class:list={{ on: l === lang }} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+        ))}
+      </div>
+      <a href="#contact" class="btn">{t.contact}</a>
     </nav>
   </div>
 </header>
@@ -24,23 +37,30 @@ const path = Astro.url.pathname;
   document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 </script>
 <style>
-  .header { height: 120px; display: flex; align-items: center; position: relative; z-index: 20; }
+  .header { height: 120px; display: flex; align-items: center; position: relative; z-index: 30; }
   .header__in { width: 100%; padding: 0 var(--layout-page-margin); display: flex; align-items: center; justify-content: space-between; max-width: calc(var(--layout-max) + 2 * var(--layout-page-margin)); margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: 24px; font-weight: 700; font-size: 28px; line-height: 1.2; }
+  .brand { display: flex; align-items: center; gap: 24px; font-weight: 700; font-size: 28px; line-height: 1.2; transition: opacity .2s; }
+  .brand:hover { opacity: .7; }
   .brand img { width: 40px; height: 69px; object-fit: contain; }
-  .nav { display: flex; align-items: center; gap: var(--space-12); font-weight: 500; font-size: 16px; line-height: 24px; }
-  .nav > a:not(.btn) { position: relative; }
-  .nav > a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
-  .nav > a:not(.btn):hover::after, .nav > a.on::after { transform: scaleX(1); }
+  .nav { display: flex; align-items: center; gap: 40px; font-weight: 500; font-size: 16px; line-height: 24px; }
+  .link { position: relative; }
+  .link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .link:hover::after, .link.on::after { transform: scaleX(1); }
+  .langs { display: flex; gap: 2px; border: 1px solid var(--color-border-default); border-radius: var(--radius-full); padding: 3px; font-size: 13px; line-height: 16px; }
+  .langs a { padding: 5px 9px; border-radius: var(--radius-full); transition: background .2s, color .2s; }
+  .langs a:hover { background: rgba(16,16,16,.08); }
+  .langs a.on { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
   .burger { display: none; background: none; border: 0; width: 40px; height: 40px; position: relative; cursor: pointer; }
   .burger span { position: absolute; left: 8px; right: 8px; height: 2px; background: var(--color-text-primary); transition: transform .3s; }
   .burger span:first-child { top: 15px; } .burger span:last-child { top: 23px; }
-  @media (max-width: 760px) {
+  @media (max-width: 1100px) { .nav { gap: 24px; } }
+  @media (max-width: 860px) {
     .header { height: 96px; }
     .brand { gap: 14px; font-size: 22px; }
     .brand img { width: 30px; height: 52px; }
     .burger { display: block; z-index: 2; }
-    .nav { position: fixed; inset: 0; background: var(--page-bg, var(--color-bg-page)); flex-direction: column; justify-content: center; gap: 32px; font-size: 24px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .nav { position: fixed; inset: 0; background: var(--page-bg, var(--color-bg-page)); flex-direction: column; justify-content: center; gap: 28px; font-size: 24px; line-height: 32px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .langs { font-size: 15px; }
     :global(body.menu-open) .nav { opacity: 1; pointer-events: auto; }
     :global(body.menu-open) .burger span:first-child { transform: translateY(4px) rotate(45deg); }
     :global(body.menu-open) .burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
