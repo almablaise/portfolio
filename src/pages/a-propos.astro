@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Contact from '../components/Contact.astro';
+import { site, tools, languages } from '../data/site';
+import { experience, education, other } from '../data/cv';
+const values = ['Économie circulaire', 'Impact +', 'Environnement', 'Innovation'];
+---
+<Base title="À propos" description="Alma Blaise, designer UX/UI et graphiste française installée à Barcelone.">
+  <div class="wrap">
+    <section class="canvas">
+      <!-- Moi, c'est Alma -->
+      <div class="portrait sig-tl reveal">
+        <img src="/images/about/portrait.jpg" alt="Alma Blaise" width="540" height="960" />
+      </div>
+      <h1 class="t-display title">Moi, c'est Alma</h1>
+      <div class="intro t-body-lg">
+        <p>Je suis designer UX/UI et graphiste, française, installée à Barcelone. J'ai étudié et travaillé en France, en Hongrie, au Danemark et en Espagne. Ce parcours m'a appris à m'adapter vite et à travailler avec des personnes très différentes.</p>
+        <p>Je travaille surtout sur des projets à impact. Pour moi, un bon design doit d'abord être utile, pour les gens comme pour la planète.</p>
+        <p>J'aime le travail en équipe et les retours francs. C'est souvent en échangeant qu'on trouve les meilleures idées.</p>
+        <p>En dehors du travail, je dessine, je prends des photos et je visite beaucoup de musées. J'ai besoin de m'inspirer pour créer. Et dès que je peux, je pars randonner dans la nature.</p>
+      </div>
+      <a href="#contact" class="btn cta">Me contacter</a>
+      <div class="langs">
+        <h2 class="t-h3">Langues parlées</h2>
+        <div class="tags">{languages.map((l) => <span class="tag">{l === 'Catalan' ? 'Catalan*' : l}</span>)}</div>
+        <p class="caption">*pas encore complètement fluide, mais ça avance !</p>
+      </div>
+
+      <!-- L'impact avant tout -->
+      <div class="block impact reveal">
+        <h2 class="t-h1">L'impact avant tout</h2>
+        <div class="tags">{values.map((v) => <span class="tag">{v}</span>)}</div>
+        <p class="t-body-lg">Je choisis des projets qui font avancer les choses : économie circulaire, reconversion vers les métiers à impact, nouvelles façons de travailler. Je mets mon design au service de ces idées pour qu'elles parlent au plus grand nombre.</p>
+      </div>
+      <img class="photo p1 reveal" src="/images/about/atelier-1.jpg" alt="Alma en atelier avec son équipe" width="630" height="480" loading="lazy" />
+      <svg class="line l1" width="351" height="157" viewBox="0 0 351 157" fill="none" aria-hidden="true"><path d="M350.5 0.5H0.5V156.5" stroke="#000" /></svg>
+
+      <!-- Fait main -->
+      <img class="photo p2 reveal" src="/images/about/atelier-2.jpg" alt="Alma dessine au tableau blanc" width="620" height="480" loading="lazy" />
+      <div class="block hand reveal">
+        <h2 class="t-h1">Fait main et outils numériques</h2>
+        <div class="tags">{values.map((v) => <span class="tag">{v}</span>)}</div>
+        <p class="t-body-lg">Je commence souvent sur papier : croquis, dessins, essais. Ensuite je passe sur Figma, et j'utilise les outils d'IA pour tester plus vite et livrer plus loin. J'apprends en continu et je reste à jour sur les nouveaux outils.</p>
+      </div>
+      <svg class="line l2" width="677" height="224" viewBox="0 0 677 224" fill="none" aria-hidden="true"><path d="M0.5 0V112H676.5V224" stroke="#101010" /></svg>
+    </section>
+
+    <!-- CV -->
+    <section class="cv sig-bl reveal">
+      <div class="cv__head">
+        <h2 class="t-h1">CV</h2>
+        <a class="btn btn--light" href={site.cv} download>Télécharger mon CV</a>
+      </div>
+      <div class="cv__cols">
+        {[
+          { title: 'Expérience', items: experience },
+          { title: 'Formation', items: education },
+          { title: 'Autres', items: other },
+        ].map((col) => (
+          <div class="col">
+            <h3 class="t-h2">{col.title}</h3>
+            {col.items.map((it) => (
+              <div class="item">
+                <p class="caption">{it.date}</p>
+                <p class="t-body">{it.text}</p>
+              </div>
+            ))}
+          </div>
+        ))}
+        <div class="tools sig-tr">
+          <h3 class="t-h2">Mes outils</h3>
+          <div class="tags">{tools.map((t) => <span class="tag">{t}</span>)}</div>
+        </div>
+      </div>
+      <a class="btn linkedin" href={site.linkedin || '#'} target="_blank" rel="noopener">Voir mon profil LinkedIn</a>
+    </section>
+  </div>
+
+  <div style="height:92px"></div>
+  <Testimonials />
+  <div style="height:123px"></div>
+  <Contact />
+  <div style="height:142px"></div>
+</Base>
+
+<style>
+  /* Positions reprises de la maquette (1280 px de contenu) */
+  .canvas { position: relative; height: 2178px; }
+  .canvas > * { position: absolute; }
+  .portrait { left: 0; top: 80px; width: 540px; height: 744px; border: 1px solid var(--color-border-default); overflow: hidden; }
+  .portrait img { position: absolute; left: -1px; top: -160px; width: 540px; height: 960px; max-width: none; object-fit: cover; transform: scaleX(-1); }
+  .title { left: 635px; top: 52px; white-space: nowrap; }
+  .intro { left: 652px; top: 180px; width: 628px; display: flex; flex-direction: column; gap: 28px; }
+  .cta { left: 652px; top: 594px; }
+  .langs { left: 640px; top: 713px; width: 628px; display: flex; flex-direction: column; gap: 16px; }
+  .langs .caption { margin-top: -8px; }
+  .caption { font-weight: 300; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
+
+  .block { display: flex; flex-direction: column; gap: var(--space-8); }
+  .impact { left: 0; top: 971px; width: 532px; }
+  .photo { border: 1px solid var(--color-border-default); object-fit: cover; }
+  .p1 { left: 660px; top: 898px; width: 630px; height: 480px; border-top-right-radius: var(--radius-signature); }
+  .l1 { left: 278px; top: 1334px; }
+  .p2 { left: 0; top: 1474px; width: 620px; height: 480px; border-top-left-radius: var(--radius-signature); }
+  .hand { left: 748px; top: 1624px; width: 532px; }
+  .l2 { left: 270px; top: 1954px; }
+
+  .cv { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); padding: var(--space-12) var(--space-16); display: flex; flex-direction: column; gap: 48px; position: relative; min-height: 1038px; }
+  .cv__head { display: flex; justify-content: space-between; align-items: center; }
+  .cv__cols { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-12); align-items: start; padding-bottom: 20px; }
+  .col { display: flex; flex-direction: column; gap: var(--space-6); }
+  .col h3 { margin-bottom: 0; }
+  .item { display: flex; flex-direction: column; gap: var(--space-2); }
+  .tools { position: absolute; left: 398px; top: 424px; width: 752px; min-height: 267px; padding: 72px 77px 49px 81px; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 24px; }
+  .linkedin { position: absolute; left: 985px; top: 918px; }
+
+  @media (max-width: 1240px) {
+    .canvas { height: auto; display: flex; flex-direction: column; gap: 40px; padding: 24px 0 64px; }
+    .canvas > * { position: static; }
+    .portrait { width: 100%; max-width: 540px; height: 620px; position: relative !important; }
+    .title { white-space: normal; }
+    .intro, .langs, .impact, .hand { width: 100%; max-width: 700px; }
+    .p1, .p2 { width: 100%; height: auto; aspect-ratio: 630 / 480; }
+    .line { display: none; }
+    .cv__cols { grid-template-columns: 1fr 1fr; padding-bottom: 0; }
+    .tools { position: static; width: auto; grid-column: 1 / -1; padding: 48px; }
+    .linkedin { position: static; align-self: flex-end; }
+    .cv { min-height: 0; padding: 40px; }
+  }
+  @media (max-width: 700px) {
+    .cv__cols { grid-template-columns: 1fr; }
+    .cv { padding: 28px 20px; }
+    .tools { padding: 28px 20px; }
+    .portrait { height: 480px; }
+  }
+</style>

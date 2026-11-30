@@ -1,51 +1,48 @@
 ---
-import { t, path, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const s = t(lang);
-const year = new Date().getFullYear();
+const socials = [
+  { href: `mailto:${site.email}`, icon: 'mail', label: 'E-mail' },
+  { href: site.linkedin, icon: 'linkedin', label: 'LinkedIn' },
+  { href: site.behance, icon: 'behance', label: 'Behance' },
+  { href: site.instagram, icon: 'instagram', label: 'Instagram' },
+];
 ---
-<footer class="wrap">
-  <div class="top">
-    <div class="brand">
-      <img src="/images/illustration.png" alt="" width="90" height="124" loading="lazy" />
-      <p class="muted">{s.footer.line2}</p>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="top">
+      <div class="id">
+        <p class="word">Alma Blaise</p>
+        <p class="t-small">Basée à Barcelone depuis 2022.<br />Découvrez mon travail dans mon portfolio.<br />© Alma Blaise 2026. Tous droits réservés.</p>
+      </div>
+      <div class="links">
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#contact">Me contacter</a>
+      </div>
     </div>
-    <div class="col">
-      <p class="title">{s.footer.links}</p>
-      <a href={path(lang, 'about')}>{s.nav.about}</a>
-      <a href={path(lang, 'projects')}>{s.nav.work}</a>
-      <a href={path(lang) + '#contact'}>{s.nav.contact}</a>
+    <div class="bottom">
+      <div class="social">
+        {socials.map((s) => (
+          <a class="icon-circle light" href={s.href || '#'} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" aria-label={s.label}>
+            <img src={`/images/icons/${s.icon}-light.svg`} alt="" width="20" height="20" />
+          </a>
+        ))}
+      </div>
+      <p class="t-body">{site.domain}</p>
     </div>
-    <div class="col">
-      <p class="title">{s.nav.contact}</p>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <span>{s.footer.cities}</span>
-    </div>
-    <div class="col">
-      <p class="title">{s.footer.follow}</p>
-      <a class="social" href={site.behance} target="_blank" rel="noopener"><span class="dot">Bē</span>Behance</a>
-      {site.linkedin && <a class="social" href={site.linkedin} target="_blank" rel="noopener"><span class="dot">in</span>LinkedIn</a>}
-    </div>
-  </div>
-  <div class="bottom">
-    <span>© {year} Alma Blaise. {s.footer.rights}</span>
-    <span>{s.footer.line1}</span>
   </div>
 </footer>
-
 <style>
-  footer { margin-top: clamp(80px, 10vw, 140px); }
-  .top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 56px; }
-  .brand { display: flex; flex-direction: column; gap: 16px; font-size: 14px; max-width: 260px; }
-  .brand img { width: 72px; height: auto; }
-  .col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-  .title { font-family: var(--title); font-weight: 500; font-size: 15px; margin-bottom: 6px; }
-  .col a { text-decoration: none; }
-  .col a:hover { text-decoration: underline; }
-  .social { display: inline-flex; align-items: center; gap: 10px; }
-  .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--yellow); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding: 24px 0 40px; font-size: 13px; }
-  @media (max-width: 800px) { .top { grid-template-columns: 1fr 1fr; } }
+  .footer { background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: var(--space-16) 0 var(--space-12); }
+  .footer__in { display: flex; flex-direction: column; gap: var(--space-16); }
+  .top { display: flex; justify-content: space-between; gap: var(--space-8); flex-wrap: wrap; }
+  .id { display: flex; flex-direction: column; gap: var(--space-3); }
+  .word { font-weight: 700; font-size: 28px; line-height: 1.2; }
+  .links { display: flex; gap: var(--space-8); font-size: 18px; line-height: 28px; flex-wrap: wrap; }
+  .links a { text-decoration: underline; text-underline-offset: 3px; }
+  .links a:hover { opacity: .7; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); flex-wrap: wrap; }
+  .social { display: flex; gap: var(--space-3); }
+  .icon-circle.light { border-color: var(--color-border-inverse); }
+  .icon-circle.light:hover { background: #2a2a2a; }
 </style>

@@ -1,10 +1,10 @@
 ---
-import Project from '../../components/pages/Project.astro';
-import { projectsFor } from '../../i18n/routes';
-export async function getStaticPaths() {
-  const all = await projectsFor('en');
-  return all.map((p) => ({ params: { slug: p.slug } }));
+// Anciennes adresses des projets (V1) : redirigent vers les nouvelles pages
+export function getStaticPaths() {
+  const old = ['capsule-club', 'rencontres-perdues', 'alba', 'jumanji-studio', 'memory', 'travel-beyond', 'homecycle', 'luciole', 'social-impact-visuals', 'bob', 'allride', 'emotiona'];
+  const kept = ['allride', 'capsule-club', 'homecycle', 'jumanji-studio'];
+  return old.map((slug) => ({ params: { slug }, props: { to: kept.includes(slug) ? `/projets/${slug}` : '/projets' } }));
 }
-const { slug } = Astro.params;
+const { to } = Astro.props;
 ---
-<Project lang="en" slug={slug!} />
+<meta http-equiv="refresh" content={`0; url=${to}`} /><link rel="canonical" href={to} /><a href={to}>{to}</a>

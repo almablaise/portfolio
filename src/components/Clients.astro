@@ -1,0 +1,16 @@
+---
+---
+<section class="clients" aria-label="Ils m'ont fait confiance">
+  <div class="track">
+    <img src="/images/home/clients.png" alt="Jumanji Studio, Marion Cas, HomeCycle, Le Tournant, GaiaConnect, The Spaceship, Beyond Growth" width="1440" height="41" />
+    <img src="/images/home/clients.png" alt="" aria-hidden="true" width="1440" height="41" />
+  </div>
+</section>
+<style>
+  .clients { background: var(--color-bg-surface); border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); padding: var(--space-10) 0; overflow: hidden; }
+  .track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+  .track img { width: 1440px; height: 41px; max-width: none; padding-right: 52px; box-sizing: content-box; }
+  .clients:hover .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+</style>

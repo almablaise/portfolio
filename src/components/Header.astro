@@ -1,0 +1,48 @@
+---
+const path = Astro.url.pathname;
+---
+<header class="header">
+  <div class="header__in">
+    <a href="/" class="brand" aria-label="Alma Blaise — accueil">
+      <img src="/images/logo-mark.png" alt="" width="40" height="69" />
+      <span>Alma Blaise</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav">
+      <a href="/projets" class:list={[{ on: path.startsWith('/projets') }]}>Projets</a>
+      <a href="/a-propos" class:list={[{ on: path.startsWith('/a-propos') }]}>À propos</a>
+      <a href="#contact" class="btn">Me contacter</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.querySelector('.burger');
+  b?.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    b.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+</script>
+<style>
+  .header { height: 120px; display: flex; align-items: center; position: relative; z-index: 20; }
+  .header__in { width: 100%; padding: 0 var(--layout-page-margin); display: flex; align-items: center; justify-content: space-between; max-width: calc(var(--layout-max) + 2 * var(--layout-page-margin)); margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 24px; font-weight: 700; font-size: 28px; line-height: 1.2; }
+  .brand img { width: 40px; height: 69px; object-fit: contain; }
+  .nav { display: flex; align-items: center; gap: var(--space-12); font-weight: 500; font-size: 16px; line-height: 24px; }
+  .nav > a:not(.btn) { position: relative; }
+  .nav > a:not(.btn)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .nav > a:not(.btn):hover::after, .nav > a.on::after { transform: scaleX(1); }
+  .burger { display: none; background: none; border: 0; width: 40px; height: 40px; position: relative; cursor: pointer; }
+  .burger span { position: absolute; left: 8px; right: 8px; height: 2px; background: var(--color-text-primary); transition: transform .3s; }
+  .burger span:first-child { top: 15px; } .burger span:last-child { top: 23px; }
+  @media (max-width: 760px) {
+    .header { height: 96px; }
+    .brand { gap: 14px; font-size: 22px; }
+    .brand img { width: 30px; height: 52px; }
+    .burger { display: block; z-index: 2; }
+    .nav { position: fixed; inset: 0; background: var(--page-bg, var(--color-bg-page)); flex-direction: column; justify-content: center; gap: 32px; font-size: 24px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    :global(body.menu-open) .nav { opacity: 1; pointer-events: auto; }
+    :global(body.menu-open) .burger span:first-child { transform: translateY(4px) rotate(45deg); }
+    :global(body.menu-open) .burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  }
+</style>

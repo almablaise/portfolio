@@ -1,32 +1,32 @@
 ---
-import Img from './Img.astro';
-import { t, path, type Lang } from '../i18n/ui';
-interface Props { lang: Lang; slug: string; data: { title: string; summary: string; tags: string[]; cover?: string; category: string[] }; d?: number }
-const { lang, slug, data, d = 0 } = Astro.props;
-const s = t(lang);
+import type { Project } from '../data/projects';
+interface Props { p: Project; excerpt?: boolean }
+const { p, excerpt = false } = Astro.props;
+const img = excerpt && p.listCard ? p.listCard : p.card;
+const tags = excerpt && p.listTags ? p.listTags : p.tags;
 ---
-<article class="card reveal" style={`--d:${d}`} data-cat={data.category.join(' ')}>
-  <a href={path(lang, `projects/${slug}`)} class="link">
-    <div class="cover"><Img src={data.cover} alt={data.title} label={s.placeholder} ratio="16 / 10" /></div>
-    <div class="body">
-      <h3>{data.title}</h3>
-      <p class="summary">{data.summary}</p>
-      <ul class="tags">{data.tags.map((tg) => <li class="tag">{tg}</li>)}</ul>
-      <span class="view">{s.work.view}<span class="arrow" aria-hidden="true">→</span></span>
+<a class="pcard sig-tr" href={`/projets/${p.slug}`} data-cats={p.categories.join(' ')}>
+  <div class="img"><img src={img} alt={p.title} loading="lazy" /></div>
+  <div class="body">
+    <div class="hd">
+      <h3 class="t-h3">{p.title}</h3>
+      <span class="cta t-small">Voir le projet <img src="/images/icons/arrow-circle-21.svg" alt="" width="21" height="21" /></span>
     </div>
-  </a>
-</article>
-
+    {excerpt && <p class="t-small muted ex">{p.excerpt}</p>}
+    <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+  </div>
+</a>
 <style>
-  .card { background: var(--light); border: 1px solid var(--light); border-radius: var(--r-lg); padding: 16px; transition: border-color .3s, transform .35s var(--ease); }
-  .card:hover { border-color: var(--ink); }
-  .link { text-decoration: none; display: flex; flex-direction: column; height: 100%; }
-  .cover { overflow: hidden; border-radius: var(--r-md); }
-  .cover :global(img), .cover :global(.ph) { border-radius: var(--r-md); transition: transform .6s var(--ease); }
-  .card:hover .cover :global(img) { transform: scale(1.04); }
-  .body { display: flex; flex-direction: column; gap: 12px; padding: 24px 12px 8px; flex: 1; }
-  .summary { font-size: 15px; line-height: 1.55; color: var(--muted); }
-  .view { margin-top: auto; padding-top: 8px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
-  .arrow { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-size: 12px; transition: background-color .3s, transform .3s var(--ease); }
-  .card:hover .arrow { background: var(--yellow); border-color: var(--yellow); transform: translateX(4px); }
+  .pcard { width: 410.667px; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); overflow: hidden; display: flex; flex-direction: column; }
+  .img { height: 240px; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+  .pcard:hover .img img { transform: scale(1.05); }
+  .body { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+  .hd { display: flex; align-items: center; gap: var(--space-3); }
+  .hd h3 { flex: 1; }
+  .cta { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .cta img { transition: transform .3s var(--ease); }
+  .pcard:hover .cta img { transform: translateX(4px); }
+  .ex { margin-top: -4px; }
+  @media (max-width: 640px) { .pcard { width: 84vw; } }
 </style>
