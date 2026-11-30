@@ -8,12 +8,16 @@ Mis en ligne automatiquement par Vercel à chaque modification sur GitHub.
 | Je veux changer…                                  | Fichier                          |
 |---------------------------------------------------|----------------------------------|
 | Mail, LinkedIn, Instagram, Behance, CV            | `src/data/site.ts`               |
-| Recommandations, outils, langues                  | `src/data/site.ts`               |
+| Afficher les recommandations (`showTestimonials`) | `src/data/site.ts`               |
+| Outils, langues, domaines d'expertise             | `src/data/site.ts`               |
+| Textes de l'accueil, À propos, Mes projets        | `src/data/content.ts`            |
+| Boutons, menus, textes communs                    | `src/i18n.ts`                    |
 | Liste des projets (cartes, tags, ordre, masquer)  | `src/data/projects.ts`           |
-| Textes et images des pages projets                | `src/data/caseStudies.ts`        |
+| Textes, photos, domaines et outils des projets    | `src/data/caseStudies.ts`        |
 | Parcours / CV de la page À propos                 | `src/data/cv.ts`                 |
 | Couleurs, typos, arrondis (design tokens Figma)   | `src/styles/global.css`          |
 
+Chaque texte existe en 3 langues : `fr`, `en`, `es`. Adresses : `/` (français), `/en` (anglais), `/es` (espagnol).
 Les images sont dans `public/images/`. Les textes entre [crochets] sont à compléter.
 
 ## En local (optionnel)
