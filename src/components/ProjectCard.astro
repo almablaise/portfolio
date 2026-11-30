@@ -1,6 +1,6 @@
 ---
 import type { Project } from '../data/projects';
-import { path, ui, type Lang } from '../i18n';
+import { path, ui, tagLabel, type Lang } from '../i18n';
 interface Props { p: Project; lang: Lang; excerpt?: boolean }
 const { p, lang, excerpt = false } = Astro.props;
 const img = excerpt && p.listCard ? p.listCard : p.card;
@@ -14,7 +14,7 @@ const tags = excerpt && p.listTags ? p.listTags : p.tags;
       <span class="cta t-small">{ui[lang].seeProject} <img src="/images/icons/arrow-circle-21.svg" alt="" width="21" height="21" /></span>
     </div>
     {excerpt && <p class="t-small muted ex">{p.excerpt[lang]}</p>}
-    <div class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</div>
+    <div class="tags">{tags.map((t) => <span class="tag">{tagLabel(t, lang)}</span>)}</div>
   </div>
 </a>
 <style>

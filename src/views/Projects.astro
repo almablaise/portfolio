@@ -105,8 +105,7 @@ const list = visibleProjects.filter((p) => p.listed !== false).sort((a, b) => or
   @media (max-width: 700px) {
     .grid { grid-template-columns: 1fr; justify-items: center; }
     .grid :global(.pcard) { width: 100%; }
-    .bar, .exp { align-items: center; text-align: center; justify-content: center; }
-    .filters { justify-content: center; }
-    .graphic__txt { align-items: center; text-align: center; }
+    .bar, .exp { align-items: flex-start; text-align: left; justify-content: flex-start; }
+    .filters { justify-content: flex-start; }
   }
 </style>

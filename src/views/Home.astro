@@ -6,9 +6,9 @@ import Clients from '../components/Clients.astro';
 import Contact from '../components/Contact.astro';
 import Dropdown from '../components/Dropdown.astro';
 import { visibleProjects } from '../data/projects';
-import { tools, languages, expertise, showTestimonials } from '../data/site';
+import { tools, mainTools, languages, expertise, showTestimonials } from '../data/site';
 import { home, slides } from '../data/content';
-import { path, ui, type Lang } from '../i18n';
+import { path, ui, tagLabel, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -30,14 +30,18 @@ const featured = visibleProjects.filter((p) => p.featured);
       <span class="badge b-ui" set:html={home.badges.ui} />
       <span class="badge b-gr" set:html={home.badges.graphic} />
     </div>
-    <img class="trait" src="/images/icons/trait-hero.svg" alt="" aria-hidden="true" />
-    <div class="cards hscroll bleed-right" data-auto="0.35">
+    <svg class="trait" viewBox="0 0 340.5 545" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0V544.5H340.5" stroke="#101010" fill="none" vector-effect="non-scaling-stroke" /></svg>
+    <div class="cards-zone">
+    <div class="cards-frame bleed-right">
+    <div class="cards hscroll" data-auto="0.35">
       {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
+    </div>
     </div>
     <a href={path(lang, 'projects')} class="see-all">
       <span>{t.seeAll}</span>
       <img src="/images/icons/arrow-circle-29.svg" alt="" width="29" height="29" />
     </a>
+    </div>
   </section>
 
   <!-- Outils + expertise -->
@@ -45,7 +49,8 @@ const featured = visibleProjects.filter((p) => p.featured);
     <div class="skills__row">
       <div class="tools sig-tr">
         <h2 class="t-h2">{t.tools}</h2>
-        <div class="tags">{tools.map((t) => <span class="tag">{t}</span>)}</div>
+        <div class="tags">{tools.map((t, i) => <span class:list={['tag', { extra: i >= mainTools }]}>{t}</span>)}</div>
+        <button class="tools-more" type="button" data-more={t.moreBtn} data-less={t.lessBtn} onclick="const o=this.closest('.tools').classList.toggle('open');this.textContent=o?this.dataset.less:this.dataset.more">{t.moreBtn}</button>
       </div>
       <div class="exp">
         <h2 class="t-h2">{t.expertise}</h2>
@@ -72,9 +77,9 @@ const featured = visibleProjects.filter((p) => p.featured);
           <a class:list={['slide', { on: i === 0 }]} href={path(lang, 'project', s.slug)} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
             <img src={s.img} alt={s.title} loading={i === 0 ? undefined : 'lazy'} />
             <div class="slide__ui">
-              <span class="badge static" set:html={s.badge} />
+              <span class="badge static" set:html={s.badge.replace('ID visuelle', tagLabel('ID visuelle', lang))} />
               <div class="slide__bottom">
-                <p class="t-h2">{s.title}</p>
+                <p class="t-h2 slide__title">{s.title}</p>
                 <span class="btn btn--light">{t.seeProject}</span>
               </div>
             </div>
@@ -108,6 +113,7 @@ const featured = visibleProjects.filter((p) => p.featured);
         </div>
         <div class="hello__text">
           <div class="hello__top">
+            <h3 class="t-h3">{t.about}</h3>
             <div class="t-body hello__p">{home.helloText[lang].map((p) => <p>{p}</p>)}</div>
             <div class="langs">
               <h3 class="t-h3">{t.languages}</h3>
@@ -123,6 +129,25 @@ const featured = visibleProjects.filter((p) => p.featured);
 </Base>
 
 <script>
+  // Cartes projets : trait de bord sur les côtés quand une carte est coupée par le bord
+  document.querySelectorAll<HTMLElement>('.cards-frame').forEach((f) => {
+    const sc = f.querySelector<HTMLElement>('.cards')!;
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const r = sc.getBoundingClientRect();
+      let l = false, rr = false;
+      for (const c of sc.children) {
+        const b = c.getBoundingClientRect();
+        if (b.left < r.left - 1 && b.right > r.left + 1) l = true;
+        if (b.left < r.right - 1 && b.right > r.right + 1) rr = true;
+      }
+      f.classList.toggle('cut-l', l); f.classList.toggle('cut-r', rr);
+    };
+    sc.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener('resize', upd); upd();
+  });
+
   document.querySelectorAll<HTMLElement>('[data-slider]').forEach((el) => {
     const slides = [...el.querySelectorAll<HTMLElement>('.slide')];
     let i = 0;
@@ -142,11 +167,23 @@ const featured = visibleProjects.filter((p) => p.featured);
     el.addEventListener('mouseleave', auto);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto();
   });
+  // Trait du hero : relie toujours le portrait au lien « tous mes projets »
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const layoutTrait = () => {
+    const tr = hero?.querySelector<SVGElement>('.trait'), pt = hero?.querySelector<HTMLElement>('.portrait'), zone = hero?.querySelector<HTMLElement>('.cards-zone'), sa = hero?.querySelector<HTMLElement>('.see-all');
+    if (!hero || !tr || !pt || !zone || !sa || getComputedStyle(tr).display === 'none') return;
+    const top = pt.offsetTop + pt.offsetHeight - 1;
+    const bottom = zone.offsetTop + sa.offsetTop + sa.offsetHeight / 2;
+    const left = pt.offsetLeft + 40;
+    tr.style.top = top + 'px'; tr.style.height = Math.max(40, bottom - top) + 'px';
+    tr.style.left = left + 'px'; tr.style.width = Math.max(200, zone.offsetLeft + sa.offsetLeft - left - 16) + 'px';
+  };
+  layoutTrait(); window.addEventListener('resize', layoutTrait); window.addEventListener('load', layoutTrait);
   // « voir plus » du texte d'intro
   document.querySelectorAll<HTMLElement>('.intro-txt').forEach((p) => {
     const txt = p.querySelector('.txt')!, b = p.querySelector('.more')!;
     let open = false;
-    b.addEventListener('click', () => { open = !open; txt.textContent = open ? p.dataset.long! : p.dataset.short!; b.textContent = open ? p.dataset.less! : p.dataset.more!; });
+    b.addEventListener('click', () => { open = !open; txt.textContent = open ? p.dataset.long! : p.dataset.short!; b.textContent = open ? p.dataset.less! : p.dataset.more!; layoutTrait(); });
   });
 </script>
 
@@ -162,9 +199,17 @@ const featured = visibleProjects.filter((p) => p.featured);
   .b-ux { left: 385px; top: 37px; }
   .b-ui { left: 26px; bottom: 137.65px; }
   .b-gr { right: 24.65px; top: 301px; }
-  .trait { position: absolute; left: calc(var(--layout-page-margin) + 571px); top: 478px; width: 340.5px; height: 545px; max-width: none; pointer-events: none; }
-  .cards { width: calc(100% + 0px); margin-top: 94px; position: relative; z-index: 1; }
-  .see-all { position: absolute; top: 1006px; right: calc(var(--layout-page-margin) - 42px); display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
+  .trait { position: absolute; left: calc(var(--layout-page-margin) + 571px); top: 478px; width: 340.5px; height: 545px; overflow: visible; pointer-events: none; z-index: 0; }
+  .cards-frame { position: relative; }
+  .cards-frame::before, .cards-frame::after { content: ''; position: absolute; top: 0; bottom: 2px; width: 1px; background: #000; z-index: 2; pointer-events: none; opacity: 0; }
+  .cards-frame::before { left: 0; } .cards-frame::after { right: 0; }
+  .cards-frame.cut-l::before, .cards-frame.cut-r::after { opacity: 1; }
+  .cards-zone { position: relative; width: 100%; margin-top: 94px; z-index: 1; }
+  .slide__title { background: var(--color-bg-surface); color: var(--color-text-primary); padding: 6px 20px 8px; border-radius: var(--radius-full); border: 1px solid var(--color-border-default); }
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.28), transparent 40%); pointer-events: none; }
+  .slide__ui { z-index: 1; }
+  .cards { width: 100%; position: relative; }
+  .see-all { position: absolute; top: 412px; right: calc(var(--layout-page-margin) - 42px); display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 32px; text-decoration: underline; text-underline-offset: 4px; }
   .see-all img { transition: transform .3s var(--ease); }
   .see-all:hover img { transform: translateX(4px); }
 
@@ -211,25 +256,33 @@ const featured = visibleProjects.filter((p) => p.featured);
   .hello__title { margin: 23px 0 0 -12px; width: 432px; text-align: center; }
   .hello__text { width: 628px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .hello__top { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+  .hello__top > h3 { margin-bottom: -8px; }
   .langs { display: flex; flex-direction: column; gap: 16px; }
+  .tools-more { display: none; align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1400px) {
-    .see-all { right: var(--layout-page-margin); }
+    .see-all { right: 0; }
     .vline { display: none; }
+    .hero { gap: 0; }
+    .intro { flex: 1 1 0; min-width: 0; width: auto; max-width: 565px; margin-right: 40px; }
+    .portrait { flex-shrink: 0; margin-right: 0; }
+    .cards-zone { flex-basis: 100%; }
   }
   @media (max-width: 1240px) {
-    .trait { display: none; }
-    .hero { gap: 40px; }
-    .intro { margin-top: 40px; width: 100%; max-width: 640px; }
-    .portrait { margin: 0; }
-    .cards { margin-top: 0; }
-    .see-all { position: static; margin-left: auto; margin-top: 24px; }
     .skills__row { flex-direction: column; align-items: flex-start; }
     .tools { width: 100%; padding: 48px; }
     .exp { width: auto; }
     .hello { flex-direction: column; padding: 48px; }
     .hello__text { width: 100%; }
+  }
+  @media (max-width: 1000px) {
+    .trait { display: none; }
+    .hero { flex-wrap: wrap; gap: 40px; }
+    .intro { margin: 40px 0 0; width: 100%; max-width: 640px; flex: none; }
+    .portrait { margin: 0; }
+    .cards-zone { margin-top: 0; }
+    .see-all { position: static; margin-left: auto; margin-top: 24px; width: fit-content; }
   }
   @media (max-width: 760px) {
     .proj { padding: 32px 20px; gap: 28px; }
@@ -248,17 +301,20 @@ const featured = visibleProjects.filter((p) => p.featured);
     .hello__left, .hportrait { width: 100%; }
     .hello__title { width: 100%; margin: 20px 0 0; }
     .tools { padding: 28px 20px; }
-    .intro { align-items: center; text-align: center; }
     .hero { justify-content: center; }
     .portrait { margin: 0 auto; }
-    .see-all { margin: 24px auto 0; font-size: 20px; text-align: center; }
-    .skills__row { align-items: center; }
-    .tools, .exp { align-items: center; text-align: center; }
-    .tools .tags, .exp .tags { justify-content: center; }
-    .proj > h2 { align-self: center; }
-    .hello__left { align-items: center; }
-    .hello__text { align-items: center; text-align: center; }
-    .langs .tags { justify-content: center; }
-    .hportrait { max-width: 431px; }
+    .see-all { margin: 24px 0 0; font-size: 20px; }
+    .skills__row { align-items: stretch; }
+    .exp { width: 100%; }
+    .proj > h2 { align-self: flex-start; }
+    .hello__text { align-items: flex-start; }
+    .hello__title { text-align: left; }
+    /* Photo « Hello » : centrée et entière dans son cadre */
+    .hportrait { width: 100%; height: auto; aspect-ratio: 431 / 418; }
+    .hphoto { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    .tools { min-height: 0; }
+    .skills > .btn { align-self: flex-start; }
+    .tools:not(.open) .extra { display: none; }
+    .tools-more { display: inline-block; }
   }
 </style>

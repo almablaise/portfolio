@@ -24,12 +24,12 @@ const ex: L = {
 };
 
 export const projects: Project[] = [
-  { slug: 'jumanji-studio', title: 'Jumanji Studio', card: '/images/projects/jumanji-card.jpg', tags: ['UX design', 'UI design', 'Branding'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
-  { slug: 'capsule-club', title: 'Capsule Club', card: '/images/projects/capsule-card.jpg', tags: ['UX design', 'UI design', 'Branding'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
+  { slug: 'jumanji-studio', title: 'Jumanji Studio', card: '/images/projects/jumanji-card.jpg', tags: ['UX design', 'UI design', 'Identité visuelle'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
+  { slug: 'capsule-club', title: 'Capsule Club', card: '/images/projects/capsule-card.jpg', tags: ['UX design', 'UI design', 'Identité visuelle'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
   { slug: 'homecycle', title: 'HomeCycle', card: '/images/projects/homecycle-card.jpg', tags: ['UX design', 'UI design', 'Branding'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
-  { slug: 'allride', title: 'AllRide', card: '/images/projects/allride-card.jpg', tags: ['UX design', 'UI design', 'Branding'], categories: ['ux', 'ui'], excerpt: ex, featured: true, listCard: '/images/projects/allride-3d.jpg', listTags: ['UX design', 'UI design', '3D'] },
-  { slug: 'gaiaconnect', title: 'GaiaConnect', card: '/images/projects/gaia-card.jpg', tags: ['UX design', 'Visual Identity'], categories: ['ux', 'graphic'], excerpt: ex, featured: true, listTags: ['Design graphique', 'Branding'] },
-  { slug: 'marion-cas', title: 'Marion Cas', card: '/images/projects/marion-cas/1-a.jpg', tags: ['UX design', 'UI design'], categories: ['ux', 'ui'], excerpt: ex, featured: true },
+  { slug: 'allride', title: 'AllRide', card: '/images/projects/allride-card.jpg', tags: ['UX design', 'UI design'], categories: ['ux', 'ui'], excerpt: ex, featured: true, listCard: '/images/projects/allride-3d.jpg', listTags: ['UX design', 'UI design', '3D'] },
+  { slug: 'gaiaconnect', title: 'GaiaConnect', card: '/images/projects/gaia-card.jpg', tags: ['UX design', 'UI design', 'Identité visuelle'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
+  { slug: 'marion-cas', title: 'Marion Cas', card: '/videos/marion-site.jpg', tags: ['UI design', 'Identité visuelle'], categories: ['ui', 'graphic'], excerpt: ex, featured: true },
   { slug: 'choregraphy', title: 'Choregraphy', card: '/images/projects/choregraphy-card.jpg', tags: ['UX design', 'UI design'], categories: ['ux', 'ui'], excerpt: ex, listed: false },
 ];
 

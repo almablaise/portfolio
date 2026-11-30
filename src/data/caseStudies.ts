@@ -15,6 +15,7 @@ export type Section = {
   after?: L<string[]>;
   more?: L;
   visuals: string[];
+  link?: { href: string; kind: 'site' | 'demo' }; // bouton affiché sur le visuel (voir le site / tester la maquette)
   domains: L<string[]>;
   tools: string[];
   learned?: L<{ strong: string; text: string }[]>;
@@ -24,6 +25,7 @@ export type CaseStudy = {
   bg: string;
   logo?: string;
   wide?: boolean;
+  brand?: string; // nom de la partie « identité » : 'Branding' ou 'Identité visuelle' (par défaut)
   intro: L<string[]>;
   sections: Section[];
   recoTitle: L;
@@ -47,6 +49,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     bg: '#f1edfd',
     logo: '/images/projects/logos/homecycle.png',
     wide: true,
+    brand: 'Branding',
     intro: {
       fr: ["HomeCycle loue de l'électroménager par abonnement. Lave-linge, frigo, lave-vaisselle : l'appareil est livré, entretenu et réparé sans frais. Quand il ne sert plus, il est reconditionné ou réemployé. L'idée : moins acheter, faire durer les machines et apprendre à en prendre soin. Chez HomeCycle, j'ai mené un rebranding complet : nouvelle identité visuelle et logotype, recherche UX avec les utilisateurs et l'équipe, prototypes du site et emails d'onboarding sur Figma, direction artistique des shootings photo et création de contenus pour les réseaux sociaux. Je te laisse découvrir chaque projet en détail ci-dessous."],
       en: ['HomeCycle rents home appliances on a subscription. Washing machine, fridge, dishwasher: the appliance is delivered, maintained and repaired at no extra cost. When it’s no longer needed, it’s refurbished or reused. The idea: buy less, make machines last and learn to take care of them. At HomeCycle, I led a full rebranding: new visual identity and logo, UX research with users and the team, website and onboarding email prototypes in Figma, art direction of the photo shoots and social media content. Discover each project in detail below.'],
@@ -104,7 +107,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: '<p>Building on the research insights, I designed the new HomeCycle website in Figma.</p><ol><li><strong>Wireframes</strong>: I first laid out the page structure and customer journey with my copywriting colleague, to answer the challenges found in the interviews. For example: “How might we make rental offers easier to read, with no jargon and no surprises?”.</li><li><strong>Design system</strong>: I then built a design system from the new identity (colours, typography, components), to keep the interface consistent and accessible across the site.</li><li><strong>Prototyping</strong>: I put together interactive prototypes to test the journeys before development.</li><li><strong>Iterations</strong>: each version was reviewed with the team, then adjusted. There was a lot of back and forth before the final result.</li></ol>',
           es: '<p>A partir de los insights de la investigación, diseñé la nueva web de HomeCycle en Figma.</p><ol><li><strong>Wireframes</strong>: primero definí la estructura de las páginas y el recorrido del cliente con mi compañera de copywriting, para responder a los retos detectados en las entrevistas. Por ejemplo: «¿Cómo hacer más claras las ofertas de alquiler, sin jerga ni sorpresas?».</li><li><strong>Design system</strong>: después construí un design system a partir de la nueva identidad (colores, tipografías, componentes) para mantener una interfaz coherente y accesible en toda la web.</li><li><strong>Prototipado</strong>: monté prototipos interactivos para probar los recorridos antes del desarrollo.</li><li><strong>Iteraciones</strong>: cada versión se revisó con el equipo y se ajustó. Hubo muchas idas y vueltas antes del resultado final.</li></ol>',
         },
-        visuals: v('homecycle', 2, 'ab'),
+        visuals: ['/videos/homecycle-site.mp4'],
         domains: {
           fr: ['Wireframes', 'Parcours client', 'Design system', 'Prototypage', 'Itérations', 'Emails d’onboarding'],
           en: ['Wireframes', 'Customer journey', 'Design system', 'Prototyping', 'Iterations', 'Onboarding emails'],
@@ -125,7 +128,8 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: "<p><strong>The goal</strong><br/>A customer who knows their machine takes better care of it. Result: fewer breakdowns for them, and fewer call-outs for HomeCycle. This project answers a research insight directly: customers want guidance to maintain their appliances.</p><p><strong>The journey</strong></p><ol><li><strong>Day 0: the interactive guide.</strong> 2 to 3 days after delivery, an email opens a 7-screen guide, one topic per screen: the machine’s specifics (4 flip cards), the local water, useful programmes, the 4 animated care steps and the hOn app.</li><li><strong>Day 15: the “True or false” quiz.</strong> 5 common beliefs to sort, with no grade or score, then 2 questions to check good habits (app installed, filter hatch found).</li><li><strong>The A5 memo.</strong> A single black and white page to print and stick on the machine, with the key tips and a QR code to the customer area.</li></ol><p><strong>My design choices</strong><br/>• <strong>Smartphone first</strong>: one page per topic rather than one long scrolling page.<br/>• <strong>Gentle gamification</strong>: no points or badges, but a porthole that fills with water as you progress. The message: “you did something useful”.<br/>• <strong>A reassuring tone</strong>: short sentences, never patronising, and no breakdown vocabulary on day one.</p><p><strong>Iterations</strong><br/>Each version was reviewed with Laurent, HomeCycle’s CPO. For example: badges were replaced by a progress bar, the long page became a paginated guide, and water got its own step.</p>",
           es: '<p><strong>El objetivo</strong><br/>Un cliente que conoce su máquina la cuida mejor. Resultado: menos averías para él y menos desplazamientos para HomeCycle. Este proyecto responde directamente a un insight de la investigación: los clientes quieren que les guíen en el mantenimiento de sus aparatos.</p><p><strong>El recorrido</strong></p><ol><li><strong>Día 0: la ficha interactiva.</strong> 2 o 3 días después de la entrega, un email abre una ficha de 7 pantallas, un tema por pantalla: las particularidades de la máquina (4 tarjetas para girar), el agua de su municipio, los programas útiles, los 4 gestos de mantenimiento animados y la app hOn.</li><li><strong>Día 15: el quiz «Verdadero o falso».</strong> 5 ideas preconcebidas para clasificar, sin nota ni puntuación, y luego 2 preguntas para comprobar los buenos reflejos (app instalada, tapa del filtro localizada).</li><li><strong>La nota A5.</strong> Una sola página en blanco y negro para imprimir y pegar en la máquina, con lo esencial y un código QR al área de cliente.</li></ol><p><strong>Mis decisiones de diseño</strong><br/>• <strong>Primero el móvil</strong>: una página por tema en lugar de una página larga.<br/>• <strong>Una gamificación suave</strong>: ni puntos ni insignias, sino un ojo de buey que se llena de agua a medida que avanzas. El mensaje: «has hecho algo útil».<br/>• <strong>Un tono tranquilizador</strong>: frases cortas, nunca infantiles, y nada de vocabulario de averías desde el primer día.</p><p><strong>Las iteraciones</strong><br/>Cada versión se revisó con Laurent, el CPO de HomeCycle. Por ejemplo: las insignias se sustituyeron por una barra de progreso, la página larga se convirtió en una ficha paginada y el agua tuvo su propia etapa.</p>',
         },
-        visuals: v('homecycle', 3, 'a'),
+        visuals: ['/videos/homecycle-onboarding.mp4'],
+        link: { href: 'https://claude.ai/artifact/5WjT1P4qeKYZyYz2Cn659X', kind: 'demo' },
         domains: {
           fr: ['Parcours d’onboarding', 'Mobile first', 'Gamification douce', 'Quiz', 'UX writing', 'Prototypage'],
           en: ['Onboarding journey', 'Mobile first', 'Gentle gamification', 'Quiz', 'UX writing', 'Prototyping'],
@@ -146,7 +150,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: '<p><strong>The photo shoot</strong><br/>I ran the shoot from start to finish, in Bordeaux, with the team and a photographer.</p><ol><li>Preparation: writing the script for each scene, organising the logistics and sharing roles within the team.</li><li>On set: working with the photographer, choosing the angles and checking the light.</li><li>After the shoot: selecting the final pictures, then retouching.</li></ol><p>These pictures are used on the new website, social media and presentation videos. At each meetup (Barcelona, Montpellier, Bordeaux, Paris), I also produced photo content.</p><p><strong>Videos for the ads</strong><br/>At the same time, I created ad videos from start to finish: storyboard, staging, copywriting, filming, then editing in Premiere Pro. Friends and family played along in front of the camera, and my colleagues’ feedback helped me refine each version.</p>',
           es: '<p><strong>La sesión de fotos</strong><br/>Dirigí la sesión de principio a fin, en Burdeos, con el equipo y un fotógrafo.</p><ol><li>Preparación: guion de cada escena, organización de la logística y reparto de roles en el equipo.</li><li>En el set: intercambio con el fotógrafo, elección de los ángulos y control de la luz.</li><li>Después: selección de las fotos finales y retoque.</li></ol><p>Estas fotos se usan en la nueva web, en redes sociales y en los vídeos de presentación. En cada meetup (Barcelona, Montpellier, Burdeos, París) también produje contenido fotográfico.</p><p><strong>Los vídeos para los anuncios</strong><br/>Paralelamente, creé vídeos publicitarios de principio a fin: storyboard, puesta en escena, textos, rodaje y montaje en Premiere Pro. Mi entorno se prestó al juego delante de la cámara, y el feedback de mis compañeros me ayudó a afinar cada versión.</p>',
         },
-        visuals: v('homecycle', 4, 'abcd'),
+        visuals: [...v('homecycle', 4, 'a'), '/videos/homecycle-ads.mp4', ...v('homecycle', 4, 'bcd')],
         domains: {
           fr: ['Direction artistique', 'Shooting photo', 'Scénarios', 'Storyboard', 'Tournage', 'Montage vidéo', 'Ads'],
           en: ['Art direction', 'Photo shoot', 'Scripts', 'Storyboard', 'Filming', 'Video editing', 'Ads'],
@@ -227,7 +231,8 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: ['I built the website’s design system, then published the site myself.', 'For development, I worked with Claude (AI), GitHub and Vercel.'],
           es: ['Construí el design system de la web y la publiqué yo misma.', 'Para el desarrollo, trabajé con Claude (IA), GitHub y Vercel.'],
         },
-        visuals: v('capsule-club', 2, 'abc'),
+        visuals: ['/videos/capsule-site.mp4', ...v('capsule-club', 2, 'bc')],
+        link: { href: 'https://capsuleclub.fr/', kind: 'site' },
         domains: {
           fr: ['Design system', 'Maquettes', 'Responsive', 'Développement avec l’IA', 'Mise en ligne'],
           en: ['Design system', 'Mockups', 'Responsive', 'AI-assisted development', 'Publishing'],
@@ -308,7 +313,8 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: ['I redesigned the Jumanji Studio website with the new brand: wireframes, design system in Figma, prototyping.', 'I then published the site on Webflow.'],
           es: ['Rehice la web de Jumanji Studio con la nueva identidad: wireframes, design system en Figma, prototipado.', 'Después publiqué la web en Webflow.'],
         },
-        visuals: v('jumanji-studio', 2, 'ab'),
+        visuals: ['/videos/jumanji-site.mp4', ...v('jumanji-studio', 2, 'b')],
+        link: { href: 'https://www.jumanji.studio/', kind: 'site' },
         domains: {
           fr: ['Wireframes', 'Design system', 'Prototypage', 'Responsive', 'Intégration Webflow'],
           en: ['Wireframes', 'Design system', 'Prototyping', 'Responsive', 'Webflow build'],
@@ -379,7 +385,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: ['I created the wireframes for a marketplace of training and coaching programmes.', 'I then designed the design system and the website mockups, built with the help of a developer.'],
           es: ['Creé los wireframes de un marketplace de formaciones y acompañamientos.', 'Después diseñé el design system y las maquetas de la web, desarrollada con la ayuda de un desarrollador.'],
         },
-        visuals: v('gaiaconnect', 1, 'abc'),
+        visuals: ['/videos/gaia-letournant.mp4', ...v('gaiaconnect', 1, 'bc')],
         domains: {
           fr: ['Wireframes', 'Marketplace', 'Identité visuelle', 'Design system', 'Maquettes web & mobile', 'Suivi du développement'],
           en: ['Wireframes', 'Marketplace', 'Visual identity', 'Design system', 'Web & mobile mockups', 'Development follow-up'],
@@ -438,7 +444,8 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: ['I designed and produced the whole marion-cas.com website: design system, mockups, then publishing.'],
           es: ['Diseñé y produje toda la web marion-cas.com: design system, maquetas y publicación.'],
         },
-        visuals: v('marion-cas', 1, 'ab'),
+        visuals: ['/videos/marion-site.mp4', ...v('marion-cas', 1, 'b')],
+        link: { href: 'https://www.marion-cas.com/', kind: 'site' },
         domains: {
           fr: ['Arborescence', 'Design system', 'Maquettes web & mobile', 'Copywriting', 'Mise en ligne'],
           en: ['Site map', 'Design system', 'Web & mobile mockups', 'Copywriting', 'Publishing'],

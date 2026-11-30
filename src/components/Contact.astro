@@ -76,5 +76,5 @@ const t = ui[lang];
   .more { display: flex; flex-direction: column; gap: 4px; }
   .soc { display: flex; gap: var(--space-3); }
   @media (max-width: 1240px) { .sig { display: none; } .form { flex: 1; width: auto; } }
-  @media (max-width: 820px) { .row { flex-direction: column; } .form, .infos { width: 100%; } .form .btn { align-self: center; } .head { text-align: center; align-items: center; } .infos { align-items: center; } .infos h3 { text-align: center; } .more { align-items: center; text-align: center; } }
+  @media (max-width: 820px) { .row { flex-direction: column; } .form, .infos { width: 100%; } .form .btn { align-self: flex-start; } .infos { align-items: flex-start; width: fit-content; max-width: 100%; margin: 0 auto; } .infos h3 { text-align: left; } .more { align-items: flex-start; text-align: left; } }
 </style>

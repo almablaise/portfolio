@@ -25,7 +25,9 @@ export const testimonials: Testimonial[] = [
   { text: lorem, name: 'Valerian', role: 'CEO chez @JumanjiStudio' },
 ];
 
-export const tools = ['Figma', 'Miro', 'Adobe Suite', 'Claude IA Pro', 'Vercel', 'GitHub', 'Méthode Agile', 'Scrum', 'Double Diamant', 'Webflow', 'Notion'];
+// Les 3 premiers outils s'affichent toujours ; les autres sont derrière « Voir plus » sur mobile
+export const mainTools = 3;
+export const tools = ['Figma', 'Miro', 'Claude IA Pro', 'Adobe Suite', 'Vercel', 'GitHub', 'Méthode Agile', 'Scrum', 'Double Diamant', 'Webflow', 'Notion'];
 
 export const languages: L<string[]> = {
   fr: ['Français', 'Hongrois', 'Anglais', 'Espagnol', 'Catalan'],

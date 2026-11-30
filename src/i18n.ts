@@ -70,3 +70,11 @@ export const ui = {
 };
 
 export type UI = (typeof ui)['fr'];
+
+// Traduction des tags (cartes projets, menus)
+const tagNames: Record<string, L> = {
+  'Identité visuelle': { fr: 'Identité visuelle', en: 'Visual identity', es: 'Identidad visual' },
+  'ID visuelle': { fr: 'ID visuelle', en: 'Visual ID', es: 'ID visual' },
+  'Photo & vidéo': { fr: 'Photo & vidéo', en: 'Photo & video', es: 'Foto y vídeo' },
+};
+export const tagLabel = (t: string, lang: Lang) => tagNames[t]?.[lang] ?? t;

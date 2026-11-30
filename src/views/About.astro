@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Contact from '../components/Contact.astro';
-import { site, tools, languages, showTestimonials } from '../data/site';
+import { site, tools, mainTools, languages, showTestimonials } from '../data/site';
 import { experience, education, other } from '../data/cv';
 import { about } from '../data/content';
 import { ui, type Lang } from '../i18n';
@@ -14,7 +14,7 @@ const langsList = languages[lang];
 ---
 <Base lang={lang} page="about" title={t.about} description={about.intro[lang][0]}>
   <div class="wrap">
-    <section class="canvas">
+    <div class="canvas-wrap"><section class="canvas">
       <!-- Moi, c'est Alma -->
       <div class="portrait sig-tl reveal">
         <img src="/images/about/portrait.jpg" alt={about.alt[lang][0]} width="540" height="960" />
@@ -26,8 +26,7 @@ const langsList = languages[lang];
       <a href="#contact" class="btn cta">{t.contact}</a>
       <div class="langs">
         <h2 class="t-h3">{t.languages}</h2>
-        <div class="tags">{langsList.map((l, i) => <span class="tag">{i === langsList.length - 1 ? `${l}*` : l}</span>)}</div>
-        <p class="caption">{about.catalanNote[lang]}</p>
+        <div class="tags">{langsList.map((l) => <span class="tag">{l}</span>)}</div>
       </div>
 
       <!-- L'impact avant tout -->
@@ -37,7 +36,7 @@ const langsList = languages[lang];
         <p class="t-body-lg">{about.impactText[lang]}</p>
       </div>
       <img class="photo p1 reveal" src="/images/about/atelier-1.jpg" alt={about.alt[lang][1]} width="630" height="480" loading="lazy" />
-      <svg class="line l1" width="351" height="157" viewBox="0 0 351 157" fill="none" aria-hidden="true"><path d="M350.5 0.5H0.5V156.5" stroke="#000" /></svg>
+      <svg class="line l1" width="412" height="170" viewBox="0 0 412 170" fill="none" aria-hidden="true"><path d="M412 0.5H0.5V170" stroke="#101010" /></svg>
 
       <!-- Fait main -->
       <img class="photo p2 reveal" src="/images/about/atelier-2.jpg" alt={about.alt[lang][2]} width="620" height="480" loading="lazy" />
@@ -46,8 +45,8 @@ const langsList = languages[lang];
         <div class="tags">{values.map((v) => <span class="tag">{v}</span>)}</div>
         <p class="t-body-lg">{about.handText[lang]}</p>
       </div>
-      <svg class="line l2" width="677" height="224" viewBox="0 0 677 224" fill="none" aria-hidden="true"><path d="M0.5 0V112H676.5V224" stroke="#101010" /></svg>
-    </section>
+      <svg class="line l2" width="677" height="232" viewBox="0 0 677 232" fill="none" aria-hidden="true"><path d="M0.5 0V112H676.5V232" stroke="#101010" /></svg>
+    </section></div>
 
     <!-- CV -->
     <section class="cv sig-bl reveal">
@@ -73,7 +72,8 @@ const langsList = languages[lang];
         ))}
         <div class="tools sig-tr">
           <h3 class="t-h2">{t.tools}</h3>
-          <div class="tags">{tools.map((t) => <span class="tag">{t}</span>)}</div>
+          <div class="tags">{tools.map((t, i) => <span class:list={['tag', { extra: i >= mainTools }]}>{t}</span>)}</div>
+          <button class="tools-more" type="button" data-more={t.moreBtn} data-less={t.lessBtn} onclick="const o=this.closest('.tools').classList.toggle('open');this.textContent=o?this.dataset.less:this.dataset.more">{t.moreBtn}</button>
         </div>
       </div>
       <a class="btn linkedin" href={site.linkedin} target="_blank" rel="noopener">{about.linkedin[lang]}</a>
@@ -87,17 +87,26 @@ const langsList = languages[lang];
   <div style="height:142px"></div>
 </Base>
 
+<script>
+  // Garde la mise en page de la maquette (1280 px) en la mettant à l'échelle sur les écrans plus petits
+  const wrap = document.querySelector<HTMLElement>('.canvas-wrap');
+  const fit = () => { if (!wrap) return; const w = wrap.clientWidth; wrap.style.setProperty('--s', window.innerWidth > 900 ? String(Math.min(1, w / 1280)) : '1'); };
+  fit(); window.addEventListener('resize', fit);
+</script>
+
 <style>
   /* Positions reprises de la maquette (1280 px de contenu) */
-  .canvas { position: relative; height: 2178px; }
+  .canvas-wrap { position: relative; height: calc(2178px * var(--s, 1)); }
+  .canvas { position: relative; width: 1280px; height: 2178px; transform: scale(var(--s, 1)); transform-origin: top left; }
   .canvas > * { position: absolute; }
+  .line { z-index: 0; overflow: visible; }
+  .photo, .portrait, .block, .intro, .langs, .title, .cta { z-index: 1; }
   .portrait { left: 0; top: 80px; width: 540px; height: 744px; border: 1px solid var(--color-border-default); overflow: hidden; }
   .portrait img { position: absolute; left: -1px; top: -160px; width: 540px; height: 960px; max-width: none; object-fit: cover; transform: scaleX(-1); }
   .title { left: 635px; top: 52px; white-space: nowrap; }
   .intro { left: 652px; top: 180px; width: 628px; display: flex; flex-direction: column; gap: 28px; }
   .cta { left: 652px; top: 594px; }
   .langs { left: 640px; top: 713px; width: 628px; display: flex; flex-direction: column; gap: 16px; }
-  .langs .caption { margin-top: -8px; }
   .caption { font-weight: 300; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); }
 
   .block { display: flex; flex-direction: column; gap: var(--space-8); }
@@ -107,43 +116,50 @@ const langsList = languages[lang];
   .l1 { left: 278px; top: 1334px; }
   .p2 { left: 0; top: 1474px; width: 620px; height: 480px; border-top-left-radius: var(--radius-signature); }
   .hand { left: 748px; top: 1624px; width: 532px; }
-  .l2 { left: 270px; top: 1954px; }
+  .l2 { left: 270px; top: 1953px; }
 
-  .cv { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); padding: var(--space-12) var(--space-16); display: flex; flex-direction: column; gap: 48px; position: relative; min-height: 1038px; }
+  .cv { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); padding: var(--space-12) var(--space-16); display: flex; flex-direction: column; gap: 40px; position: relative; }
   .cv__head { display: flex; justify-content: space-between; align-items: center; }
-  .cv__cols { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-12); align-items: start; padding-bottom: 20px; }
+  .cv__cols { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; gap: 40px var(--space-12); align-items: start; }
+  .col:first-child { grid-row: 1 / 3; }
   .col { display: flex; flex-direction: column; gap: var(--space-6); }
   .col h3 { margin-bottom: 0; }
   .item { display: flex; flex-direction: column; gap: var(--space-2); }
-  .tools { position: absolute; left: 398px; top: 424px; width: 752px; min-height: 267px; padding: 72px 77px 49px 81px; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 24px; }
-  .linkedin { position: absolute; left: 985px; top: 918px; }
+  .tools { grid-column: 2 / 4; align-self: center; justify-self: center; width: 100%; max-width: 680px; padding: 48px 56px; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+  .tools .tags { justify-content: center; }
+  .tools-more { display: none; align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .linkedin { align-self: flex-end; }
 
-  @media (max-width: 1240px) {
-    .canvas { height: auto; display: flex; flex-direction: column; gap: 40px; padding: 24px 0 64px; }
+  @media (max-width: 900px) {
+    .canvas-wrap { height: auto; }
+    .canvas { width: auto; transform: none; height: auto; display: flex; flex-direction: column; gap: 40px; padding: 24px 0 64px; }
     .canvas > * { position: static; }
-    .portrait { width: 100%; max-width: 540px; height: 620px; position: relative !important; }
+    .portrait { width: 100%; max-width: 540px; height: 620px; position: relative !important; top: 0 !important; }
     .title { white-space: normal; }
     .intro, .langs, .impact, .hand { width: 100%; max-width: 700px; }
     .p1, .p2 { width: 100%; height: auto; aspect-ratio: 630 / 480; }
     .line { display: none; }
     .cv__cols { grid-template-columns: 1fr 1fr; padding-bottom: 0; }
-    .tools { position: static; width: auto; grid-column: 1 / -1; padding: 48px; }
-    .linkedin { position: static; align-self: flex-end; }
-    .cv { min-height: 0; padding: 40px; }
+    .tools { grid-column: 1 / -1; padding: 40px; }
+    .col:first-child { grid-row: auto; }
+    .cv { padding: 40px; }
   }
   @media (max-width: 700px) {
-    .canvas { align-items: center; text-align: center; }
+    .canvas { align-items: stretch; text-align: left; }
     .portrait { margin: 0 auto; }
-    .langs, .block { align-items: center; }
-    .langs .tags, .block .tags { justify-content: center; }
-    .cv__head { flex-direction: column; gap: 16px; }
-    .cv { text-align: center; }
-    .tools { align-items: center; }
-    .tools .tags { justify-content: center; }
-    .linkedin { align-self: center; }
+    .langs, .block { align-items: flex-start; }
+    .langs .tags, .block .tags { justify-content: flex-start; }
+    .cv__head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .cv { text-align: left; }
+    .tools { align-items: flex-start; text-align: left; }
+    .tools .tags { justify-content: flex-start; }
+    .linkedin { align-self: flex-start; }
+    .tools:not(.open) .extra { display: none; }
+    .tools-more { display: inline-block; }
     .cv__cols { grid-template-columns: 1fr; }
     .cv { padding: 28px 20px; }
     .tools { padding: 28px 20px; }
     .portrait { height: 480px; }
+    .cta { align-self: flex-start; width: auto; }
   }
 </style>

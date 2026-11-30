@@ -5,6 +5,7 @@ import { path, ui, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
+const topLabel = { fr: 'Revenir en haut', en: 'Back to top', es: 'Volver arriba' }[lang];
 const socials = [
   { href: `mailto:${site.email}`, icon: 'mail', label: 'E-mail' },
   { href: site.linkedin, icon: 'linkedin', label: 'LinkedIn' },
@@ -40,10 +41,15 @@ const socials = [
         ))}
       </div>
       <a class="t-body url" href={site.url}>{site.urlLabel}</a>
+      <a class="to-top" href="#" aria-label={topLabel} title={topLabel} onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
 </footer>
 <style>
+  .to-top { width: 52px; height: 52px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .2s; }
+  .to-top:hover { transform: translateY(-4px); }
   .footer { background: var(--color-bg-inverse); color: var(--color-text-inverse); padding: var(--space-16) 0 var(--space-12); }
   .footer__in { display: flex; flex-direction: column; gap: var(--space-16); }
   .top { display: flex; justify-content: space-between; gap: var(--space-8); flex-wrap: wrap; }
@@ -63,9 +69,7 @@ const socials = [
   .icon-circle.light:hover { background: #2a2a2a; }
   .url:hover { text-decoration: underline; }
   @media (max-width: 640px) {
-    .top, .bottom, .id, .links { align-items: center; text-align: center; justify-content: center; }
-    .top { flex-direction: column; }
-    .links { flex-direction: column; gap: 14px; }
-    .cat ul { align-items: center; }
+    .top { flex-direction: column; align-items: flex-start; }
+    .links { flex-direction: column; align-items: flex-start; gap: 14px; }
   }
 </style>

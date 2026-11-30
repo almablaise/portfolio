@@ -40,10 +40,10 @@ export const home = {
 // Diapos du bloc « Projets » de l'accueil (photos en grand)
 export const slides = [
   { slug: 'homecycle', img: '/images/home/slide-homecycle.jpg', title: 'HomeCycle, 2025', badge: 'UX/UI<br/>Design' },
-  { slug: 'capsule-club', img: '/images/home/slide-capsule.jpg', title: 'Capsule Club, 2025', badge: 'UX/UI<br/>Branding' },
-  { slug: 'jumanji-studio', img: '/images/projects/jumanji-studio/team/1.jpg', title: 'Jumanji Studio, 2025', badge: 'UX/UI<br/>Branding' },
-  { slug: 'gaiaconnect', img: '/images/projects/gaiaconnect/1-a.jpg', title: 'Gaia Connect, 2025', badge: 'UX/UI<br/>Design' },
-  { slug: 'marion-cas', img: '/images/projects/marion-cas/1-a.jpg', title: 'Marion Cas, 2025', badge: 'Web &<br/>Branding' },
+  { slug: 'capsule-club', img: '/images/home/slide-capsule.jpg', title: 'Capsule Club, 2025', badge: 'UX/UI<br/>ID visuelle' },
+  { slug: 'jumanji-studio', img: '/images/home/slide-jumanji.jpg', title: 'Jumanji Studio, 2025', badge: 'UX/UI<br/>ID visuelle' },
+  { slug: 'gaiaconnect', img: '/images/home/slide-gaia.jpg', title: 'Gaia Connect, 2025', badge: 'UX/UI<br/>Design' },
+  { slug: 'marion-cas', img: '/images/home/slide-marion.jpg', title: 'Marion Cas, 2025', badge: 'Web &<br/>ID visuelle' },
 ];
 
 export const about = {

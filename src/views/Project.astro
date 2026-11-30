@@ -7,26 +7,34 @@ import Dropdown from '../components/Dropdown.astro';
 import { visibleProjects } from '../data/projects';
 import { caseStudies, type Kind } from '../data/caseStudies';
 import { lorem, showTestimonials } from '../data/site';
-import { ui, type Lang } from '../i18n';
+import { ui, tagLabel, type Lang } from '../i18n';
 
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
 const t = ui[lang];
 const cs = caseStudies[slug];
 const others = visibleProjects.filter((p) => p.slug !== slug && p.featured);
-const pills: { kind: Kind; label: string }[] = [
+const brand = tagLabel(cs.brand ?? 'Identité visuelle', lang);
+const kindTag: Record<Kind, string> = { ux: 'UX design', ui: 'UI design', photo: tagLabel('Photo & vidéo', lang), branding: brand };
+const allPills: { kind: Kind; label: string }[] = [
   { kind: 'ux', label: 'UX' },
   { kind: 'ui', label: 'UI' },
-  { kind: 'photo', label: 'Photo Montage' },
-  { kind: 'branding', label: 'Branding' },
+  { kind: 'photo', label: tagLabel('Photo & vidéo', lang) },
+  { kind: 'branding', label: cs.brand ? brand : tagLabel('ID visuelle', lang) },
 ];
+// Pastilles : seulement les parties réellement présentées sur la page
+const pills = allPills.filter((p) => cs.sections.some((s) => s.kind === p.kind));
+const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla completa' }[lang];
+const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar' }[lang];
+const linkLabel = { site: { fr: 'Voir le site', en: 'Visit the website', es: 'Ver la web' }, demo: { fr: 'Tester la maquette', en: 'Try the prototype', es: 'Probar el prototipo' } };
+// Fond des vidéos (couleur de leur propre arrière-plan)
+const videoBg: Record<string, string> = { 'capsule-site': '#e7e8e3', 'gaia-letournant': '#e7e8e3', 'marion-site': '#e7e8e3', 'jumanji-site': '#f0efea', 'homecycle-ads': '#ffffe0', 'homecycle-onboarding': '#ede8fc', 'homecycle-site': '#ede8fc' };
+const vname = (src: string) => src.split('/').pop()!.replace('.mp4', '');
 const firstOf = (k: Kind) => cs.sections.findIndex((s) => s.kind === k);
 const uniq = (a: string[]) => [...new Set(a)];
-const heroLists = [
-  { label: 'UX design', items: uniq(cs.sections.filter((s) => s.kind === 'ux').flatMap((s) => s.domains[lang])) },
-  { label: 'UI design', items: uniq(cs.sections.filter((s) => s.kind === 'ui').flatMap((s) => s.domains[lang])) },
-  { label: 'Branding', items: uniq(cs.sections.filter((s) => s.kind === 'branding' || s.kind === 'photo').flatMap((s) => s.domains[lang])) },
-].filter((l) => l.items.length);
+const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
+  .map((k) => ({ label: kindTag[k], items: uniq(cs.sections.filter((s) => s.kind === k).flatMap((s) => s.domains[lang])) }))
+  .filter((l) => l.items.length);
 ---
 <Base lang={lang} page="project" slug={slug} title={cs.title} bg={cs.bg} description={cs.intro[lang][0]}>
   <section class="wrap hero">
@@ -57,7 +65,7 @@ const heroLists = [
             <div class="case__row">
               <h2 class="t-h2">{s.title[lang]}</h2>
               <div class="tags">
-                <Dropdown label={s.tag} items={s.domains[lang]} />
+                <Dropdown label={kindTag[s.kind]} items={s.domains[lang]} />
                 <Dropdown label={t.toolsTag} items={s.tools} />
               </div>
             </div>
@@ -82,7 +90,11 @@ const heroLists = [
         {s.visuals.length > 0 ? (
           <div class="carousel" data-carousel>
             <div class="track">
-              {s.visuals.map((src, n) => (
+              {s.visuals.map((src, n) => src.endsWith('.mp4') ? (
+                <div class="slide slide--video" style={`background:${videoBg[vname(src)] ?? 'transparent'}`}>
+                  <video src={src} poster={src.replace('.mp4', '.jpg')} muted loop playsinline preload={n === 0 ? 'auto' : 'none'} aria-label={s.title[lang]}></video>
+                </div>
+              ) : (
                 <div class="slide"><img src={src} alt={`${s.title[lang]} — ${n + 1}`} loading="lazy" width="1063" height="665" /></div>
               ))}
             </div>
@@ -92,6 +104,13 @@ const heroLists = [
                 <button class="arrow next" type="button" aria-label={t.next}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 <div class="count"><span class="cur">1</span> / {s.visuals.length}</div>
               </>
+            )}
+            <button class="full" type="button" aria-label={fullLabel} title={fullLabel}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            {s.link && (
+              <a class="visit" href={s.link.href} target="_blank" rel="noopener">
+                {linkLabel[s.link.kind][lang]}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             )}
           </div>
         ) : <div class="carousel"><div class="ph"></div></div>}
@@ -131,6 +150,13 @@ const heroLists = [
   <div style="height:150px"></div>
   <Contact lang={lang} />
   <div style="height:105px"></div>
+  <div class="lb" hidden role="dialog" aria-modal="true" aria-label={fullLabel}>
+    <div class="lb__stage"></div>
+    <button class="lb__btn lb__close" type="button" aria-label={closeLabel}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#101010" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="lb__btn lb__prev" type="button" aria-label={t.prev}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lb__btn lb__next" type="button" aria-label={t.next}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="lb__count"></div>
+  </div>
 </Base>
 
 <script>
@@ -144,6 +170,10 @@ const heroLists = [
 
   // Carrousels de photos : flèches, glisser, défilement automatique doux
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Vidéos : lecture seulement quand elles sont visibles
+  const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.4 });
+  document.querySelectorAll<HTMLVideoElement>('.carousel video').forEach((v) => vio.observe(v));
+
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
     const track = c.querySelector<HTMLElement>('.track')!;
     const n = track.children.length;
@@ -157,7 +187,7 @@ const heroLists = [
     };
     track.addEventListener('scroll', () => { if (cur) cur.textContent = String(idx() + 1); }, { passive: true });
     let timer = 0, visible = false, hover = false;
-    const auto = () => { clearInterval(timer); if (reduce) return; timer = window.setInterval(() => { if (visible && !hover) go(idx() + 1); }, 4500); };
+    const auto = () => { clearInterval(timer); if (reduce) return; timer = window.setInterval(() => { const cur = track.children[idx()]; if (visible && !hover && !cur?.querySelector('video')) go(idx() + 1); }, 4500); };
     c.querySelector('.prev')?.addEventListener('click', () => { go(idx() - 1); auto(); });
     c.querySelector('.next')?.addEventListener('click', () => { go(idx() + 1); auto(); });
     c.addEventListener('mouseenter', () => (hover = true));
@@ -166,6 +196,49 @@ const heroLists = [
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 }).observe(c);
     auto();
   });
+
+  // Plein écran : bouton en haut à droite du visuel, ou clic sur une image
+  const lb = document.querySelector<HTMLElement>('.lb')!;
+  const stage = lb.querySelector<HTMLElement>('.lb__stage')!;
+  let items: string[] = [], li = 0, back: HTMLElement | null = null;
+  const show = (i: number) => {
+    li = (i + items.length) % items.length;
+    const src = items[li];
+    stage.innerHTML = src.endsWith('.mp4')
+      ? `<video src="${src}" autoplay muted loop playsinline controls></video>`
+      : `<img src="${src}" alt="" />`;
+    lb.querySelector('.lb__count')!.textContent = items.length > 1 ? `${li + 1} / ${items.length}` : '';
+    lb.classList.toggle('single', items.length < 2);
+  };
+  const open = (c: HTMLElement) => {
+    items = [...c.querySelectorAll<HTMLElement>('.slide')].map((sl) => sl.querySelector('video')?.getAttribute('src') ?? sl.querySelector('img')!.getAttribute('src')!);
+    const tr = c.querySelector<HTMLElement>('.track')!;
+    back = c.querySelector('.full'); lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+    show(Math.round(tr.scrollLeft / tr.clientWidth));
+    lb.querySelector<HTMLElement>('.lb__close')!.focus();
+  };
+  const close = () => {
+    lb.hidden = true; stage.innerHTML = ''; document.documentElement.style.overflow = '';
+    back?.focus();
+  };
+  document.querySelectorAll<HTMLElement>('.carousel').forEach((c) => {
+    if (!c.querySelector('.slide')) return;
+    c.querySelector('.full')?.addEventListener('click', () => open(c));
+    c.querySelectorAll('.slide img').forEach((im) => im.addEventListener('click', () => open(c)));
+  });
+  lb.querySelector('.lb__close')!.addEventListener('click', close);
+  lb.querySelector('.lb__prev')!.addEventListener('click', () => show(li - 1));
+  lb.querySelector('.lb__next')!.addEventListener('click', () => show(li + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target === stage) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(li - 1);
+    if (e.key === 'ArrowRight') show(li + 1);
+  });
+  let x0 = 0;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { if (e.touches.length) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50 && items.length > 1) show(li + (dx < 0 ? 1 : -1)); });
 </script>
 
 <style>
@@ -205,10 +278,32 @@ const heroLists = [
   .track::-webkit-scrollbar { display: none; }
   .slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
   .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide video { width: 100%; height: 100%; object-fit: contain; display: block; }
   .ph { width: 100%; height: 100%; background: var(--color-bg-placeholder); }
   .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #101010; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s, background .2s; }
   .arrow:hover { background: #fff; transform: translateY(-50%) scale(1.08); }
   .prev { left: 16px; } .next { right: 16px; }
+  .slide img { cursor: zoom-in; }
+  .full { position: absolute; top: 14px; right: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #101010; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s; }
+  .full:hover { transform: scale(1.08); }
+  .lb { position: fixed; inset: 0; z-index: 1000; background: #101010; display: flex; align-items: center; justify-content: center; }
+  .lb[hidden] { display: none; }
+  .lb__stage { position: absolute; inset: 64px 72px; display: flex; align-items: center; justify-content: center; }
+  .lb__stage :global(img), .lb__stage :global(video) { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .lb__btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .lb__close { top: 12px; right: 12px; }
+  .lb__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb__next { right: 12px; top: 50%; transform: translateY(-50%); }
+  .lb.single .lb__prev, .lb.single .lb__next { display: none; }
+  .lb__count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 500; }
+  @media (max-width: 700px) {
+    .lb__stage { inset: 72px 0; }
+    .lb__prev, .lb__next { top: auto; bottom: 8px; transform: none; }
+    .lb__count { bottom: 22px; }
+    .full { top: 10px; right: 10px; width: 36px; height: 36px; }
+  }
+  .visit { position: absolute; left: 16px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-full); background: #101010; color: #fff; font-size: 14px; line-height: 20px; font-weight: 700; text-decoration: none; transition: transform .2s; }
+  .visit:hover { transform: scale(1.05); }
   .count { position: absolute; right: 16px; bottom: 14px; padding: 4px 12px; border-radius: var(--radius-full); background: rgba(255,255,255,.92); border: 1px solid #101010; font-size: 13px; line-height: 18px; font-weight: 500; }
 
   .learned { display: flex; flex-direction: column; gap: 16px; }
@@ -229,24 +324,22 @@ const heroLists = [
     .team__photos img { height: 420px; }
   }
   @media (max-width: 760px) {
-    .hero__top, .hero__title { justify-content: center; text-align: center; }
-    .hero__title { flex-direction: column; }
-    .hero__top .tags { justify-content: center; }
-    .intro { text-align: center; }
+    .hero__title { flex-direction: column; align-items: flex-start; }
+    .hero__top .tags { justify-content: flex-start; }
     .case { padding: 32px 20px; }
-    .case__head { flex-direction: column; align-items: center; }
+    .case__head { flex-direction: column; align-items: stretch; }
     .case__txt { width: 100%; }
-    .case__row { align-items: center; text-align: center; }
-    .case__row .tags { flex-wrap: wrap; justify-content: center; }
+    .case__row { align-items: flex-start; }
+    .case__row .tags { flex-wrap: wrap; justify-content: flex-start; }
     .case__body { text-align: left; }
-    .pills { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; margin: 0; }
+    .pills { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; margin: 0; }
     .pill { width: auto; font-size: 11px; line-height: 14px; }
     .sections, .sections.wide { gap: 40px; margin-top: 56px; }
     .carousel { aspect-ratio: 4 / 3; }
     .slide img { object-fit: contain; }
     .arrow { width: 36px; height: 36px; }
-    .team__txt, .others { text-align: center; align-items: center; }
-    .others > .hscroll { align-self: stretch; text-align: left; }
+    .team__txt, .others { text-align: left; align-items: flex-start; }
+    .others > .hscroll { align-self: stretch; }
     .team__photos img { height: 280px; }
     .logo { width: 48px; height: 48px; }
     .learned { text-align: left; }
