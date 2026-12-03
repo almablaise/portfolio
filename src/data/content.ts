@@ -4,10 +4,10 @@ import type { L } from '../i18n';
 export const home = {
   title: { fr: 'À la recherche d’un UX/UI designer ?', en: 'Looking for a UX/UI designer?', es: '¿Buscas una diseñadora UX/UI?', ca: 'Busques una dissenyadora UX/UI?' } as L,
   introShort: {
-    fr: "Tu es sur la bonne page ! Je suis Alma, designer d'expérience pour des start-ups de l'innovation et de l'impact positif. Avec un background en direction artistique, je t'accompagne de la recherche UX à la mise en ligne de ton site...",
-    en: "You're in the right place! I'm Alma, an experience designer for innovation and positive-impact start-ups. With a background in art direction, I support you from UX research to putting your website online...",
-    es: '¡Estás en la página correcta! Soy Alma, diseñadora de experiencia para start-ups de innovación y de impacto positivo. Con experiencia en dirección de arte, te acompaño desde la investigación UX hasta la publicación de tu web...',
-    ca: "Ets a la pàgina correcta! Soc l'Alma, dissenyadora d'experiència per a start-ups d'innovació i d'impacte positiu. Amb experiència en direcció d'art, t'acompanyo des de la recerca UX fins a la publicació de la teva web...",
+    fr: "Tu es sur la bonne page ! Je suis Alma, designer d'expérience pour des start-ups de l'innovation et de l'impact positif, à l'international…",
+    en: "You're in the right place! I'm Alma, an experience designer for innovation and positive-impact start-ups, internationally…",
+    es: '¡Estás en la página correcta! Soy Alma, diseñadora de experiencia para start-ups de innovación y de impacto positivo, a nivel internacional…',
+    ca: "Ets a la pàgina correcta! Soc l'Alma, dissenyadora d'experiència per a start-ups d'innovació i d'impacte positiu, a escala internacional…",
   } as L,
   introLong: {
     fr: "Tu es sur la bonne page ! Je suis Alma, designer d'expérience pour des start-ups de l'innovation et de l'impact positif, à l'international. Avec un background en direction artistique, aujourd'hui je t'accompagne : de la recherche UX et des entretiens utilisateurs à la création de design system, puis à la production de site. Je touche à tout, je jongle entre croquis à la main et IA, je m'adapte, j'apprends et j'évolue en même temps que notre monde !",
@@ -17,7 +17,7 @@ export const home = {
   } as L,
   cta: { fr: 'Tu as un projet ? Parlons-en !', en: 'Got a project? Let’s talk!', es: '¿Tienes un proyecto? ¡Hablemos!', ca: 'Tens un projecte? Parlem-ne!' } as L,
   badges: { ux: 'UX<br/>design', ui: 'UI<br/>design', graphic: 'Graphic<br/>design' },
-  hello: { fr: "Hello, c'est Alma !", en: "Hello, it's Alma!", es: '¡Hola, soy Alma!', ca: "Hola, soc l'Alma!" } as L,
+  hello: { fr: "Hello, c'est Alma\u00a0!", en: "Hello, it's Alma!", es: '¡Hola, soy Alma!', ca: "Hola, soc l'Alma!" } as L,
   helloText: {
     fr: [
       "J'ai vécu et étudié en France, en Hongrie, au Danemark et aujourd'hui en Espagne. Ces expériences m'ont appris à m'adapter à chaque environnement et à chaque langue.",

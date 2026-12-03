@@ -30,7 +30,7 @@ export const projects: Project[] = [
   { slug: 'homecycle', title: 'HomeCycle', card: '/images/projects/homecycle-card.jpg', tags: ['UX design', 'UI design', 'Branding'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
   { slug: 'allride', title: 'AllRide', card: '/images/projects/allride-card.jpg', tags: ['UX design', 'UI design'], categories: ['ux', 'ui'], excerpt: ex, featured: true, draft: true, listCard: '/images/projects/allride-3d.jpg', listTags: ['UX design', 'UI design', '3D'] },
   { slug: 'gaiaconnect', title: 'GaiaConnect', card: '/images/projects/gaia-card.jpg', tags: ['UX design', 'UI design', 'Identité visuelle'], categories: ['ux', 'ui', 'graphic'], excerpt: ex, featured: true },
-  { slug: 'marion-cas', title: 'Marion Cas', card: '/videos/marion-site.jpg', tags: ['UI design', 'Identité visuelle'], categories: ['ui', 'graphic'], excerpt: ex, featured: true },
+  { slug: 'marion-cas', title: 'Marion Cas', card: '/images/projects/marion-card.jpg', tags: ['UI design', 'Identité visuelle'], categories: ['ui', 'graphic'], excerpt: ex, featured: true },
   { slug: 'choregraphy', title: 'Choregraphy', card: '/images/projects/choregraphy-card.jpg', tags: ['UX design', 'UI design'], categories: ['ux', 'ui'], excerpt: ex, listed: false, draft: true },
 ];
 

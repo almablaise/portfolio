@@ -36,13 +36,16 @@ const t = ui[lang];
         <span class="icon-circle"><img src="/images/icons/linkedin.svg" alt="" /></span>
         <span><span class="t-small muted">LinkedIn</span><br /><span class="t-strong">Alma Blaise</span></span>
       </a>
-      <div class="more">
-        <p class="t-small muted">{t.otherProjects}</p>
-        <div class="soc">
-          {site.instagram && <a class="icon-circle" href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><img src="/images/icons/instagram.svg" alt="" /></a>}
-          <a class="icon-circle" href={site.behance} target="_blank" rel="noopener" aria-label="Behance"><img src="/images/icons/behance.svg" alt="" /></a>
-        </div>
-      </div>
+      <a class="info" href={site.behance} target="_blank" rel="noopener">
+        <span class="icon-circle"><img src="/images/icons/behance.svg" alt="" /></span>
+        <span><span class="t-small muted">Behance</span><br /><span class="t-strong">{({ fr: 'Mes autres projets', en: 'More of my projects', es: 'Más proyectos míos', ca: 'Més projectes meus' } as const)[lang]}</span></span>
+      </a>
+      {site.instagram && (
+        <a class="info" href={site.instagram} target="_blank" rel="noopener">
+          <span class="icon-circle"><img src="/images/icons/instagram.svg" alt="" /></span>
+          <span><span class="t-small muted">Instagram</span><br /><span class="t-strong">Alma Blaise</span></span>
+        </a>
+      )}
     </div>
   </div>
 </section>
@@ -76,5 +79,5 @@ const t = ui[lang];
   .more { display: flex; flex-direction: column; gap: 4px; }
   .soc { display: flex; gap: var(--space-3); }
   @media (max-width: 1240px) { .sig { display: none; } .form { flex: 1; width: auto; } }
-  @media (max-width: 820px) { .row { flex-direction: column; } .form, .infos { width: 100%; } .form .btn { align-self: flex-start; } .infos { align-items: flex-start; width: fit-content; max-width: 100%; margin: 0 auto; } .infos h3 { text-align: left; } .more { align-items: flex-start; text-align: left; } }
+  @media (max-width: 820px) { .row { flex-direction: column; } .form, .infos { width: 100%; } .form .btn { align-self: flex-start; } .infos { align-items: flex-start; width: 100%; margin: 0; } .infos h3 { text-align: left; } .more { align-items: flex-start; text-align: left; } }
 </style>

@@ -13,6 +13,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const featured = visibleProjects.filter((p) => p.featured);
+const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla completa', ca: 'Pantalla completa' }[lang];
+const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar', ca: 'Tancar' }[lang];
 const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.slug));
 ---
 <Base lang={lang} page="home">
@@ -20,7 +22,9 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
   <section class="wrap hero">
     <div class="intro reveal">
       <h1 class="t-display">{home.title[lang]}</h1>
-      <p class="t-body-lg intro-txt">{home.introLong[lang]}</p>
+      <p class="t-body-lg intro-txt one" data-short={home.introShort[lang]} data-long={home.introLong[lang]} data-more={t.more} data-less={t.less}>
+        <span class="txt">{home.introShort[lang]}</span> <button type="button" class="more">{t.more}</button>
+      </p>
       <a href="#contact" class="btn">{home.cta[lang]}</a>
     </div>
     <div class="portrait sig-tl">
@@ -71,25 +75,34 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
   <section class="wrap">
     <div class="proj sig-bl reveal">
       <h2 class="t-h1">{t.projects}</h2>
+      <a class="btn btn--light proj__cta" data-proj-cta href={path(lang, 'project', slides[0].slug)}><span>{slides[0].title.replace(/, \d{4}$/, '')}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="slider" data-slider>
         {slides.map((s, i) => (
-          <a class:list={['slide', { on: i === 0 }]} href={path(lang, 'project', s.slug)} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
+          <div class:list={['slide', { on: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
             <img src={s.img} alt={s.title} loading={i === 0 ? undefined : 'lazy'} />
             <div class="slide__ui">
               <span class="badge static" set:html={s.badge.replace('ID visuelle', tagLabel('ID visuelle', lang))} />
               <div class="slide__bottom">
-                <span class="btn btn--light slide__cta">{s.title.replace(/, \d{4}$/, '')}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <a class="btn btn--light slide__cta" href={path(lang, 'project', s.slug)} tabindex={i === 0 ? undefined : -1}>{s.title.replace(/, \d{4}$/, '')}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </div>
-          </a>
+          </div>
         ))}
+        <button class="full" type="button" aria-label={fullLabel} title={fullLabel}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="dots">{slides.map((_, i) => <button class:list={['dot', { on: i === 0 }]} aria-label={`${i + 1}`}></button>)}</div>
-        <button class="nav-btn prev" aria-label={t.prev}><img src="/images/icons/chevron-left-light.svg" alt="" /></button>
-        <button class="nav-btn next" aria-label={t.next}><img src="/images/icons/chevron-right-light.svg" alt="" /></button>
+        <button class="nav-btn prev" aria-label={t.prev}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="nav-btn next" aria-label={t.next}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <a href={path(lang, 'projects')} class="btn">{t.seeAllBtn}</a>
     </div>
   </section>
+  <div class="lb" hidden role="dialog" aria-modal="true" aria-label={fullLabel}>
+    <div class="lb__stage"></div>
+    <button class="lb__btn lb__close" type="button" aria-label={closeLabel}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#101010" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="lb__btn lb__prev" type="button" aria-label={t.prev}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lb__btn lb__next" type="button" aria-label={t.next}><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="lb__count"></div>
+  </div>
 
   <div class="contact-zone">
     <span class="vline" aria-hidden="true"></span>
@@ -103,16 +116,16 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
         <div class="hello__left">
           <div class="hportrait">
             <img class="hphoto" src="/images/home/portrait-hello.webp" alt="Alma Blaise" width="387" height="689" />
-            <span class="badge h1b" set:html={home.helloBadges[lang][0]} />
-            <span class="badge h2b" set:html={home.helloBadges[lang][1]} />
-            <span class="badge h3b" set:html={home.helloBadges[lang][2]} />
+            <span class="badge badge--sm h1b" set:html={home.helloBadges[lang][0]} />
+            <span class="badge badge--sm h2b" set:html={home.helloBadges[lang][1]} />
+            <span class="badge badge--sm h3b" set:html={home.helloBadges[lang][2]} />
           </div>
           <p class="t-h1 hello__title">{home.hello[lang]}</p>
         </div>
         <div class="hello__text">
           <div class="hello__top">
             <h3 class="t-h3">{t.about}</h3>
-            <div class="t-body hello__p">{home.helloText[lang].map((p) => <p>{p}</p>)}</div>
+            <div class="t-body hello__p" data-clamp>{home.helloText[lang].map((p) => <p>{p}</p>)}</div>
             <div class="langs">
               <h3 class="t-h3">{t.languages}</h3>
               <div class="tags">{languages[lang].map((l) => <span class="tag">{l}</span>)}</div>
@@ -152,15 +165,45 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
     const dots = [...el.querySelectorAll<HTMLElement>('.dot')];
     let timer = 0;
     const show = (n: number) => {
-      slides[i].classList.remove('on'); slides[i].setAttribute('aria-hidden', 'true'); slides[i].tabIndex = -1; dots[i]?.classList.remove('on');
+      const cta = (k: number) => slides[k].querySelector<HTMLElement>('.slide__cta');
+      slides[i].classList.remove('on'); slides[i].setAttribute('aria-hidden', 'true'); cta(i)?.setAttribute('tabindex', '-1'); dots[i]?.classList.remove('on');
       i = (n + slides.length) % slides.length;
-      slides[i].classList.add('on'); slides[i].removeAttribute('aria-hidden'); slides[i].removeAttribute('tabindex'); dots[i]?.classList.add('on');
+      slides[i].classList.add('on'); slides[i].removeAttribute('aria-hidden'); cta(i)?.removeAttribute('tabindex'); dots[i]?.classList.add('on');
       const img = slides[i].querySelector('img'); if (img) img.loading = 'eager';
+      const src = cta(i), top = el.parentElement?.querySelector<HTMLAnchorElement>('[data-proj-cta]');
+      if (src && top) { top.href = src.getAttribute('href')!; top.querySelector('span')!.textContent = src.textContent; }
     };
+    // Plein écran
+    const lb = document.querySelector<HTMLElement>('.lb')!;
+    const stage = lb.querySelector<HTMLElement>('.lb__stage')!;
+    const srcs = slides.map((sl) => sl.querySelector('img')!.getAttribute('src')!);
+    let li = 0;
+    const lbShow = (n: number) => { li = (n + srcs.length) % srcs.length; stage.innerHTML = `<img src="${srcs[li]}" alt="" />`; lb.querySelector('.lb__count')!.textContent = `${li + 1} / ${srcs.length}`; };
+    const lbClose = () => { lb.hidden = true; stage.innerHTML = ''; document.documentElement.style.overflow = ''; show(li); auto(); el.querySelector<HTMLElement>('.full')?.focus(); };
+    el.querySelector('.full')?.addEventListener('click', (e) => { e.stopPropagation(); clearInterval(timer); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; lbShow(i); lb.querySelector<HTMLElement>('.lb__close')!.focus(); });
+    lb.querySelector('.lb__close')!.addEventListener('click', lbClose);
+    lb.querySelector('.lb__prev')!.addEventListener('click', () => lbShow(li - 1));
+    lb.querySelector('.lb__next')!.addEventListener('click', () => lbShow(li + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target === stage) lbClose(); });
+    document.addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbShow(li - 1); if (e.key === 'ArrowRight') lbShow(li + 1); });
+    let lx = 0;
+    lb.addEventListener('touchstart', (e) => { lx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 50) lbShow(li + (dx < 0 ? 1 : -1)); });
     const auto = () => { clearInterval(timer); timer = window.setInterval(() => show(i + 1), 4500); };
     el.querySelector('.prev')?.addEventListener('click', (e) => { e.preventDefault(); show(i - 1); auto(); });
     el.querySelector('.next')?.addEventListener('click', (e) => { e.preventDefault(); show(i + 1); auto(); });
     dots.forEach((d, n) => d.addEventListener('click', (e) => { e.preventDefault(); show(n); auto(); }));
+    // Clic sur l'image : moitié gauche = photo précédente, moitié droite = suivante.
+    // Seul le bouton avec le nom du projet ouvre la page projet.
+    el.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('a, button')) return;
+      const r = el.getBoundingClientRect();
+      show(e.clientX - r.left < r.width / 2 ? i - 1 : i + 1); auto();
+    });
+    let x0 = 0;
+    el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); auto(); } });
     el.addEventListener('mouseenter', () => clearInterval(timer));
     el.addEventListener('mouseleave', auto);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto();
@@ -182,6 +225,12 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
     tr.setAttribute('viewBox', `0 0 ${w} ${h}`);
     tr.querySelector('path')!.setAttribute('d', `M${hook} 0.5H0.5V${h - 0.5}H${w}`);
   };
+  // Intro : texte court + « voir plus » pour que les projets restent visibles dès l'arrivée
+  document.querySelectorAll<HTMLElement>('.intro-txt').forEach((p) => {
+    const txt = p.querySelector('.txt')!, b = p.querySelector('.more')!;
+    let open = false;
+    b.addEventListener('click', () => { open = !open; p.classList.toggle('one', !open); txt.textContent = open ? p.dataset.long! : p.dataset.short!; b.textContent = open ? p.dataset.less! : p.dataset.more!; layoutTrait(); });
+  });
   layoutTrait(); window.addEventListener('resize', layoutTrait); window.addEventListener('load', layoutTrait);
   // « voir plus » du texte d'intro
 </script>
@@ -191,19 +240,20 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
 
   /* Hero : positions reprises de la maquette 1440 px */
   .hero { position: relative; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; padding-bottom: 80px; }
-  .intro { width: 565px; margin-top: 128px; display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; position: relative; z-index: 1; }
+  .intro { width: 565px; margin-top: clamp(8px, 12vh - 40px, 72px); display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; position: relative; z-index: 1; }
+  .intro h1 { font-size: clamp(44px, min(5vw, 8.5vh), 64px); line-height: 1.18; }
   .more { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .portrait { position: relative; width: 540px; height: 460px; margin: 40px 24px 0 0; border: 1px solid var(--color-border-default); overflow: hidden; background: var(--color-bg-page); z-index: 1; }
-  .photo { position: absolute; width: 526px; height: 589px; max-width: none; left: calc(50% + 18px); bottom: -1px; transform: translateX(-50%); object-fit: cover; }
-  .b-ux { left: 385px; top: 37px; }
-  .b-ui { left: 26px; bottom: 137.65px; }
-  .b-gr { right: 24.65px; top: 301px; }
+  .portrait { position: relative; height: clamp(340px, 100vh - 320px, 460px); aspect-ratio: 540 / 460; width: auto; margin: 0 24px 0 0; border: 1px solid var(--color-border-default); overflow: hidden; background: var(--color-bg-page); z-index: 1; }
+  .photo { position: absolute; height: 128%; width: auto; aspect-ratio: 526 / 589; max-width: none; left: calc(50% + 18px); bottom: -1px; transform: translateX(-50%); object-fit: cover; }
+  .b-ux { right: 24px; top: 8%; }
+  .b-ui { left: 26px; bottom: 30%; }
+  .b-gr { right: 24.65px; bottom: 7%; }
   .trait { position: absolute; left: calc(var(--layout-page-margin) + 628px); top: 396px; width: 241px; height: 588px; overflow: visible; pointer-events: none; z-index: 0; }
   .cards-frame { position: relative; }
   .cards-frame::before, .cards-frame::after { content: ''; position: absolute; top: 0; bottom: 2px; width: 1px; background: #000; z-index: 2; pointer-events: none; opacity: 0; }
   .cards-frame::before { left: 0; } .cards-frame::after { right: 0; }
   .cards-frame.cut-l::before, .cards-frame.cut-r::after { opacity: 1; }
-  .cards-zone { position: relative; width: 100%; margin-top: 94px; z-index: 1; }
+  .cards-zone { position: relative; width: 100%; margin-top: clamp(24px, 6vh, 56px); padding-bottom: 150px; z-index: 1; }
   .slide__cta { display: inline-flex; align-items: center; gap: 10px; }
   .slide__ui { z-index: 1; }
   .cards { width: 100%; position: relative; }
@@ -226,15 +276,28 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
   .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; pointer-events: none; }
   .slide.on { opacity: 1; pointer-events: auto; }
   .slide > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-  .slide:hover > img { transform: scale(1.03); }
   .slide__ui { position: absolute; left: 34px; right: 34px; top: 46px; bottom: 32px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
   .badge.static { position: static; }
   .slide__bottom { width: 100%; display: flex; justify-content: flex-end; align-items: center; }
-  .nav-btn { position: absolute; top: 52%; width: 32px; height: 32px; padding: 0; background: none; border: 0; cursor: pointer; transform: translateY(-50%); }
-  .nav-btn img { width: 32px; height: 32px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .slider { cursor: pointer; }
+  .slide__cta { pointer-events: auto; }
+  .nav-btn { position: absolute; top: 50%; z-index: 3; width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1px solid #101010; background: #fff; cursor: pointer; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.15); transition: transform .2s; }
+  .nav-btn:hover { transform: translateY(-50%) scale(1.08); }
   .dots { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
   .dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 1px solid #fff; background: rgba(255,255,255,.35); cursor: pointer; transition: background .2s, transform .2s; }
   .dot.on { background: #fff; transform: scale(1.25); }
+  .proj__cta { display: none; }
+  .full { position: absolute; top: 14px; left: 16px; z-index: 3; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid #101010; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .2s; }
+  .full:hover { transform: scale(1.08); }
+  .lb { position: fixed; inset: 0; z-index: 1000; background: #101010; display: flex; align-items: center; justify-content: center; }
+  .lb[hidden] { display: none; }
+  .lb__stage { position: absolute; inset: 64px 72px; display: flex; align-items: center; justify-content: center; }
+  .lb__stage :global(img) { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .lb__btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .lb__close { top: 12px; right: 12px; }
+  .lb__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .lb__next { right: 12px; top: 50%; transform: translateY(-50%); }
+  .lb__count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 500; }
   .hello__p { display: flex; flex-direction: column; }
   .prev { left: 24px; } .next { right: 24px; }
 
@@ -249,11 +312,12 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
   .hportrait { position: relative; width: 431px; height: 418px; border: .909px solid var(--color-border-default); border-top-left-radius: 90.87px; overflow: hidden; }
   .hphoto { position: absolute; left: 43.09px; top: -86.91px; width: 387px; height: 689px; max-width: none; object-fit: cover; transform: scaleX(-1); }
   .h1b { right: 9.74px; top: 16.09px; }
-  .h2b { left: 18.09px; top: 205.09px; }
+  .h2b { left: 18.09px; top: 49%; }
   .h3b { right: 9.74px; bottom: 15.74px; }
   .hello__title { margin: 23px 0 0 -12px; width: 432px; text-align: center; }
   .hello__text { width: 628px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .hello__top { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+  .hello__top > :global(.clamp-btn) { margin-top: -20px; }
   .hello__top > h3 { margin-bottom: -8px; }
   .langs { display: flex; flex-direction: column; gap: 16px; }
   .tools:not(.open) .extra { display: none; }
@@ -280,16 +344,26 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
     .hero { flex-wrap: wrap; gap: 40px; }
     .intro { margin: 40px 0 0; width: 100%; max-width: 640px; flex: none; }
     .portrait { margin: 0; }
-    .cards-zone { margin-top: 0; }
+    .cards-zone { margin-top: 0; padding-bottom: 0; }
     .see-all { position: static; margin-left: auto; margin-top: 24px; width: fit-content; }
+  }
+  @media (max-width: 700px) {
+    /* Mobile : intro sur 1 ligne + « voir plus » pour voir la photo dès l'arrivée */
+    .intro-txt.one .txt { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   }
   @media (max-width: 760px) {
     .proj { padding: 32px 20px; gap: 28px; }
     .slider { aspect-ratio: 1063 / 665; }
-    .slide__ui { left: 12px; right: 12px; top: 12px; bottom: 30px; }
+    .slide__ui { left: 12px; right: 12px; top: 12px; bottom: 34px; justify-content: flex-end; }
     .slide .badge { display: none; }
-    .slide__cta { padding: 8px 16px; font-size: 14px; }
-    .slide__bottom { justify-content: flex-start; }
+    .nav-btn { width: 38px; height: 38px; }
+    .prev { left: 10px; } .next { right: 10px; }
+    .slide__ui { display: none; }
+    .proj__cta { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; border: 1px solid #101010; margin-bottom: -8px; }
+    .full { top: 10px; left: auto; right: 10px; width: 36px; height: 36px; }
+    .lb__stage { inset: 72px 0; }
+    .lb__prev, .lb__next { top: auto; bottom: 8px; transform: none; }
+    .lb__count { bottom: 22px; }
     .hello { padding: 24px; }
   }
   @media (max-width: 600px) {
@@ -298,7 +372,7 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
     .b-ux { left: auto; right: 10px; top: 10px; }
     .b-ui { left: 10px; bottom: 130px; }
     .b-gr { right: 10px; top: auto; bottom: 10px; }
-    .badge { width: 100px; height: 100px; font-size: 15px; line-height: 18px; }
+    .badge:not(.badge--sm) { width: 100px; height: 100px; font-size: 15px; line-height: 18px; }
     .hello__left, .hportrait { width: 100%; }
     .hello__title { width: 100%; margin: 20px 0 0; }
     .tools { padding: 28px 20px; }

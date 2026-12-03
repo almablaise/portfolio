@@ -23,11 +23,30 @@ const desc = description ?? t.metaDesc;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={site.url + path(l, page, slug)} />)}
   </head>
-  <body style={bg ? `--page-bg:${bg}` : undefined}>
+  <body style={bg ? `--page-bg:${bg}` : undefined} data-more={t.more} data-less={t.less}>
     <Header lang={lang} page={page} slug={slug} />
     <main><slot /></main>
     <Footer lang={lang} />
     <script>
+      // Mobile : les longs paragraphes ([data-clamp]) s'affichent sur 2 lignes + « voir plus »
+      const mq = window.matchMedia('(max-width: 700px)');
+      document.querySelectorAll<HTMLElement>('[data-clamp]').forEach((el) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'clamp-btn';
+        el.after(btn);
+        let open = false;
+        const set = () => {
+          if (!mq.matches) { el.classList.remove('clamped'); el.style.maxHeight = ''; btn.hidden = true; return; }
+          const first = (el.querySelector('p') ?? el) as HTMLElement;
+          const lh = parseFloat(getComputedStyle(first).lineHeight) || 24;
+          el.style.maxHeight = open ? '' : `${lh * 2}px`;
+          el.classList.toggle('clamped', !open);
+          btn.hidden = !open && el.scrollHeight <= lh * 2 + 2;
+          btn.textContent = open ? document.body.dataset.less! : document.body.dataset.more!;
+        };
+        btn.addEventListener('click', () => { open = !open; set(); });
+        set(); mq.addEventListener('change', set); window.addEventListener('load', set);
+      });
       // Apparition au défilement
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) els.forEach((e) => e.classList.add('in'));
@@ -47,24 +66,37 @@ const desc = description ?? t.metaDesc;
         kids.forEach((k) => { const c = k.cloneNode(true) as HTMLElement; c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1')); el.appendChild(c); });
         if (reduce) return;
         const speed = Number(el.dataset.auto) || 0.4;
-        let pos = 0, paused = false, timer = 0;
+        const half = () => el.scrollWidth / 2;
+        let pos = 0, paused = false, userScrolling = false, timer = 0, idle = 0, auto = false;
+        // Reprise seulement quand plus rien ne bouge (élan du doigt terminé)
+        const resume = (ms = 2500) => { clearTimeout(timer); timer = window.setTimeout(() => { if (!userScrolling) { pos = el.scrollLeft; paused = false; } }, ms); };
         const pause = () => { paused = true; clearTimeout(timer); };
-        const resume = (ms = 2500) => { clearTimeout(timer); timer = window.setTimeout(() => { pos = el.scrollLeft; paused = false; }, ms); };
         el.addEventListener('mouseenter', pause);
         el.addEventListener('mouseleave', () => resume(400));
-        el.addEventListener('touchstart', pause, { passive: true });
-        el.addEventListener('touchend', () => resume(), { passive: true });
+        el.addEventListener('touchstart', () => { pause(); userScrolling = true; }, { passive: true });
         el.addEventListener('wheel', () => { pause(); resume(); }, { passive: true });
         el.addEventListener('focusin', pause);
+        // Pendant un défilement manuel, on ne touche jamais à la position ;
+        // la boucle infinie se recale seulement une fois le défilement arrêté.
+        el.addEventListener('scroll', () => {
+          if (auto) return;
+          clearTimeout(idle);
+          idle = window.setTimeout(() => {
+            userScrolling = false;
+            if (el.scrollLeft >= half()) el.scrollLeft -= half();
+            if (paused) resume();
+          }, 180);
+        }, { passive: true });
+        el.addEventListener('touchend', () => { clearTimeout(idle); idle = window.setTimeout(() => { userScrolling = false; resume(); }, 400); }, { passive: true });
         let visible = true;
         new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el);
-        const half = () => el.scrollWidth / 2;
         const step = () => {
-          if (!paused && visible) {
+          if (!paused && !userScrolling && visible) {
             pos += speed;
             if (pos >= half()) pos -= half();
-            el.scrollLeft = pos;
-          } else if (paused && el.scrollLeft >= half()) { el.scrollLeft -= half(); }
+            auto = true; el.scrollLeft = pos;
+            requestAnimationFrame(() => { auto = false; });
+          }
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);

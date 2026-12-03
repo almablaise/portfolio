@@ -104,6 +104,9 @@ button, input, textarea { font: inherit; color: inherit; }
   transition: transform .4s var(--ease);
 }
 .badge:hover { transform: scale(1.06) rotate(-4deg); }
+/* Petite pastille : pour les photos secondaires (bloc « Hello »). La grande reste pour le hero. */
+.badge--sm { width: 112px; height: 112px; padding: 0 8px; font-size: 16px; line-height: 19px; border-width: 1px; }
+@media (max-width: 600px) { .badge.badge--sm { width: 84px; height: 84px; padding: 0 6px; font-size: 12.5px; line-height: 15px; } }
 
 /* Cercle d'icône (contact, réseaux) */
 .icon-circle {
@@ -139,3 +142,9 @@ a.icon-circle:hover { background: var(--color-bg-surface); }
   .center-m { text-align: center; align-items: center !important; justify-content: center !important; }
   .center-m .tags { justify-content: center; }
 }
+
+/* Paragraphes repliés sur mobile (voir Base.astro) */
+[data-clamp].clamped { overflow: hidden; }
+[data-clamp].clamped > p + p { margin-top: 0; }
+.clamp-btn { align-self: flex-start; margin-top: 4px; background: none; border: 0; padding: 0; font: inherit; font-size: 16px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.clamp-btn[hidden] { display: none; }
