@@ -117,6 +117,12 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
           </div>
         ) : <div class="carousel"><div class="ph"></div></div>}
 
+        {s.outro && (
+          <div class="learned outro">
+            <h3 class="t-h3">{s.outro.title[lang]}</h3>
+            <div class="t-body"><Fragment set:html={s.outro.html[lang]} /></div>
+          </div>
+        )}
         {s.learned && (
           <div class="learned">
             <h3 class="t-h3">{t.learned}</h3>
@@ -271,6 +277,11 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
   .case__body ul { margin: 0; padding-left: 0; list-style: none; }
   .case__body .short li::before { content: '• '; }
   .case__body :global(ol) { margin: 4px 0; padding-left: 24px; }
+  .case__body :global(ol ol) { list-style: lower-alpha; }
+  .outro :global(ul) { margin: 0 0 8px; padding: 0; list-style: none; }
+  .outro :global(li::before) { content: '• '; }
+  .outro :global(p) { margin: 0; }
+  .outro :global(a) { text-decoration: underline; }
   .case__body :global(.long p) { margin: 4px 0; }
   .more, .less { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .less { align-self: flex-start; margin-top: 8px; }
