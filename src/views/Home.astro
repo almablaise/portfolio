@@ -367,12 +367,16 @@ const slides = allSlides.filter((s) => visibleProjects.some((p) => p.slug === s.
     .hello { padding: 24px; }
   }
   @media (max-width: 600px) {
-    .portrait { width: 100%; height: 400px; }
-    .photo { width: 100%; height: auto; left: 50%; }
-    .b-ux { left: auto; right: 10px; top: 10px; }
-    .b-ui { left: 10px; bottom: 130px; }
-    .b-gr { right: 10px; top: auto; bottom: 10px; }
-    .badge:not(.badge--sm) { width: 100px; height: 100px; font-size: 15px; line-height: 18px; }
+    /* Mobile : arrivée plus compacte pour voir le visage tout de suite */
+    .hero { gap: 28px; }
+    .intro { margin-top: 12px; gap: 20px; }
+    .intro h1 { font-size: 40px; line-height: 1.1; }
+    .portrait { width: 100%; height: auto; aspect-ratio: 10 / 9; }
+    .photo { width: 108%; height: auto; left: 52%; bottom: -1px; }
+    .b-ux { left: auto; right: 10px; top: 10%; }
+    .b-ui { left: 10px; top: 38%; bottom: auto; }
+    .b-gr { right: 10px; top: auto; bottom: 8%; }
+    .badge:not(.badge--sm) { width: 88px; height: 88px; font-size: 14px; line-height: 17px; }
     .hello__left, .hportrait { width: 100%; }
     .hello__title { width: 100%; margin: 20px 0 0; }
     .tools { padding: 28px 20px; }
