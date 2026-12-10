@@ -864,21 +864,102 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   choregraphy: {
-    title: 'Choregraphy – We Design Experience',
+    title: 'Choregraphy — We design experience',
     bg: '#fff1f1',
+    brand: 'Branding',
     intro: {
-      fr: ["Choregraphy est une agence parisienne de design d'expérience. [Ajouter en une phrase ce qu'elle fait et pour quels clients.]", "J'y ai travaillé de juillet 2021 à janvier 2022, comme designer graphique et designer d'expérience junior. [Ajouter les projets sur lesquels j'ai travaillé.]"],
-      en: ['Choregraphy is a Parisian experience design agency. [Add one sentence on what it does and for which clients.]', 'I worked there from July 2021 to January 2022, as a junior graphic and experience designer. [Add the projects I worked on.]'],
-      es: ['Choregraphy es una agencia parisina de diseño de experiencia. [Añadir en una frase lo que hace y para qué clientes.]', 'Trabajé allí de julio de 2021 a enero de 2022, como diseñadora gráfica y de experiencia junior. [Añadir los proyectos en los que trabajé.]'],
-      ca: ['Choregraphy és una agència parisenca de disseny d\'experiència. [Afegir en una frase què fa i per a quins clients.]', 'Hi vaig treballar de juliol de 2021 a gener de 2022, com a dissenyadora gràfica i d\'experiència júnior. [Afegir els projectes en què vaig treballar.]'],
+      fr: ["Choregraphy — we design experience est un studio d'innovation parisien, entre cabinet de conseil en stratégie et studio de design. Fondé en 2016 par Géraldine Hatchuel, c'est une société à mission, tournée vers l'impact positif : projets avec les soignants, projets sociaux, inclusifs et féministes. Ses ateliers ont lieu à la Story Room, à Montmartre, où chaque objet invite à explorer et à dialoguer. J'y ai été Junior Experience Designer et graphiste, pendant mon stage de fin d'études puis en freelance. Mon cœur de mission : l'expérience utilisateur, de la préparation des ateliers à l'animation de groupes, avec un peu d'identité visuelle et de communication."],
+      en: ["Choregraphy — we design experience is a Paris-based innovation studio, halfway between a strategy consultancy and a design studio. Founded in 2016 by Géraldine Hatchuel, it is a mission-driven company focused on positive impact: projects with caregivers, social, inclusive and feminist projects. Its workshops take place in the Story Room, in Montmartre, where every object invites people to explore and talk. I worked there as a Junior Experience Designer and graphic designer, during my final-year internship and then as a freelancer. The core of my role: user experience, from preparing workshops to facilitating groups, with some visual identity and communication work."],
+      es: ["Choregraphy — we design experience es un estudio de innovación parisino, entre consultora de estrategia y estudio de diseño. Fundado en 2016 por Géraldine Hatchuel, es una empresa con misión, orientada al impacto positivo: proyectos con profesionales sanitarios, proyectos sociales, inclusivos y feministas. Sus talleres tienen lugar en la Story Room, en Montmartre, donde cada objeto invita a explorar y a dialogar. Allí fui Junior Experience Designer y diseñadora gráfica, durante mis prácticas de fin de estudios y después como freelance. El núcleo de mi trabajo: la experiencia de usuario, de la preparación de los talleres a la dinamización de grupos, con algo de identidad visual y comunicación."],
+      ca: ["Choregraphy — we design experience és un estudi d'innovació parisenc, entre consultora d'estratègia i estudi de disseny. Fundat el 2016 per Géraldine Hatchuel, és una empresa amb missió, orientada a l'impacte positiu: projectes amb professionals sanitaris, projectes socials, inclusius i feministes. Els seus tallers tenen lloc a la Story Room, a Montmartre, on cada objecte convida a explorar i a dialogar. Hi vaig ser Junior Experience Designer i dissenyadora gràfica, durant les pràctiques de final d'estudis i després com a freelance. El nucli de la meva feina: l'experiència d'usuari, de la preparació dels tallers a la dinamització de grups, amb una mica d'identitat visual i comunicació."],
     },
     sections: [
-      { title: { fr: 'Travail UX', en: 'UX work', es: 'Trabajo UX', ca: 'Treball UX' }, kind: 'ux', tag: 'UX design', paras: { fr: [todo.fr], en: [todo.en], es: [todo.es], ca: [todo.ca] }, visuals: [], domains: todoList, tools: ['À compléter'] },
-      { title: { fr: 'UX et UI, refonte site et publication', en: 'UX and UI, website redesign and publishing', es: 'UX y UI, rediseño web y publicación', ca: 'UX i UI, redisseny web i publicació' }, kind: 'ui', tag: 'UI design', paras: { fr: [todo.fr], en: [todo.en], es: [todo.es], ca: [todo.ca] }, visuals: [], domains: todoList, tools: ['À compléter'] },
-      { title: { fr: 'Création identité visuelle + création de contenus', en: 'Visual identity + content creation', es: 'Identidad visual + creación de contenidos', ca: 'Identitat visual + creació de continguts' }, kind: 'branding', tag: 'UX design', paras: { fr: [todo.fr], en: [todo.en], es: [todo.es], ca: [todo.ca] }, visuals: [], domains: todoList, tools: ['À compléter'] },
+      {
+        title: { fr: "Design d'expérience et ateliers", en: 'Experience design and workshops', es: 'Diseño de experiencia y talleres', ca: "Disseny d'experiència i tallers" },
+        kind: 'ux', tag: 'UX design',
+        paras: {
+          fr: ["Chez Choregraphy, le design se vit en présentiel. J'ai préparé et animé des ateliers de design thinking : accueil des clients, animation de sous-ateliers et mise en mouvement des groupes dans la Story Room…"],
+          en: ['At Choregraphy, design happens in person. I prepared and facilitated design thinking workshops: welcoming clients, running sub-workshops and getting groups moving in the Story Room…'],
+          es: ['En Choregraphy, el diseño se vive en persona. Preparé y dinamicé talleres de design thinking: acogida de los clientes, dinamización de subtalleres y puesta en movimiento de los grupos en la Story Room…'],
+          ca: ['A Choregraphy, el disseny es viu en persona. Vaig preparar i dinamitzar tallers de design thinking: acollida dels clients, dinamització de subtallers i posada en moviment dels grups a la Story Room…'],
+        },
+        more: {
+          fr: "<p><strong>Un séminaire sous forme de jeu</strong><br/>Un temps fort : un séminaire imaginé pour une école. Improvisation théâtrale, parcours d'expérience… l'idée était de sortir les participants de leur zone de confort, pour qu'ils regardent leurs sujets autrement.</p><p><strong>Les outils du studio</strong><br/>Choregraphy s'appuie sur ses propres outils : un jeu de co-conception maison, un théâtre, des murs Velleda géants, des objets expérientiels et des storyboards. On dépasse les mots pour rendre les idées concrètes.</p><p><strong>La méthode en 6 étapes</strong><br/>Les ateliers suivent la méthode du studio : kick-off (intentions et parties prenantes), co-immersion (besoins et usages), scénario actuel (parcours existant et pain points), scénario cible (expérience désirable), maquette (prototypes des points de contact) et test (validation et itérations).</p><p><strong>Un guide méthodologique</strong><br/>J'ai aussi conçu un guide méthodologique appliqué du design d'expérience. Son but : aider les nouveaux collaborateurs à s'intégrer et à lancer un projet plus vite.</p>",
+          en: "<p><strong>A seminar in the form of a game</strong><br/>A highlight: a seminar designed for a school. Theatre improvisation, experience journeys… the idea was to take participants out of their comfort zone, so they could look at their topics differently.</p><p><strong>The studio's tools</strong><br/>Choregraphy relies on its own tools: an in-house co-design game, a theatre, giant whiteboard walls, experiential objects and storyboards. Going beyond words to make ideas tangible.</p><p><strong>The 6-step method</strong><br/>Workshops follow the studio's method: kick-off (intentions and stakeholders), co-immersion (needs and uses), current scenario (existing journey and pain points), target scenario (desirable experience), mock-up (prototypes of the touchpoints) and test (validation and iterations).</p><p><strong>A methodology guide</strong><br/>I also designed an applied experience design methodology guide. Its goal: to help new team members settle in and start a project faster.</p>",
+          es: "<p><strong>Un seminario en forma de juego</strong><br/>Un momento clave: un seminario pensado para una escuela. Improvisación teatral, recorridos de experiencia… la idea era sacar a los participantes de su zona de confort, para que miraran sus temas de otra manera.</p><p><strong>Las herramientas del estudio</strong><br/>Choregraphy se apoya en sus propias herramientas: un juego de codiseño propio, un teatro, paredes Velleda gigantes, objetos experienciales y storyboards. Ir más allá de las palabras para hacer concretas las ideas.</p><p><strong>El método en 6 etapas</strong><br/>Los talleres siguen el método del estudio: kick-off (intenciones y partes interesadas), coinmersión (necesidades y usos), escenario actual (recorrido existente y pain points), escenario objetivo (experiencia deseable), maqueta (prototipos de los puntos de contacto) y test (validación e iteraciones).</p><p><strong>Una guía metodológica</strong><br/>También diseñé una guía metodológica aplicada del diseño de experiencia. Su objetivo: ayudar a los nuevos colaboradores a integrarse y a lanzar un proyecto más rápido.</p>",
+          ca: "<p><strong>Un seminari en forma de joc</strong><br/>Un moment clau: un seminari pensat per a una escola. Improvisació teatral, recorreguts d'experiència… la idea era treure els participants de la seva zona de confort, perquè miressin els seus temes d'una altra manera.</p><p><strong>Les eines de l'estudi</strong><br/>Choregraphy es basa en les seves pròpies eines: un joc de codisseny propi, un teatre, parets Velleda gegants, objectes experiencials i storyboards. Anar més enllà de les paraules per fer concretes les idees.</p><p><strong>El mètode en 6 etapes</strong><br/>Els tallers segueixen el mètode de l'estudi: kick-off (intencions i parts interessades), coimmersió (necessitats i usos), escenari actual (recorregut existent i pain points), escenari objectiu (experiència desitjable), maqueta (prototips dels punts de contacte) i test (validació i iteracions).</p><p><strong>Una guia metodològica</strong><br/>També vaig dissenyar una guia metodològica aplicada del disseny d'experiència. El seu objectiu: ajudar els nous col·laboradors a integrar-se i a llançar un projecte més ràpid.</p>",
+        },
+        visuals: v('choregraphy', 1, 'abc'),
+        learned: {
+          fr: [
+            { strong: "Le design, c'est d'abord de la réflexion et de l'écoute,", text: 'avant les outils.' },
+            { strong: "Le corps, le jeu et l'espace", text: 'aident les gens à se projeter et à parler.' },
+            { strong: 'Animer un groupe, ça se prépare :', text: 'un cadre clair libère la créativité.' },
+            { strong: 'Sortir de sa zone de confort', text: 'fait émerger des insights inattendus.' },
+          ],
+          en: [
+            { strong: 'Design starts with thinking and listening,', text: 'before tools.' },
+            { strong: 'The body, play and space', text: 'help people project themselves and open up.' },
+            { strong: 'Facilitating a group takes preparation:', text: 'a clear framework frees creativity.' },
+            { strong: 'Stepping out of your comfort zone', text: 'brings out unexpected insights.' },
+          ],
+          es: [
+            { strong: 'El diseño es ante todo reflexión y escucha,', text: 'antes que herramientas.' },
+            { strong: 'El cuerpo, el juego y el espacio', text: 'ayudan a las personas a proyectarse y a hablar.' },
+            { strong: 'Dinamizar un grupo se prepara:', text: 'un marco claro libera la creatividad.' },
+            { strong: 'Salir de la zona de confort', text: 'hace surgir insights inesperados.' },
+          ],
+          ca: [
+            { strong: 'El disseny és abans de res reflexió i escolta,', text: 'abans que eines.' },
+            { strong: "El cos, el joc i l'espai", text: 'ajuden les persones a projectar-se i a parlar.' },
+            { strong: 'Dinamitzar un grup es prepara:', text: 'un marc clar allibera la creativitat.' },
+            { strong: 'Sortir de la zona de confort', text: 'fa sorgir insights inesperats.' },
+          ],
+        },
+        domains: {
+          fr: ['Design thinking', "Facilitation d'ateliers", 'Parcours expérientiel', 'Improvisation théâtrale', 'Co-conception', 'Guide méthodologique'],
+          en: ['Design thinking', 'Workshop facilitation', 'Experience journey', 'Theatre improvisation', 'Co-design', 'Methodology guide'],
+          es: ['Design thinking', 'Dinamización de talleres', 'Recorrido experiencial', 'Improvisación teatral', 'Codiseño', 'Guía metodológica'],
+          ca: ['Design thinking', 'Dinamització de tallers', 'Recorregut experiencial', 'Improvisació teatral', 'Codisseny', 'Guia metodològica'],
+        },
+        tools: ['Storyboards', 'Murs Velleda', 'Objets expérientiels'],
+      },
+      {
+        title: { fr: 'Identité visuelle et communication', en: 'Visual identity and communication', es: 'Identidad visual y comunicación', ca: 'Identitat visual i comunicació' },
+        kind: 'branding', tag: 'UI design',
+        paras: {
+          fr: ["J'ai décliné l'identité du studio sur les supports des ateliers, des projets clients et de la communication. J'ai aussi animé ses réseaux sociaux : LinkedIn, Facebook, YouTube et Instagram…"],
+          en: ["I adapted the studio's identity to the materials for workshops, client projects and communication. I also ran its social media: LinkedIn, Facebook, YouTube and Instagram…"],
+          es: ['Adapté la identidad del estudio a los soportes de los talleres, de los proyectos de clientes y de la comunicación. También dinamicé sus redes sociales: LinkedIn, Facebook, YouTube e Instagram…'],
+          ca: ["Vaig declinar la identitat de l'estudi en els suports dels tallers, dels projectes de clients i de la comunicació. També vaig dinamitzar les seves xarxes socials: LinkedIn, Facebook, YouTube i Instagram…"],
+        },
+        more: {
+          fr: "<p><strong>Les supports</strong><br/>Côté print : livrets, cartes et pages de couverture. Côté motion : clips, GIF animés et montage vidéo pour présenter les projets du studio et de ses partenaires.</p><p><strong>Les réseaux sociaux</strong><br/>J'ai construit un rétroplanning, rédigé les publications et imaginé des concepts de communication. J'ai aussi aidé à préparer un webinar. En parallèle, j'ai participé au recrutement (job dating), à la veille hebdomadaire et à l'écriture de chroniques.</p>",
+          en: "<p><strong>The materials</strong><br/>Print: booklets, cards and cover pages. Motion: clips, animated GIFs and video editing to present the projects of the studio and its partners.</p><p><strong>Social media</strong><br/>I built an editorial schedule, wrote posts and came up with communication concepts. I also helped prepare a webinar. Alongside this, I took part in recruitment (job dating), weekly monitoring and writing columns.</p>",
+          es: "<p><strong>Los soportes</strong><br/>En impresión: cuadernillos, tarjetas y portadas. En motion: clips, GIF animados y montaje de vídeo para presentar los proyectos del estudio y de sus socios.</p><p><strong>Las redes sociales</strong><br/>Construí un calendario editorial, redacté las publicaciones e ideé conceptos de comunicación. También ayudé a preparar un webinar. Paralelamente, participé en la selección de personal (job dating), en la vigilancia semanal y en la redacción de crónicas.</p>",
+          ca: "<p><strong>Els suports</strong><br/>En impressió: quaderns, targetes i portades. En motion: clips, GIF animats i muntatge de vídeo per presentar els projectes de l'estudi i dels seus socis.</p><p><strong>Les xarxes socials</strong><br/>Vaig construir un calendari editorial, vaig redactar les publicacions i vaig idear conceptes de comunicació. També vaig ajudar a preparar un webinar. Paral·lelament, vaig participar en la selecció de personal (job dating), en la vigilància setmanal i en la redacció de cròniques.</p>",
+        },
+        visuals: v('choregraphy', 2, 'ab'),
+        outro: {
+          title: { fr: 'Livrables', en: 'Deliverables', es: 'Entregables', ca: 'Entregables' },
+          html: {
+            fr: "<ul><li>Livrets, cartes et pages de couverture</li><li>Motion design : clips et GIF animés, montage vidéo</li><li>Rétroplanning éditorial pour les réseaux sociaux</li><li>Publications et concepts de communication</li><li>Aide à la préparation d'un webinar</li></ul>",
+            en: '<ul><li>Booklets, cards and cover pages</li><li>Motion design: clips and animated GIFs, video editing</li><li>Editorial schedule for social media</li><li>Posts and communication concepts</li><li>Help preparing a webinar</li></ul>',
+            es: '<ul><li>Cuadernillos, tarjetas y portadas</li><li>Motion design: clips y GIF animados, montaje de vídeo</li><li>Calendario editorial para redes sociales</li><li>Publicaciones y conceptos de comunicación</li><li>Ayuda en la preparación de un webinar</li></ul>',
+            ca: "<ul><li>Quaderns, targetes i portades</li><li>Motion design: clips i GIF animats, muntatge de vídeo</li><li>Calendari editorial per a xarxes socials</li><li>Publicacions i conceptes de comunicació</li><li>Ajuda en la preparació d'un webinar</li></ul>",
+          },
+        },
+        domains: {
+          fr: ['Déclinaison de charte', 'Print : livrets et cartes', 'Motion design', 'Montage vidéo', 'Réseaux sociaux', 'Rétroplanning', 'Webinar'],
+          en: ['Brand roll-out', 'Print: booklets and cards', 'Motion design', 'Video editing', 'Social media', 'Editorial schedule', 'Webinar'],
+          es: ['Declinación de marca', 'Impresión: cuadernillos y tarjetas', 'Motion design', 'Montaje de vídeo', 'Redes sociales', 'Calendario editorial', 'Webinar'],
+          ca: ['Declinació de marca', 'Impressió: quaderns i targetes', 'Motion design', 'Muntatge de vídeo', 'Xarxes socials', 'Calendari editorial', 'Webinar'],
+        },
+        tools: ['Adobe Suite'],
+      },
     ],
     recoTitle: { fr: 'Note de référence', en: 'Reference note', es: 'Nota de referencia', ca: 'Nota de referència' },
-    reco: [{ name: 'Marion Cas', role: 'CEO chez @Capsule' }],
+    reco: [{ name: 'Géraldine Hatchuel', role: 'CEO et fondatrice de Choregraphy — we design experience' }],
   },
 };
 
