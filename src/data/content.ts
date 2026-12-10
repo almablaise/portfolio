@@ -51,8 +51,8 @@ export const slides = [
   { slug: 'jumanji-studio', img: '/images/home/slide-jumanji.jpg', title: 'Jumanji Studio, 2025', badge: 'UX/UI<br/>ID visuelle' },
   { slug: 'gaiaconnect', img: '/images/home/slide-gaia.jpg', title: 'Gaia Connect, 2025', badge: 'UX/UI<br/>Design' },
   { slug: 'marion-cas', img: '/images/home/slide-marion.jpg', title: 'Marion Cas, 2025', badge: 'Web &<br/>ID visuelle' },
-  // Affichée seulement quand AllRide est en ligne (draft retiré dans projects.ts)
   { slug: 'allride', img: '/images/home/slide-allride.jpg', title: 'AllRide, 2024', badge: 'UX/UI<br/>Design' },
+  { slug: 'choregraphy', img: '/images/home/slide-choregraphy.jpg', title: 'Choregraphy, 2021', badge: 'UX<br/>Design' },
 ];
 
 export const about = {

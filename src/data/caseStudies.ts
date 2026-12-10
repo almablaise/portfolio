@@ -32,7 +32,6 @@ export type CaseStudy = {
   recoTitle: L;
   reco: { name: string; role: string }[];
   team?: { title: L; text: L; photos: string[] };
-  quote?: string; // nom d'une recommandation de site.ts, affichée juste après la présentation du projet
 };
 
 const v = (slug: string, n: number, letters: string) => letters.split('').map((l) => `/images/projects/${slug}/${n}-${l}.jpg`);
@@ -869,34 +868,14 @@ export const caseStudies: Record<string, CaseStudy> = {
     bg: '#fff1f1',
     brand: 'Branding',
     intro: {
-      fr: [
-        "Choregraphy — we design experience est un studio d'innovation parisien, entre cabinet de conseil en stratégie et studio de design. Fondé en 2016 par Géraldine Hatchuel, il aide les organisations à imaginer de nouveaux services, offres ou projets grâce au design d'expérience. Il propose de l'accompagnement, de la recherche et des partenariats.",
-        "C'est une société à mission, tournée vers l'impact positif. Le studio s'engage sur cinq « sentiers de transition » : prendre soin des soignants, handicap et inclusion, IA et robotique écoféministes, numérique inclusif et convivial, transition écologique et économique.",
-        "Les ateliers ont lieu à la Story Room, la maison du design d'expérience, à Montmartre. Du pont suspendu à la fontaine magique, chaque objet du lieu invite à explorer et à dialoguer.",
-        "J'ai rejoint l'équipe comme Junior Experience Designer et graphiste. Mon cœur de mission : l'expérience utilisateur. Comprendre les besoins des personnes, chercher des solutions avec elles, et concevoir des parcours à vivre en vrai. Le design, pas seulement derrière un écran ! J'ai aussi travaillé sur l'identité visuelle et la communication du studio.",
-      ],
-      en: [
-        "Choregraphy — we design experience is a Paris-based innovation studio, halfway between a strategy consultancy and a design studio. Founded in 2016 by Géraldine Hatchuel, it helps organisations imagine new services, offers or projects through experience design. It offers coaching, research and partnerships.",
-        "It is a mission-driven company focused on positive impact. The studio is committed to five “transition paths”: caring for caregivers, disability and inclusion, ecofeminist AI and robotics, inclusive and convivial digital, and ecological and economic transition.",
-        "Workshops take place in the Story Room, the home of experience design, in Montmartre. From the suspension bridge to the magic fountain, every object in the space invites people to explore and talk.",
-        "I joined the team as a Junior Experience Designer and graphic designer. The core of my role: user experience. Understanding people's needs, looking for solutions with them, and designing journeys to be lived for real. Design isn't only behind a screen! I also worked on the studio's visual identity and communication.",
-      ],
-      es: [
-        "Choregraphy — we design experience es un estudio de innovación parisino, entre consultora de estrategia y estudio de diseño. Fundado en 2016 por Géraldine Hatchuel, ayuda a las organizaciones a imaginar nuevos servicios, ofertas o proyectos gracias al diseño de experiencia. Ofrece acompañamiento, investigación y colaboraciones.",
-        "Es una empresa con misión, orientada al impacto positivo. El estudio se compromete con cinco «caminos de transición»: cuidar a los profesionales sanitarios, discapacidad e inclusión, IA y robótica ecofeministas, digital inclusivo y amable, y transición ecológica y económica.",
-        "Los talleres tienen lugar en la Story Room, la casa del diseño de experiencia, en Montmartre. Del puente colgante a la fuente mágica, cada objeto del lugar invita a explorar y a dialogar.",
-        "Me uní al equipo como Junior Experience Designer y diseñadora gráfica. El núcleo de mi trabajo: la experiencia de usuario. Entender las necesidades de las personas, buscar soluciones con ellas y diseñar recorridos para vivirlos de verdad. ¡El diseño no está solo detrás de una pantalla! También trabajé en la identidad visual y la comunicación del estudio.",
-      ],
-      ca: [
-        "Choregraphy — we design experience és un estudi d'innovació parisenc, entre consultora d'estratègia i estudi de disseny. Fundat el 2016 per Géraldine Hatchuel, ajuda les organitzacions a imaginar nous serveis, ofertes o projectes gràcies al disseny d'experiència. Ofereix acompanyament, recerca i col·laboracions.",
-        "És una empresa amb missió, orientada a l'impacte positiu. L'estudi es compromet amb cinc «camins de transició»: cuidar els professionals sanitaris, discapacitat i inclusió, IA i robòtica ecofeministes, digital inclusiu i amable, i transició ecològica i econòmica.",
-        "Els tallers tenen lloc a la Story Room, la casa del disseny d'experiència, a Montmartre. Del pont penjant a la font màgica, cada objecte del lloc convida a explorar i a dialogar.",
-        "Em vaig unir a l'equip com a Junior Experience Designer i dissenyadora gràfica. El nucli de la meva feina: l'experiència d'usuari. Entendre les necessitats de les persones, buscar solucions amb elles i dissenyar recorreguts per viure'ls de veritat. El disseny no és només darrere d'una pantalla! També vaig treballar en la identitat visual i la comunicació de l'estudi.",
-      ],
+      fr: ["Choregraphy — we design experience est un studio d'innovation parisien, entre cabinet de conseil en stratégie et studio de design. Fondé en 2016 par Géraldine Hatchuel, c'est une société à mission, tournée vers l'impact positif : projets avec les soignants, projets sociaux, inclusifs et féministes. Ses ateliers ont lieu à la Story Room, à Montmartre, où chaque objet invite à explorer et à dialoguer. J'y ai été Junior Experience Designer et graphiste, pendant mon stage de fin d'études puis en freelance. Mon cœur de mission : l'expérience utilisateur, de la préparation des ateliers à l'animation de groupes, avec un peu d'identité visuelle et de communication."],
+      en: ["Choregraphy — we design experience is a Paris-based innovation studio, halfway between a strategy consultancy and a design studio. Founded in 2016 by Géraldine Hatchuel, it is a mission-driven company focused on positive impact: projects with caregivers, social, inclusive and feminist projects. Its workshops take place in the Story Room, in Montmartre, where every object invites people to explore and talk. I worked there as a Junior Experience Designer and graphic designer, during my final-year internship and then as a freelancer. The core of my role: user experience, from preparing workshops to facilitating groups, with some visual identity and communication work."],
+      es: ["Choregraphy — we design experience es un estudio de innovación parisino, entre consultora de estrategia y estudio de diseño. Fundado en 2016 por Géraldine Hatchuel, es una empresa con misión, orientada al impacto positivo: proyectos con profesionales sanitarios, proyectos sociales, inclusivos y feministas. Sus talleres tienen lugar en la Story Room, en Montmartre, donde cada objeto invita a explorar y a dialogar. Allí fui Junior Experience Designer y diseñadora gráfica, durante mis prácticas de fin de estudios y después como freelance. El núcleo de mi trabajo: la experiencia de usuario, de la preparación de los talleres a la dinamización de grupos, con algo de identidad visual y comunicación."],
+      ca: ["Choregraphy — we design experience és un estudi d'innovació parisenc, entre consultora d'estratègia i estudi de disseny. Fundat el 2016 per Géraldine Hatchuel, és una empresa amb missió, orientada a l'impacte positiu: projectes amb professionals sanitaris, projectes socials, inclusius i feministes. Els seus tallers tenen lloc a la Story Room, a Montmartre, on cada objecte convida a explorar i a dialogar. Hi vaig ser Junior Experience Designer i dissenyadora gràfica, durant les pràctiques de final d'estudis i després com a freelance. El nucli de la meva feina: l'experiència d'usuari, de la preparació dels tallers a la dinamització de grups, amb una mica d'identitat visual i comunicació."],
     },
     sections: [
       {
-        title: { fr: "Concevoir et animer des parcours d'expérience", en: 'Designing and facilitating experience journeys', es: 'Diseñar y dinamizar recorridos de experiencia', ca: "Dissenyar i dinamitzar recorreguts d'experiència" },
+        title: { fr: "Design d'expérience et ateliers", en: 'Experience design and workshops', es: 'Diseño de experiencia y talleres', ca: "Disseny d'experiència i tallers" },
         kind: 'ux', tag: 'UX design',
         paras: {
           fr: ["Chez Choregraphy, le design se vit en présentiel. J'ai préparé et animé des ateliers de design thinking : accueil des clients, animation de sous-ateliers et mise en mouvement des groupes dans la Story Room…"],
@@ -910,7 +889,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           es: "<p><strong>Un seminario en forma de juego</strong><br/>Un momento clave: un seminario pensado para una escuela. Improvisación teatral, recorridos de experiencia… la idea era sacar a los participantes de su zona de confort, para que miraran sus temas de otra manera.</p><p><strong>Las herramientas del estudio</strong><br/>Choregraphy se apoya en sus propias herramientas: un juego de codiseño propio, un teatro, paredes Velleda gigantes, objetos experienciales y storyboards. Ir más allá de las palabras para hacer concretas las ideas.</p><p><strong>El método en 6 etapas</strong><br/>Los talleres siguen el método del estudio: kick-off (intenciones y partes interesadas), coinmersión (necesidades y usos), escenario actual (recorrido existente y pain points), escenario objetivo (experiencia deseable), maqueta (prototipos de los puntos de contacto) y test (validación e iteraciones).</p><p><strong>Una guía metodológica</strong><br/>También diseñé una guía metodológica aplicada del diseño de experiencia. Su objetivo: ayudar a los nuevos colaboradores a integrarse y a lanzar un proyecto más rápido.</p>",
           ca: "<p><strong>Un seminari en forma de joc</strong><br/>Un moment clau: un seminari pensat per a una escola. Improvisació teatral, recorreguts d'experiència… la idea era treure els participants de la seva zona de confort, perquè miressin els seus temes d'una altra manera.</p><p><strong>Les eines de l'estudi</strong><br/>Choregraphy es basa en les seves pròpies eines: un joc de codisseny propi, un teatre, parets Velleda gegants, objectes experiencials i storyboards. Anar més enllà de les paraules per fer concretes les idees.</p><p><strong>El mètode en 6 etapes</strong><br/>Els tallers segueixen el mètode de l'estudi: kick-off (intencions i parts interessades), coimmersió (necessitats i usos), escenari actual (recorregut existent i pain points), escenari objectiu (experiència desitjable), maqueta (prototips dels punts de contacte) i test (validació i iteracions).</p><p><strong>Una guia metodològica</strong><br/>També vaig dissenyar una guia metodològica aplicada del disseny d'experiència. El seu objectiu: ajudar els nous col·laboradors a integrar-se i a llançar un projecte més ràpid.</p>",
         },
-        visuals: v('choregraphy', 1, 'abcdefg'),
+        visuals: v('choregraphy', 1, 'abcdef'),
         learned: {
           fr: [
             { strong: "Le design, c'est d'abord de la réflexion et de l'écoute,", text: 'avant les outils.' },
@@ -946,10 +925,10 @@ export const caseStudies: Record<string, CaseStudy> = {
         tools: ['Storyboards', 'Murs Velleda', 'Objets expérientiels'],
       },
       {
-        title: { fr: 'Supports visuels et réseaux sociaux', en: 'Visual materials and social media', es: 'Soportes visuales y redes sociales', ca: 'Suports visuals i xarxes socials' },
+        title: { fr: 'Identité visuelle et communication', en: 'Visual identity and communication', es: 'Identidad visual y comunicación', ca: 'Identitat visual i comunicació' },
         kind: 'branding', tag: 'UI design',
         paras: {
-          fr: ["En complément, j'ai décliné l'identité du studio sur les supports des ateliers, des projets clients et de la communication de Choregraphy. J'ai aussi animé les réseaux sociaux du studio : LinkedIn, Facebook, YouTube et Instagram…"],
+          fr: ["J'ai décliné l'identité du studio sur les supports des ateliers, des projets clients et de la communication. J'ai aussi animé ses réseaux sociaux : LinkedIn, Facebook, YouTube et Instagram…"],
           en: ["I adapted the studio's identity to the materials for workshops, client projects and communication. I also ran its social media: LinkedIn, Facebook, YouTube and Instagram…"],
           es: ['Adapté la identidad del estudio a los soportes de los talleres, de los proyectos de clientes y de la comunicación. También dinamicé sus redes sociales: LinkedIn, Facebook, YouTube e Instagram…'],
           ca: ["Vaig declinar la identitat de l'estudi en els suports dels tallers, dels projectes de clients i de la comunicació. També vaig dinamitzar les seves xarxes socials: LinkedIn, Facebook, YouTube i Instagram…"],
@@ -981,7 +960,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     recoTitle: { fr: 'Note de référence', en: 'Reference note', es: 'Nota de referencia', ca: 'Nota de referència' },
     reco: [{ name: 'Géraldine Hatchuel', role: 'CEO et fondatrice de Choregraphy — we design experience' }],
-    quote: 'Géraldine Hatchuel',
   },
 };
 
