@@ -14,10 +14,15 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
             <span class="qmark" aria-hidden="true">“</span>
             {(typeof t.text === 'string' ? t.text : t.text[lang]).split('\n').map((para) => <p class="t-body">{para}</p>)}
           </blockquote>
-          <div class="author">
-            {t.photo ? <img class="avatar" src={t.photo} alt={t.name} width="48" height="48" loading="lazy" /> : <span class="avatar">{t.initials}</span>}
-            <span class="who"><span class="t-strong">{t.name}</span><span class="t-small muted">{typeof t.role === 'string' ? t.role : t.role[lang]}</span></span>
-          </div>
+          {(() => {
+            const inner = <>
+              {t.photo ? <img class="avatar" src={t.photo} alt={t.name} width="48" height="48" loading="lazy" /> : <span class="avatar">{t.initials}</span>}
+              <span class="who"><span class="t-strong">{t.name}</span><span class="t-small muted">{typeof t.role === 'string' ? t.role : t.role[lang]}</span></span>
+            </>;
+            return t.link
+              ? <a class="author is-link" href={t.link} target="_blank" rel="noopener" aria-label={`${t.name} — LinkedIn`}>{inner}</a>
+              : <div class="author">{inner}</div>;
+          })()}
         </article>
       ))}
     </div>
@@ -32,6 +37,10 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
   .duo .card { width: auto; min-height: 0; }
   @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
   .author { display: flex; gap: var(--space-4); align-items: center; }
+  a.author { color: inherit; text-decoration: none; align-self: flex-start; }
+  a.author .avatar { transition: transform .3s var(--ease); }
+  a.author:hover .avatar { transform: scale(1.06); }
+  a.author:hover .t-strong { text-decoration: underline; text-underline-offset: 3px; }
   .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--color-bg-placeholder); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; object-fit: cover; }
   .txt { display: flex; flex-direction: column; gap: 12px; margin: 0; }
   .txt p { font-style: italic; }

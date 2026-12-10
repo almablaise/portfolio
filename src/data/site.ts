@@ -17,7 +17,7 @@ export const showTestimonials = true;
 // Recos sur les pages projet : encore en faux texte, à activer plus tard
 export const showProjectTestimonials = false;
 
-export type Testimonial = { text: string | L; name: string; role: string | L; initials?: string; photo?: string };
+export type Testimonial = { text: string | L; name: string; role: string | L; initials?: string; photo?: string; link?: string };
 export const lorem =
   'Le Lorem Ipsum est simplement du faux texte employé dans la composition et la mise en page avant impression. Remplace-moi par la vraie recommandation. Le Lorem Ipsum est simplement du faux texte employé dans la composition et la mise en page avant impression. Remplace-moi par la vraie recommandation.';
 export const testimonials: Testimonial[] = [
@@ -27,6 +27,7 @@ export const testimonials: Testimonial[] = [
     name: 'Yohan Lafon',
     initials: 'YL',
     photo: '/images/reco/yohan.jpg',
+    link: 'https://www.linkedin.com/in/yohan-lafon-1207681a/',
     role: { fr: 'Cofondateur de Jumanji Studio', en: 'Co-founder of Jumanji Studio', es: 'Cofundador de Jumanji Studio', ca: 'Cofundador de Jumanji Studio' },
   },
   {
@@ -35,6 +36,7 @@ export const testimonials: Testimonial[] = [
     name: 'Géraldine Hatchuel',
     initials: 'GH',
     photo: '/images/reco/geraldine.jpg',
+    link: 'https://www.linkedin.com/in/g%C3%A9raldine-salom%C3%A9-hatchuel-356a0311/',
     role: { fr: 'CEO et fondatrice de Choregraphy — we design experience', en: 'CEO and founder of Choregraphy — we design experience', es: 'CEO y fundadora de Choregraphy — we design experience', ca: 'CEO i fundadora de Choregraphy — we design experience' },
   },
 ];
