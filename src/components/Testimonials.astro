@@ -7,13 +7,13 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
 {showTestimonials && (
   <section class="wrap reco reveal" id={id}>
     <h2 class="t-h1">{title}</h2>
-    <div class:list={['hscroll bleed-right list', { single: items.length === 1 }]}>
+    <div class:list={['list', items.length === 1 ? 'single' : 'hscroll bleed-right']}>
       {items.map((t) => (
         <article class:list={['card sig-tr', { surface }]}>
-          <p class="t-body">{t.text}</p>
+          <div class="txt">{t.text.split('\n').map((para) => <p class="t-body">{para}</p>)}</div>
           <div class="author">
-            <span class="avatar"></span>
-            <span><span class="t-strong">{t.name}</span><br /><span class="t-small muted">{t.role}</span></span>
+            {t.photo ? <img class="avatar" src={t.photo} alt={t.name} width="48" height="48" loading="lazy" /> : <span class="avatar">{t.initials}</span>}
+            <span><span class="t-strong">{t.name}</span><br /><span class="t-small muted">{typeof t.role === 'string' ? t.role : t.role[lang]}</span></span>
           </div>
         </article>
       ))}
@@ -24,8 +24,9 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
   .reco { display: flex; flex-direction: column; gap: 42px; }
   .card { width: 411px; min-height: 319px; border: 1px solid var(--color-border-default); padding: var(--space-8) var(--space-6); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
   .card.surface { background: var(--color-bg-surface); }
-  .single .card { width: 100%; min-height: 0; }
+  .single .card { width: 100%; min-height: 0; box-sizing: border-box; }
   .author { display: flex; gap: var(--space-4); align-items: center; }
-  .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--color-bg-placeholder); flex-shrink: 0; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--color-bg-placeholder); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; object-fit: cover; }
+  .txt { display: flex; flex-direction: column; gap: 12px; }
   @media (max-width: 640px) { .card { width: 86vw; } }
 </style>

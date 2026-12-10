@@ -12,17 +12,23 @@ export const site = {
   urlLabel: 'almablaise-portfolio.vercel.app',
 };
 
-// Recommandations : passe à true quand tu auras les vraies (textes dans testimonials ci-dessous
-// et dans src/data/caseStudies.ts pour les pages projets).
-export const showTestimonials = false;
+// Recommandations (accueil, à propos, catalogue). Pour ajouter une reco : une ligne de plus dans testimonials.
+export const showTestimonials = true;
+// Recos sur les pages projet : encore en faux texte, à activer plus tard
+export const showProjectTestimonials = false;
 
-export type Testimonial = { text: string; name: string; role: string };
+export type Testimonial = { text: string; name: string; role: string | L; initials?: string; photo?: string };
 export const lorem =
   'Le Lorem Ipsum est simplement du faux texte employé dans la composition et la mise en page avant impression. Remplace-moi par la vraie recommandation. Le Lorem Ipsum est simplement du faux texte employé dans la composition et la mise en page avant impression. Remplace-moi par la vraie recommandation.';
 export const testimonials: Testimonial[] = [
-  { text: lorem, name: 'Yohan Lafond', role: 'CEO chez @JumanjiStudio' },
-  { text: lorem, name: 'Marion Cas', role: 'CEO chez @JumanjiStudio' },
-  { text: lorem, name: 'Valerian', role: 'CEO chez @JumanjiStudio' },
+  {
+    // Texte original de Yohan (LinkedIn), gardé tel quel dans toutes les langues
+    text: "Alma travaille pour Jumanji et toutes les boîtes du studio (HomeCycle, GaiaConnect, Capsule Club) depuis plusieurs années et nous sommes très satisfaits de son travail et de sa valeur ajoutée depuis tout ce temps. Que ce soit son travail sur le design graphique, l'UI et même la création de supports visuels (sites internet, decks, créations réseaux sociaux…), elle a su se développer dans plusieurs domaines clés du design. Récemment, sa prise en main des outils IA nous a permis de franchir un cap certain dans l'exécution de tâches complexes. Elle a su se développer par elle-même et auprès de designers aguerris de l'équipe. Je la recommande à 1000 %.\nDe plus, sa personnalité toujours positive et motivée en fait un élément en or de l'équipe !",
+    name: 'Yohan Lafon',
+    initials: 'YL',
+    photo: '/images/reco/yohan.jpg',
+    role: { fr: 'Cofondateur de Jumanji Studio · mon responsable direct', en: 'Co-founder of Jumanji Studio · my direct manager', es: 'Cofundador de Jumanji Studio · mi responsable directo', ca: 'Cofundador de Jumanji Studio · el meu responsable directe' },
+  },
 ];
 
 // Les 5 premiers outils s'affichent toujours ; les autres sont derrière « Voir plus »

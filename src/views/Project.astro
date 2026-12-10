@@ -6,7 +6,7 @@ import Contact from '../components/Contact.astro';
 import Dropdown from '../components/Dropdown.astro';
 import { visibleProjects } from '../data/projects';
 import { caseStudies, type Kind } from '../data/caseStudies';
-import { lorem, showTestimonials } from '../data/site';
+import { lorem, showProjectTestimonials } from '../data/site';
 import { ui, tagLabel, type Lang } from '../i18n';
 
 interface Props { lang: Lang; slug: string }
@@ -48,7 +48,7 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
       <div class="tags">{heroLists.map((l) => <Dropdown label={l.label} items={l.items} />)}</div>
     </div>
     <div class:list={['intro t-body-lg', { wide: cs.wide }]} data-clamp>{cs.intro[lang].map((p) => <p>{p}</p>)}</div>
-    {showTestimonials && <a href="#recommandations" class="btn">{t.seeReco}</a>}
+    {showProjectTestimonials && <a href="#recommandations" class="btn">{t.seeReco}</a>}
   </section>
 
   <div class:list={['wrap sections', { wide: cs.wide }]}>
@@ -146,7 +146,7 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
   )}
 
   <div class="gap-120"></div>
-  <Testimonials lang={lang} id="recommandations" title={cs.recoTitle[lang]} surface items={cs.reco.map((r) => ({ text: lorem, name: r.name, role: r.role }))} />
+  {showProjectTestimonials && <Testimonials lang={lang} id="recommandations" title={cs.recoTitle[lang]} surface items={cs.reco.map((r) => ({ text: lorem, name: r.name, role: r.role }))} />}
 
   {others.length > 0 && (
     <section class="wrap others reveal">
