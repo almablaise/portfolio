@@ -7,12 +7,12 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
 {showTestimonials && (
   <section class="wrap reco reveal" id={id}>
     <h2 class="t-h1">{title}</h2>
-    <div class:list={['list', items.length === 1 ? 'single' : 'hscroll bleed-right']}>
+    <div class:list={['list', items.length === 1 ? 'single' : items.length === 2 ? 'duo' : 'hscroll bleed-right']}>
       {items.map((t) => (
         <article class:list={['card sig-tr', { surface }]}>
           <blockquote class="txt">
             <span class="qmark" aria-hidden="true">“</span>
-            {t.text.split('\n').map((para) => <p class="t-body">{para}</p>)}
+            {(typeof t.text === 'string' ? t.text : t.text[lang]).split('\n').map((para) => <p class="t-body">{para}</p>)}
           </blockquote>
           <div class="author">
             {t.photo ? <img class="avatar" src={t.photo} alt={t.name} width="48" height="48" loading="lazy" /> : <span class="avatar">{t.initials}</span>}
@@ -28,6 +28,9 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
   .card { width: 411px; min-height: 319px; border: 1px solid var(--color-border-default); padding: var(--space-8) var(--space-6); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
   .card.surface { background: var(--color-bg-surface); }
   .single .card { width: 100%; min-height: 0; box-sizing: border-box; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .duo .card { width: auto; min-height: 0; }
+  @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
   .author { display: flex; gap: var(--space-4); align-items: center; }
   .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--color-bg-placeholder); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; object-fit: cover; }
   .txt { display: flex; flex-direction: column; gap: 12px; margin: 0; }
@@ -35,5 +38,5 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
   .qmark { font-family: var(--serif); font-weight: 700; font-size: 72px; line-height: 0.6; height: 30px; display: block; margin-bottom: 4px; }
   .who { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
   .who > span { line-height: 1.3; }
-  @media (max-width: 640px) { .card { width: 86vw; } }
+  @media (max-width: 640px) { .hscroll .card { width: 86vw; } }
 </style>
