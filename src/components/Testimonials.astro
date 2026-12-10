@@ -10,10 +10,13 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
     <div class:list={['list', items.length === 1 ? 'single' : 'hscroll bleed-right']}>
       {items.map((t) => (
         <article class:list={['card sig-tr', { surface }]}>
-          <div class="txt">{t.text.split('\n').map((para) => <p class="t-body">{para}</p>)}</div>
+          <blockquote class="txt">
+            <span class="qmark" aria-hidden="true">“</span>
+            {t.text.split('\n').map((para) => <p class="t-body">{para}</p>)}
+          </blockquote>
           <div class="author">
             {t.photo ? <img class="avatar" src={t.photo} alt={t.name} width="48" height="48" loading="lazy" /> : <span class="avatar">{t.initials}</span>}
-            <span><span class="t-strong">{t.name}</span><br /><span class="t-small muted">{typeof t.role === 'string' ? t.role : t.role[lang]}</span></span>
+            <span class="who"><span class="t-strong">{t.name}</span><span class="t-small muted">{typeof t.role === 'string' ? t.role : t.role[lang]}</span></span>
           </div>
         </article>
       ))}
@@ -27,6 +30,10 @@ const { lang, title = ui[lang].reco, items = defaults, surface = false, id } = A
   .single .card { width: 100%; min-height: 0; box-sizing: border-box; }
   .author { display: flex; gap: var(--space-4); align-items: center; }
   .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--color-bg-placeholder); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; object-fit: cover; }
-  .txt { display: flex; flex-direction: column; gap: 12px; }
+  .txt { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+  .txt p { font-style: italic; }
+  .qmark { font-family: var(--serif); font-weight: 700; font-size: 72px; line-height: 0.6; height: 30px; display: block; margin-bottom: 4px; }
+  .who { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+  .who > span { line-height: 1.3; }
   @media (max-width: 640px) { .card { width: 86vw; } }
 </style>
