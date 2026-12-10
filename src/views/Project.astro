@@ -6,7 +6,7 @@ import Contact from '../components/Contact.astro';
 import Dropdown from '../components/Dropdown.astro';
 import { visibleProjects } from '../data/projects';
 import { caseStudies, type Kind } from '../data/caseStudies';
-import { lorem, showProjectTestimonials } from '../data/site';
+import { lorem, showProjectTestimonials, testimonials } from '../data/site';
 import { ui, tagLabel, type Lang } from '../i18n';
 
 interface Props { lang: Lang; slug: string }
@@ -25,6 +25,8 @@ const allPills: { kind: Kind; label: string }[] = [
 // Pastilles : seulement les parties réellement présentées sur la page
 // Favicon du projet (onglet du navigateur + rond à côté du titre) : public/images/favicons/<slug>.png
 const fav = `/images/favicons/${slug}.png`;
+// Recommandation affichée juste après la présentation (cs.quote = nom dans site.ts)
+const quoteItems = cs.quote ? testimonials.filter((r) => r.name === cs.quote) : [];
 const pills = allPills.filter((p) => cs.sections.some((s) => s.kind === p.kind));
 const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla completa', ca: 'Pantalla completa' }[lang];
 const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar', ca: 'Tancar' }[lang];
@@ -50,6 +52,7 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
     <div class:list={['intro t-body-lg', { wide: cs.wide }]} data-clamp>{cs.intro[lang].map((p) => <p>{p}</p>)}</div>
     {showProjectTestimonials && <a href="#recommandations" class="btn">{t.seeReco}</a>}
   </section>
+
 
   <div class:list={['wrap sections', { wide: cs.wide }]}>
     {cs.sections.map((s, i) => (
@@ -147,6 +150,8 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
 
   <div class="gap-120"></div>
   {showProjectTestimonials && <Testimonials lang={lang} id="recommandations" title={cs.recoTitle[lang]} surface items={cs.reco.map((r) => ({ text: lorem, name: r.name, role: r.role }))} />}
+
+  {quoteItems.length > 0 && <><div class="quote"><Testimonials lang={lang} title={cs.recoTitle[lang]} surface items={quoteItems} /></div><div class="gap-120"></div></>}
 
   {others.length > 0 && (
     <section class="wrap others reveal">
