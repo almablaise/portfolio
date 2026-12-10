@@ -30,7 +30,7 @@ const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla complet
 const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar', ca: 'Tancar' }[lang];
 const linkLabel = { site: { fr: 'Voir le site', en: 'Visit the website', es: 'Ver la web', ca: 'Veure la web' }, demo: { fr: 'Tester la maquette', en: 'Try the prototype', es: 'Probar el prototipo', ca: 'Provar el prototip' } };
 // Fond des vidéos (couleur de leur propre arrière-plan)
-const videoBg: Record<string, string> = { 'capsule-site': '#e7e8e3', 'gaia-letournant': '#e7e8e3', 'marion-site': '#e7e8e3', 'jumanji-site': '#f0efea', 'homecycle-ads': '#ffffe0', 'homecycle-onboarding': '#ede8fc', 'homecycle-site': '#ede8fc' };
+const videoBg: Record<string, string> = { 'capsule-site': '#e7e8e3', 'gaia-letournant': '#e7e8e3', 'marion-site': '#e7e8e3', 'marion-site-desktop': '#f2e8dc', 'marion-site-mobile': '#f2e8dc', 'jumanji-site': '#f0efea', 'homecycle-ads': '#ffffe0', 'homecycle-onboarding': '#ede8fc', 'homecycle-site': '#ede8fc' };
 const vname = (src: string) => src.split('/').pop()!.replace('.mp4', '');
 const firstOf = (k: Kind) => cs.sections.findIndex((s) => s.kind === k);
 const uniq = (a: string[]) => [...new Set(a)];
