@@ -32,7 +32,7 @@ const fullLabel = { fr: 'Plein écran', en: 'Full screen', es: 'Pantalla complet
 const closeLabel = { fr: 'Fermer', en: 'Close', es: 'Cerrar', ca: 'Tancar' }[lang];
 const linkLabel = { site: { fr: 'Voir le site', en: 'Visit the website', es: 'Ver la web', ca: 'Veure la web' }, demo: { fr: 'Tester la maquette', en: 'Try the prototype', es: 'Probar el prototipo', ca: 'Provar el prototip' } };
 // Fond des vidéos (couleur de leur propre arrière-plan)
-const videoBg: Record<string, string> = { 'capsule-site': '#e7e8e3', 'gaia-letournant': '#e7e8e3', 'marion-site': '#e7e8e3', 'marion-site-desktop': '#f2e8dc', 'marion-site-mobile': '#f2e8dc', 'jumanji-site': '#f0efea', 'homecycle-ads': '#ffffe0', 'homecycle-onboarding': '#ede8fc', 'homecycle-site': '#ede8fc' };
+const videoBg: Record<string, string> = { 'capsule-site': '#e7e8e3', 'gaia-letournant': '#e7e8e3', 'marion-site': '#e7e8e3', 'marion-site-desktop': '#f2e8dc', 'marion-site-mobile': '#f2e8dc', 'jumanji-site': '#f0efea', 'jumanji-site-desktop': '#f2fff1', 'jumanji-site-mobile': '#f2fff1', 'homecycle-ads': '#ffffe0', 'homecycle-onboarding': '#ede8fc', 'homecycle-site': '#ede8fc' };
 const vname = (src: string) => src.split('/').pop()!.replace('.mp4', '');
 const firstOf = (k: Kind) => cs.sections.findIndex((s) => s.kind === k);
 const uniq = (a: string[]) => [...new Set(a)];
@@ -95,7 +95,7 @@ const heroLists = (['ux', 'ui', 'photo', 'branding'] as Kind[])
         {s.visuals.length > 0 ? (
           <div class="carousel" data-carousel>
             <div class="track">
-              {s.visuals.map((src, n) => src.endsWith('.mp4') ? (
+              {s.visuals.map((src) => src.replaceAll('{lang}', lang)).map((src, n) => src.endsWith('.mp4') ? (
                 <div class="slide slide--video" style={`background:${videoBg[vname(src)] ?? 'transparent'}`}>
                   <video src={src} poster={src.replace('.mp4', '.jpg')} muted loop playsinline preload={n === 0 ? 'auto' : 'none'} aria-label={s.title[lang]}></video>
                 </div>
